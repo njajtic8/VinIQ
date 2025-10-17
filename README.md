@@ -30,7 +30,8 @@ U trenutnom poslovanju većina procesa, poput izdavanja narudžbi, vođenja kupa
 Predloženo rješenje omogućit će lakše i jednostavnije upravljanje svim ključnim procesima u distribuciji vina, čime će se povećati učinkovitost poslovanja, točnost podataka i brzina obrade narudžbi. 
 
 ## Specifikacija projekta
-Umjesto ovih uputa opišite zahtjeve za funkcionalnošću programskog proizvoda. Pobrojite osnovne funkcionalnosti i za svaku naznačite ime odgovornog člana tima. Opišite buduću arhitekturu programskog proizvoda. Obratite pozornost da bi arhitektura trebala biti višeslojna s odvojenom (dislociranom) bazom podatka koju ćemo za vas mi pripremiti i dati vam pristup naknadno. Također uzmite u obzir da bi svaki član tima treba biti odgovoran za otprilike 3 funkcionalnosti, te da bi opterećenje članova tima trebalo biti ujednačeno. Priložite odgovarajuće dijagrame i skice gdje je to prikladno. Funkcionalnosti sustava bobrojite u tablici ispod koristeći predložak koji slijedi:
+ 
+Programski proizvod će imati troslojnu arhitekturu koja se sastoji od prezentacijskog sloja, sloja poslovne logike i sloja za pristup podacima.
 
 Oznaka | Naziv | Kratki opis | Odgovorni član tima
 ------ | ----- | ----------- | -------------------
