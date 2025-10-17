@@ -18,34 +18,35 @@ Nakon vaše prijave bit će vam dodijeljen mentor s kojim ćete tijekom semestra
 
 Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
-Ime i prezime | njajtic23@foi.hr | 0016166456 | njajtic23
-Ime i prezime | bivancic23@foi.hr | 0016166519 | bivancic23
-Ime i prezime | hlackovic23@foi.hr | 0023155464 | hlackovic23
+Nikola Jajtić | njajtic23@foi.hr | 0016166456 | njajtic23
+Borna Ivančić | bivancic23@foi.hr | 0016166519 | bivancic23
+Helena Lacković | hlackovic23@foi.hr | 0023155464 | hlackovic23
 
 ## Opis domene
 Domena projekta obuhvaća poslovanje vinarije koja se bavi veleprodajom, distribucijom vina te posredništvom između različitih vinarija i krajnjih kupaca (ugostiteljskih objekata, trgovina, restorana, hotela i drugih poslovnih subjekata). Cilj je razviti informacijski sustav koji digitalizira i automatizira ključne poslovne procese unutar distribucijskog lanca vina.
 
-U trenutnom poslovanju većina procesa, poput izdavanja narudžbi, vođenja kupaca, praćenja zaliha i izrade izvještaja, obavlja se ručno ili pomoću različitih nepovezanih alata (npr. Excel tablica i papirnatih zapisa). Takav pristup otežava praćenje narudžbi, stanja robe, prodajnih rezultata te komunikaciju između distributera, kupaca i vinarija. Predloženo rješenje omogućit će centralizirano upravljanje svim ključnim procesima u distribuciji vina, čime će se povećati učinkovitost poslovanja, točnost podataka i brzina obrade narudžbi. Aplikacija će biti namijenjena zaposlenicima vinarije/distribucije i njihovim partnerima (vinarijama i kupcima), uz mogućnost pristupa putem korisničkog sučelja za prijavu.
+U trenutnom poslovanju većina procesa, poput izdavanja narudžbi, vođenja kupaca, praćenja zaliha i izrade izvještaja, obavlja se ručno ili pomoću različitih nepovezanih alata (npr. Excel tablica i papirnatih zapisa). Takav pristup otežava praćenje narudžbi, stanja robe, prodajnih rezultata te komunikaciju između distributera, kupaca i vinarija. Predloženo rješenje omogućit će centralizirano upravljanje svim ključnim procesima u distribuciji vina, čime će se povećati učinkovitost poslovanja, točnost podataka i brzina obrade narudžbi. Aplikacija će biti namijenjena zaposlenicima vinarije/distribucije i njihovim partnerima (vinarijama i kupcima).
 
-Predloženo rješenje omogućit će lakše i jednostavnije upravljanje svim ključnim procesima u distribuciji vina, čime će se povećati učinkovitost poslovanja, točnost podataka i brzina obrade narudžbi. Aplikacija će biti namijenjena zaposlenicima vinarije/distribucije i njihovim partnerima (vinarijama i kupcima), uz mogućnost pristupa putem korisničkog sučelja za prijavu.
+Predloženo rješenje omogućit će lakše i jednostavnije upravljanje svim ključnim procesima u distribuciji vina, čime će se povećati učinkovitost poslovanja, točnost podataka i brzina obrade narudžbi. 
 
 ## Specifikacija projekta
 Umjesto ovih uputa opišite zahtjeve za funkcionalnošću programskog proizvoda. Pobrojite osnovne funkcionalnosti i za svaku naznačite ime odgovornog člana tima. Opišite buduću arhitekturu programskog proizvoda. Obratite pozornost da bi arhitektura trebala biti višeslojna s odvojenom (dislociranom) bazom podatka koju ćemo za vas mi pripremiti i dati vam pristup naknadno. Također uzmite u obzir da bi svaki član tima treba biti odgovoran za otprilike 3 funkcionalnosti, te da bi opterećenje članova tima trebalo biti ujednačeno. Priložite odgovarajuće dijagrame i skice gdje je to prikladno. Funkcionalnosti sustava bobrojite u tablici ispod koristeći predložak koji slijedi:
 
 Oznaka | Naziv | Kratki opis | Odgovorni član tima
 ------ | ----- | ----------- | -------------------
-F01 | Login | Korisnik se mora prijaviti u sustav kako bi pristupio aplikaciji i funkcijama distribucije vina. | Zlatko Stapić
-F02 | Izdavanje narudžbi | Aplikacija omogućuje distributeru izdavanje narudžbi prema vinarijama. Svaka narudžba sadržavat će vrste i količine vina te podatke o kupcu. Omogućeno je automatsko preuzimanje podataka o vinima iz kataloga. | ...
-F03 | Pregled narudžbi | Aplikacija omogućuje pregled svih narudžbi, njihov status (npr. u obradi, isporučeno, otkazano) i detalje svake narudžbe. Moguće je pretraživanje i sortiranje prema datumu, kupcu ili vrsti vina. | ...
-F04 | Pregled kupaca | Aplikacija omogućuje prikaz svih kupaca, uključujući naziv poslovnog subjekta, adresu, kontakt osobu i broj telefona. U prikazu je dostupan i popis svih narudžbi vezanih uz pojedinog kupca. | ...
-F05 | Izrada dostavnice | Aplikacija omogućuje generiranje dostavnice za svaku isporuku vina prema kupcu. Stavke se mogu dodavati ručno ili preuzeti automatski iz potvrđene narudžbe. | ...
-F06 | Unos kupaca u bazu podataka | Aplikacija omogućuje ručni unos novih kupaca te uvoz popisa kupaca iz Excel ili XML datoteke. | ...
-F07 | Upravljanje katalogom vina | Aplikacija omogućuje prikaz, dodavanje i ažuriranje podataka o vinima (naziv, sorta, cijena, vinarija, godina berbe). | ...
-F08 | Promjena statusa narudžbi | Aplikacija omogućuje promjenu statusa narudžbi (npr. u obradi, poslano, isporučeno). Sustav automatski obavještava kupca e-mailom o svakoj promjeni. | ...
-F09 | Zaprimanje robe | Aplikacija omogućuje upis barkodova s paleta robe ili vina kod zaprimanja robe u skladište te automatsko ažuriranje zaliha. | ...
-F10 | Izrada izvještaja | Aplikacija omogućuje generiranje izvještaja o prodaji, zalihama, vinarijama i kupcima u obliku tabličnih prikaza i grafikona. | ...
-F11 | Izračun provizija | Aplikacija omogućuje izračun provizija za posrednike i prodajne partnere na temelju vrijednosti prodaje u određenom razdoblju. | ...
-F12 | Stvaranje PDF dokumenata | Aplikacija omogućuje automatsko generiranje računa, dostavnica i izvještaja u PDF obliku te njihovo slanje e-mailom kupcima ili vinarijama. | ...
+F01 | Prijava | Prilikom otvaranja aplikacije korisnik ispunjava formu s korisničkim imenom i lozinkom za pristup aplikaciji. | Helena Lacković
+F02 | Upravljanje katalogom vina | Aplikacija omogućuje prikaz, dodavanje i ažuriranje podataka o vinima (naziv, sorta, cijena, vinarija, godina berbe...). | Nikola Jajtić  
+F03 | Pregled kataloga vina | Aplikacija omogućuje kupcima i zaposlenicima grupni pregled kataloga vina te klikom na određeno vino prikazuje detalje o vinu. | Nikola Jajtić
+F04 | Kreiranje narudžbe | Aplikacija omogućuje kupcima izdavanje narudžbi prema vinariji. Svaka narudžba sadržavat će osnovne podatke poput, naziva, cijena i količine vina te podatke o kupcu. | Helena Lacković
+F05 | Pregled narudžbi | Aplikacija omogućuje zaposlenicima vinarije i kupcima pregled svih narudžbi, njihov status (npr. u obradi, isporučeno, otkazano) i detalje svake narudžbe. Moguće je pretraživanje i sortiranje prema datumu, kupcu (u slučaju zaposlenika vinarije) ili vrsti vina. | Helena Lacković
+F06 | Unos kupaca u bazu podataka | Aplikacija omogućuje unos novih kupaca u bazu podataka koji kasnije mogu pristupiti aplikaciji s prethodno unesenim podacima | Borna Ivančić
+F07 | Pregled kupaca | Aplikacija omogućuje prikaz svih kupaca, uključujući naziv poslovnog subjekta, adresu, kontakt osobu i broj telefona. | Borna Ivančić
+F08 | Izrada otpremnice | Aplikacija omogućuje generiranje otpremnice za svaku isporuku vina prema kupcu. Stavke se mogu dodavati ručno ili preuzeti automatski iz potvrđene narudžbe. | Borna Ivančić
+F09 | Promjena statusa narudžbe | Aplikacija omogućuje zaposlenicima promjenu statusa narudžbi (npr. u obradi, poslano, isporučeno). Sustav automatski obavještava kupca e-mailom o svakoj promjeni. | Nikola Jajtić
+F10 | Pregled i upravljanje stanjem na skladištu | Aplikacija omogućuje pregled količine zaliha robe s svim pojedinostima o robi, ručno mijenjanje stanja ili automatsko mijenjanje (prilikom upisa količine robe dobivene nakon dostave od strane dobavljača). | Borna Ivančić
+F11 | Izrada izvještaja | Aplikacija omogućuje generiranje izvještaja o prodaji, zalihama i kupcima u obliku tabličnih prikaza i grafikona. | Helena Lacković
+F12 | Stvaranje PDF dokumenata | Aplikacija omogućuje generiranje računa, dostavnica i izvještaja u PDF obliku ukoliko je ta opcija odabrana | Borna Ivančić
 
 ## Tehnologije i oprema
-Umjesto ovih uputa jasno popišite sve tehnologije, alate i opremu koju ćete koristiti pri implementaciji vašeg rješenja. Projekti se razvijaju koristeći .Net Framework ili .Net Core razvojne okvire, a vrsta projekta može biti WinForms, WPF i UWP. Ne zaboravite planirati korištenje tehnologija u aktivnostima kao što su projektni menadžment ili priprema dokumentacije. Tehnologije koje ćete koristiti bi trebale biti javno dostupne, a ako ih ne budemo obrađivali na vježbama u vašoj dokumentaciji ćete morati navesti način preuzimanja, instaliranja i korištenja onih tehnologija koje su neopbodne kako bi se vaš programski proizvod preveo i pokrenuo. Pazite da svi alati koje ćete koristiti moraju imati odgovarajuću licencu. Što se tiče zahtjeva nastavnika, obvezno je koristiti git i GitHub za verzioniranje programskog koda, GitHub Wiki za pisanje tehničke i projektne dokumentacije, a projektne zadatke je potrebno planirati i pratiti u alatu GitHub projects. 
+Koristit ćemo Visual Studio kao razvojno programsko okruženje u kojem ćemo razvijati svoju aplikaciju. Također, koristit ćemo razvojni okvir .Net Framework te C# programski jezik. Za grafičko sučelje upotrijebit čemo WPF. Za pohranu i upravljanje podataka koristit ćemo bazu podataka s fakultetskog servera koju će nam dodijeliti nastavnici. Za slanje mailova i generiranje PDF-ova koristit ćemo vjerojatno neke biblioteke, ali još ne znamo koje. Verzioniranje programskog koda obavljat ćemo preko gita i GitHuba.
+
