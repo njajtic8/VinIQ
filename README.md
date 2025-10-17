@@ -20,7 +20,7 @@ Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
 Ime i prezime | njajtic23@foi.hr | 0016166456 | njajtic23
 Ime i prezime | bivancic23@foi.hr | 0016166519 | bivancic23
-Ime i prezime | hlackovic23@foi.hr | ... | hlackovic23
+Ime i prezime | hlackovic23@foi.hr | 0023155464 | hlackovic23
 
 ## Opis domene
 Domena projekta obuhvaća poslovanje vinarije koja se bavi veleprodajom, distribucijom vina te posredništvom između različitih vinarija i krajnjih kupaca (ugostiteljskih objekata, trgovina, restorana, hotela i drugih poslovnih subjekata). Cilj je razviti informacijski sustav koji digitalizira i automatizira ključne poslovne procese unutar distribucijskog lanca vina.
