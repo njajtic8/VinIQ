@@ -18,7 +18,7 @@ Nakon vaše prijave bit će vam dodijeljen mentor s kojim ćete tijekom semestra
 
 Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
-Ime i prezime | njajtic23@foi.hr | 000000000 | njajtic23
+Ime i prezime | njajtic23@foi.hr | 0016166456 | njajtic23
 Ime i prezime | bivancic23@foi.hr | 0016166519 | bivancic23
 Ime i prezime | hlackovic23@foi.hr | ... | hlackovic23
 
