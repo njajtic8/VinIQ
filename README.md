@@ -47,7 +47,7 @@ F09 | Promjena statusa narudžbe | Aplikacija omogućuje zaposlenicima promjenu 
 F10 | Pregled i upravljanje stanjem na skladištu | Aplikacija omogućuje pregled količine zaliha robe s svim pojedinostima o robi, ručno mijenjanje stanja ili automatsko mijenjanje (prilikom upisa količine robe dobivene nakon dostave od strane dobavljača). | Borna Ivančić
 F11 | Izrada izvještaja | Aplikacija omogućuje generiranje izvještaja o prodaji, zalihama i kupcima u obliku tabličnih prikaza i grafikona. | Helena Lacković
 F12 | Stvaranje PDF dokumenata | Aplikacija omogućuje generiranje računa, dostavnica i izvještaja u PDF obliku ukoliko je ta opcija odabrana | Borna Ivančić
-
+F13 | Analiza profitabilnosti | Sustav računa profitabilnost po proizvodu, regiji i vremenskom razdoblju koristeći kombinaciju prodajnih i troškovnih podataka te prikazuje rezultate kroz  grafikone. | Helena Lacković
 ## Tehnologije i oprema
 Koristit ćemo Visual Studio kao razvojno programsko okruženje u kojem ćemo razvijati svoju aplikaciju. Također, koristit ćemo razvojni okvir .Net Framework te C# programski jezik. Za grafičko sučelje upotrijebit čemo WPF. Za pohranu i upravljanje podataka koristit ćemo bazu podataka s fakultetskog servera koju će nam dodijeliti nastavnici. Za slanje mailova i generiranje PDF-ova koristit ćemo vjerojatno neke biblioteke, ali još ne znamo koje. Verzioniranje programskog koda obavljat ćemo preko gita i GitHuba.
 
