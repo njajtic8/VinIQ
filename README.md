@@ -44,7 +44,7 @@ F06 | Unos kupaca u bazu podataka | Aplikacija omogućuje unos novih kupaca u ba
 F07 | Pregled kupaca | Aplikacija omogućuje prikaz svih kupaca, uključujući naziv poslovnog subjekta, adresu, kontakt osobu i broj telefona. | Borna Ivančić
 F08 | Izrada otpremnice | Aplikacija omogućuje generiranje otpremnice za svaku isporuku vina prema kupcu. Stavke se mogu dodavati ručno ili preuzeti automatski iz potvrđene narudžbe. | Borna Ivančić
 F09 | Promjena statusa narudžbe | Aplikacija omogućuje zaposlenicima promjenu statusa narudžbi (npr. u obradi, poslano, isporučeno). Sustav automatski obavještava kupca e-mailom o svakoj promjeni. | Nikola Jajtić
-F10 | Pregled i upravljanje stanjem na skladištu | Aplikacija omogućuje pregled količine zaliha robe s svim pojedinostima o robi, ručno mijenjanje stanja ili automatsko mijenjanje (prilikom upisa količine robe dobivene nakon dostave od strane dobavljača). | Borna Ivančić
+F10 | Pregled i upravljanje stanjem na skladištu | Aplikacija omogućuje pregled količine zaliha robe s svim pojedinostima o robi, ručno mijenjanje stanja ili automatsko mijenjanje (prilikom upisa količine robe dobivene nakon dostave od strane dobavljača). | Nikola Jajtić
 F11 | Izrada izvještaja | Aplikacija omogućuje generiranje izvještaja o prodaji, zalihama i kupcima u obliku tabličnih prikaza i grafikona. | Helena Lacković
 F12 | Stvaranje PDF dokumenata | Aplikacija omogućuje generiranje računa, dostavnica i izvještaja u PDF obliku ukoliko je ta opcija odabrana | Borna Ivančić
 F13 | Analiza profitabilnosti | Sustav računa profitabilnost po proizvodu, regiji i vremenskom razdoblju koristeći kombinaciju prodajnih i troškovnih podataka te prikazuje rezultate kroz  grafikone. | Helena Lacković
