@@ -8,6 +8,7 @@
         Title="FrmCatalogWines" Height="450" Width="800">
     <Grid>
         <DataGrid d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,79,0,-79" Name="dgCatalogWines" Loaded="dgCatalogWines_Loaded"/>
+        <Button Content="Briši" HorizontalAlignment="Left" Margin="68,276,0,0" VerticalAlignment="Top" Name="btnDeleteWineFromCatalog" Click="btnDeleteWineFromCatalog_Click"/>
 
     </Grid>
 </Window>

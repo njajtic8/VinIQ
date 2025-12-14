@@ -22,17 +22,17 @@ namespace WinIQ.Forms
     public partial class FrmCatalogWines : Window
     {
         CatalogService catalogService = new CatalogService();
-        int catalog;
-        public FrmCatalogWines(int catalogID)
+        Catalog catalog;
+        public FrmCatalogWines(Catalog catalogID)
         {
             InitializeComponent();
             catalog = catalogID;
 
         }
 
-        private void dgCatalogWines_Loaded(object sender, RoutedEventArgs e)
+        void LoadCatalogWines()
         {
-            var winesInCatalog = catalogService.GetAllWinesFromCatalog(catalog);
+            var winesInCatalog = catalogService.GetAllWinesFromCatalog(catalog.Id_WineCatalog);
             dgCatalogWines.ItemsSource = winesInCatalog;
             dgCatalogWines.Columns[0].Visibility = Visibility.Hidden;
             dgCatalogWines.Columns[5].Visibility = Visibility.Hidden;
@@ -42,6 +42,27 @@ namespace WinIQ.Forms
             dgCatalogWines.Columns[2].Header = "Vrsta";
             dgCatalogWines.Columns[3].Header = "Godina proizvodnje";
             dgCatalogWines.Columns[4].Header = "Cijena(€)";
+
+        }
+        private void dgCatalogWines_Loaded(object sender, RoutedEventArgs e)
+        {
+            LoadCatalogWines();
+           
+
+        }
+
+
+        void deleteWine()
+        {
+            var selectedWine = dgCatalogWines.SelectedItem as Wine;
+            catalogService.RemoveWineFromCatalog(selectedWine, catalog);
+            LoadCatalogWines();
+            
+        }
+        private void btnDeleteWineFromCatalog_Click(object sender, RoutedEventArgs e)
+        {
+            deleteWine();   
+
 
         }
     }
