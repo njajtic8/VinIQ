@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BusinessLogicLayer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,6 +20,20 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class WineCatalogHome : Window
     {
+        private CatalogService catalogService = new CatalogService();
+
+        void LoadCatalogs()
+
+        {
+            var allCatalogs = catalogService.GetCatalogs();
+            dgCatalogs.ItemsSource = allCatalogs;
+            dgCatalogs.Columns[0].Visibility = Visibility.Hidden;
+            dgCatalogs.Columns[3].Visibility = Visibility.Hidden;
+            dgCatalogs.Columns[1].Header = "Naziv";
+            dgCatalogs.Columns[2].Header = "Opis";
+
+        }
+
         public WineCatalogHome()
         {
             InitializeComponent();
@@ -46,10 +61,10 @@ namespace WinIQ.Forms
 
         }
        
-
+       
         private void dgCatalog_Load(object sender, RoutedEventArgs e)
         {
-           
+           LoadCatalogs();
          }
 
 

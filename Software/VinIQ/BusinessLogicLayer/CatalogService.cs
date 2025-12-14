@@ -1,0 +1,24 @@
+﻿using DataAccesLayer;
+using DataAccesLayer.Repositories;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace BusinessLogicLayer
+{
+    public class CatalogService
+    {
+
+        public List<Catalog> GetCatalogs()
+        {
+            using (var catalogRepository = new CatalogRepository())
+            {
+
+                var catalogs = catalogRepository.GetAll().ToList();
+                return catalogs;
+            }
+        }
+    }
+}
