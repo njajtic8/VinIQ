@@ -1,6 +1,8 @@
 ﻿using BusinessLogicLayer;
+using DataAccesLayer;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -34,6 +36,15 @@ namespace WinIQ.Forms
 
         }
 
+        void deleteCatalog()
+        {
+
+            var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
+            if(selectedCatalog != null) 
+            catalogService.RemoveCatalog(selectedCatalog);
+            
+        }
+
         public WineCatalogHome()
         {
             InitializeComponent();
@@ -58,7 +69,8 @@ namespace WinIQ.Forms
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-
+            deleteCatalog();
+            LoadCatalogs();
         }
        
        

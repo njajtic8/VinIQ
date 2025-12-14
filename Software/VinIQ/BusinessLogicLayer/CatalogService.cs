@@ -20,5 +20,14 @@ namespace BusinessLogicLayer
                 return catalogs;
             }
         }
+
+        public int RemoveCatalog(Catalog catalog)
+        {
+            using (var catalogRepository = new CatalogRepository())
+            {
+
+                return catalogRepository.Remove(catalog);
+            }
+        }
     }
 }
