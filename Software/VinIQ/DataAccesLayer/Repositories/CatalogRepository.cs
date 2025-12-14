@@ -17,5 +17,18 @@ namespace DataAccesLayer.Repositories
         {
 
         }
+
+        public IQueryable<Wine> GetWines(int catalogId) 
+        {
+              var sql = from e in Entities
+                        where e.Id_WineCatalog == catalogId
+                         from w in e.Wines
+                        select w;
+
+            return sql;
+
+        }
+
+        
     }
 }

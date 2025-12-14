@@ -65,7 +65,12 @@ namespace WinIQ.Forms
 
         }
 
-     
+     private int getCatalogId()
+        {
+            var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
+            return selectedCatalog.Id_WineCatalog;
+
+        }
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
@@ -79,6 +84,11 @@ namespace WinIQ.Forms
            LoadCatalogs();
          }
 
-
+        private void btnShow_Click(object sender, RoutedEventArgs e)
+        {
+            int id = getCatalogId();
+            FrmCatalogWines frmCatalogWines = new FrmCatalogWines(id);
+            frmCatalogWines.Show();
+        }
     }
 }

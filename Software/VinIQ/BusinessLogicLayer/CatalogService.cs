@@ -29,5 +29,17 @@ namespace BusinessLogicLayer
                 return catalogRepository.Remove(catalog);
             }
         }
+
+        public List<Wine> GetAllWinesFromCatalog(int catalogID)
+        {
+            using (var catalogRepository = new CatalogRepository())
+            {
+
+                var WinesInCatalog = catalogRepository.GetWines(catalogID);
+                return WinesInCatalog.ToList();
+
+            }
+
+        }
     }
 }
