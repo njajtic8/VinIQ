@@ -23,6 +23,8 @@ namespace WinIQ.Forms
     {
         CatalogService catalogService = new CatalogService();
         Catalog givenCatalog;
+        WineService wineService = new WineService();
+        
         public FrmCatalogAdd(Catalog catalog)
         {
             InitializeComponent();
@@ -37,22 +39,61 @@ namespace WinIQ.Forms
 
         private void btnSaveWine_Click(object sender, RoutedEventArgs e)
         {
-            Wine wine = new Wine
+
+
+            if ((txtWineName.Text.Trim() != string.Empty || txtWinePrice.Text.Trim() != string.Empty || txtWineYear.Text.Trim() != string.Empty || txtWineSort.Text.Trim() != string.Empty) && cmbVino.SelectedItem != null)
+                MessageBox.Show("Možes ili upisati ili odabrati postojeće, ne oboje!");
+
+            else if (txtWineName.Text != string.Empty && txtWinePrice.Text.Trim() != string.Empty && txtWineYear.Text.Trim() != string.Empty && txtWineSort.Text.Trim() != string.Empty)
             {
-                Name = txtWineName.Text,
-                Sort = txtWineSort.Text,
-                VintageYear = int.Parse(txtWineYear.Text),
-                Price = int.Parse(txtWinePrice.Text)
-            };
-            catalogService.AddWineIntoCatalog(wine, givenCatalog);
-            Close();
+                Wine wine = new Wine
+                {
+                    Name = txtWineName.Text,
+                    Sort = txtWineSort.Text,
+                    VintageYear = int.Parse(txtWineYear.Text),
+                    Price = int.Parse(txtWinePrice.Text)
+                };
+
+                catalogService.AddWineIntoCatalog(wine, givenCatalog);
+                Close();
+            }
 
 
+            else if (cmbVino.SelectedItem != null)
+            {
+                var selectedWine = cmbVino.SelectedItem as Wine;
+
+
+                Wine wine = new Wine
+                {
+                    Name = selectedWine.Name,
+                    Sort = selectedWine.Sort,
+                    VintageYear = selectedWine.VintageYear,
+                    Price = selectedWine.Price
+                };
+                catalogService.AddWineIntoCatalog(wine, givenCatalog);
+                Close();
+
+            }
+
+             
+            
+
+            
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             catalogName.Content = givenCatalog.Name;
+            var wines = wineService.GetWines();
+            var wineNames = wineService.GetWines();
+            cmbVino.ItemsSource = wineNames;
+        }
+
+        private void cmbVino_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+          
+
         }
     }
 }

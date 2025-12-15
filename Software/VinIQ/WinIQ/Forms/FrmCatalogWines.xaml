@@ -9,6 +9,7 @@
     <Grid>
         <DataGrid d:ItemsSource="{d:SampleData ItemCount=5}" Margin="0,79,0,-79" Name="dgCatalogWines" Loaded="dgCatalogWines_Loaded"/>
         <Button Content="Briši" HorizontalAlignment="Left" Margin="115,276,0,0" VerticalAlignment="Top" Name="btnDeleteWineFromCatalog" Click="btnDeleteWineFromCatalog_Click"/>
+        <Button Content="Ažuriraj" HorizontalAlignment="Left" Margin="56,276,0,0" VerticalAlignment="Top" Name="btnAzuriraj" Click="btnAzuriraj_Click"/>
 
     </Grid>
 </Window>
