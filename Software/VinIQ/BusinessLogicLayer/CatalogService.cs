@@ -53,5 +53,16 @@ namespace BusinessLogicLayer
             }
 
         }
+
+        public bool AddWineIntoCatalog(Wine wine, Catalog catalog)
+        {
+            using (var catalogRepository = new CatalogRepository())
+            {
+
+                var WinesInCatalog = catalogRepository.AddWinesToCatalog(wine, catalog);
+                return WinesInCatalog == 1;
+
+            }
+        }
     }
 }

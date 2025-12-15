@@ -18,12 +18,12 @@ namespace DataAccesLayer.Repositories
 
         }
 
-        public IQueryable<Wine> GetWines(int catalogId) 
+        public IQueryable<Wine> GetWines(int catalogId)
         {
-              var sql = from e in Entities
-                        where e.Id_WineCatalog == catalogId
-                         from w in e.Wines
-                        select w;
+            var sql = from e in Entities
+                      where e.Id_WineCatalog == catalogId
+                      from w in e.Wines
+                      select w;
 
             return sql;
 
@@ -36,7 +36,7 @@ namespace DataAccesLayer.Repositories
 
             if (item == null) return 0;
 
-             var wineToRemove = item.Wines.FirstOrDefault(w => w.Id_Wine == wine.Id_Wine);
+            var wineToRemove = item.Wines.FirstOrDefault(w => w.Id_Wine == wine.Id_Wine);
             if (wineToRemove == null) return 0;
 
             item.Wines.Remove(wineToRemove);
@@ -47,8 +47,23 @@ namespace DataAccesLayer.Repositories
             return 1;
         }
 
+        public int AddWinesToCatalog(Wine wine, Catalog catalog, bool saveChanges = true)
+        {
 
+            var item = Entities.Include("Wines").FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
 
+            if (item != null)
+            {
+                item.Wines.Add(wine);
+                if (saveChanges)
+                {
+                    SaveChanges();
+                    return 1;
+                }
+            }
 
+            return 0;
+
+        }
     }
 }

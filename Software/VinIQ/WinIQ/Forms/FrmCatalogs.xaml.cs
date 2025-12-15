@@ -24,6 +24,7 @@ namespace WinIQ.Forms
     {
         private CatalogService catalogService = new CatalogService();
 
+        Catalog selectedCatalog = new Catalog();
         void LoadCatalogs()
 
         {
@@ -34,6 +35,15 @@ namespace WinIQ.Forms
             dgCatalogs.Columns[1].Header = "Naziv";
             dgCatalogs.Columns[2].Header = "Opis";
 
+        }
+
+        public Catalog ReturnSelectedCatalog()
+        {
+            var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
+            if (selectedCatalog != null)
+                return selectedCatalog;
+            
+            else return null;
         }
 
         void deleteCatalog()
@@ -57,7 +67,9 @@ namespace WinIQ.Forms
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-
+            var selectedCatalog = ReturnSelectedCatalog();
+            FrmCatalogAdd frmCatalogAdd = new FrmCatalogAdd(selectedCatalog);
+            frmCatalogAdd.Show();
         }
 
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
