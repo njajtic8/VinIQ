@@ -29,7 +29,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="1" Content="Katalog vina" Click="btnWineCatalog_Click" Margin="0 0 10 0" FontSize="13">
+            <Button Content="Katalog vina" Click="btnWineCatalog_Click" Margin="128,0,10,0" FontSize="13" Grid.ColumnSpan="2" Height="21" VerticalAlignment="Top">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>

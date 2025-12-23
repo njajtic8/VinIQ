@@ -36,6 +36,8 @@ namespace WinIQ.Forms
 
         private void btnWineCatalog_Click(object sender, RoutedEventArgs e)
         {
+            
+             Close();
 
         }
 
