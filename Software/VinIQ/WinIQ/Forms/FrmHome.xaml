@@ -1,0 +1,92 @@
+﻿<Window x:Class="WinIQ.Forms.FrmHome"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinIQ.Forms"
+        mc:Ignorable="d"
+        Title="FrmHome" Height="450" Width="1000" MinWidth="800" MinHeight="350">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Left" Height="auto"  Text="Zaposlenik" x:Name="txtUser" FontSize="13" TextAlignment="Center" Margin="10 40"></TextBlock>
+        <TextBlock DockPanel.Dock="Top" Text="VinIQ" FontSize="35" TextAlignment="Center" Margin="0 10 0 10"></TextBlock>
+        <Grid DockPanel.Dock="Top" Margin="10 5 10 5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" Content="Vina" Click="btnWines_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="1" Content="Katalog vina" Click="btnWineCatalog_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="2" Content="Narudžbe" Click="btnOrders_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="3" Content="Kupci" Click="btnCustomers_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="4" Content="Otpremnice" Click="btnDeliveryNote_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="5" Content="Skladište" Click="btnWarehouse_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="6" Content="Izvještaji" Click="btnReports_Click" Margin="0 0 10 0" FontSize="13">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+
+
+        </Grid>
+        <Image Source="/backroungWinIQ.png" DockPanel.Dock="Bottom"></Image>
+
+    </DockPanel>
+</Window>
