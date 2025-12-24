@@ -21,7 +21,7 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmOrderUpdate : Window
     {
-        Order selectedOrder;
+         Order selectedOrder;
         OrderService orderService = new OrderService();
         public FrmOrderUpdate(Order order)
         {
@@ -44,17 +44,30 @@ namespace WinIQ.Forms
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            var selectedStatusID = (int)cmbOrderStatus.SelectedValue;
+            MailClient mailClient = new MailClient();
 
+            var selectedStatusID = (int)cmbOrderStatus.SelectedValue;
+            var staroStanje = selectedOrder.OrderStatu.Name;
+            var novoStanje = cmbOrderStatus.SelectedItem;
             selectedOrder.OrderStatus_ID = selectedStatusID;
 
-                           
+
+
+            
              orderService.UpdateOrder(selectedOrder);
 
+           
             FrmOrders frmOrders = new FrmOrders();
             frmOrders.Show();
             Close();
+            string mailPoruka = "Poštovani " + selectedOrder.User.FirstName + " " + selectedOrder.User.LastName  + "\n\n Vaša narudžba br.  "
+              + selectedOrder.Id_Order + " je prešla iz stanja " + staroStanje + " u stanje " + novoStanje +".\n" + "\n\nS poštovanjem, VinIQ tim"
+              ;
+            ;
 
+             
+ 
+            mailClient.sendMail(mailPoruka, selectedOrder.User.Email);
 
         }
     }
