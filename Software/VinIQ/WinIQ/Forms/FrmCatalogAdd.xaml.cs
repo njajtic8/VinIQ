@@ -84,7 +84,7 @@ namespace WinIQ.Forms
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            catalogName.Content = givenCatalog.Name;
+            catalogName.Content = "Dodaj vino u " + givenCatalog.Name;
             var wines = wineService.GetWines();
             var wineNames = wineService.GetWines();
             cmbVino.ItemsSource = wineNames;

@@ -5,13 +5,68 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmOrderUpdate" Height="450" Width="800" Loaded="Window_Loaded">
-    <Grid>
-        <TextBox HorizontalAlignment="Left" Margin="213,108,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" Name="txtOrderNumber" />
-        <ComboBox DisplayMemberPath="Name"
-          SelectedValuePath="Id_OrderStatus" HorizontalAlignment="Left" Margin="213,149,0,0" VerticalAlignment="Top" Width="120" Name="cmbOrderStatus" SelectionChanged="cmbOrderStatus_SelectionChanged"/>
-        <Button Content="Ažuriraj" HorizontalAlignment="Left" Margin="289,187,0,0" VerticalAlignment="Top" Name="btnSave" Click="btnSave_Click"/>
+        Title="FrmOrderUpdate" Height="252" Width="396" Loaded="Window_Loaded">
 
+    <Grid Margin="40">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Grid.Column="0"
+               Content="Broj narudžbe:"
+               VerticalAlignment="Center"/>
+
+        <Label Grid.Row="0" Grid.Column="1"
+               Name="txtOrderNumber"
+               VerticalAlignment="Center"
+               Margin="10,0,0,0"/>
+
+        <Label Grid.Row="2" Grid.Column="0"
+               Content="Stanje narudžbe:"
+               VerticalAlignment="Center"/>
+
+        <ComboBox Grid.Row="2" Grid.Column="1"
+                  Margin="0,0,61,20"
+                  DisplayMemberPath="Name"
+                  SelectedValuePath="Id_OrderStatus"
+                  Name="cmbOrderStatus"
+                  SelectionChanged="cmbOrderStatus_SelectionChanged" Grid.RowSpan="2"/>
+
+        <StackPanel Grid.Row="4" Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Left"
+                    Margin="10,10,0,0"/>
+        <Button
+                    Content="Ažuriraj"
+                    x:Name="btnSave"
+                    Click="btnSave_Click" Margin="10,10,39,0" Grid.Row="4">
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="AliceBlue"/>
+                </Style>
+            </Button.Resources>
+
+        </Button>
+        <Button
+                    Content="Odustani"
+                    x:Name="btnCancel"
+                    Click="btnCancel_Click" Grid.ColumnSpan="2" Margin="143,10,76,0" Grid.Row="4" Height="20" VerticalAlignment="Top">
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="AliceBlue"/>
+                </Style>
+            </Button.Resources>
+        </Button>
     </Grid>
 </Window>

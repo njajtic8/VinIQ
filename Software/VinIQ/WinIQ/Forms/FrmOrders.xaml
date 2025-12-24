@@ -5,22 +5,82 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmOrders" Height="450" Width="800">
-    <Grid>
+        Title="FrmOrders" Height="500" Width="800">
+
+    <Grid Margin="20">
         <Grid.RowDefinitions>
-            <RowDefinition></RowDefinition>
-            <RowDefinition></RowDefinition>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        
-        <DataGrid Name="dgOrders" Loaded="loadDgOrders" Grid.Row="0"></DataGrid>
-        <Button Width="175" Height="25" Content="Promijeni stanje narudžbe" Grid.Row="1" Click="Button_Click">
-            <Button.Resources>
-                <Style TargetType="{x:Type Border}">
-                    <Setter Property="CornerRadius" Value="5"/>
-                    <Setter Property="Background" Value="AliceBlue"/>
-                </Style>
-            </Button.Resources>
-        </Button>
-        
+
+        <TextBlock Grid.Row="0"
+                   Text="VinIQ - narudžbe"
+                   FontSize="35"
+                   TextAlignment="Center"
+                   HorizontalAlignment="Center"
+                   Margin="10 20"/>
+
+        <DataGrid Grid.Row="1"
+                  Name="dgOrders"
+                  Loaded="loadDgOrders"
+                  Width="auto"
+                  Height="auto"
+                  HorizontalAlignment="Center"
+                  Margin="0 10 0 20"/>
+
+        <Grid Grid.Row="2" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Width="125"
+                    Height="25"
+                    Content="Pregledaj narudžbu"
+                    Click="btnShowOrder_click"
+                    Name="btnShowOrder">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Grid.Column="1"
+                    Width="150"
+                    Height="25"
+                    Content="Promijeni stanje narudžbe"
+                    Click="Button_Click"
+                    Margin="10 0 10 0"
+                    Name="btnChangeOrderStatus">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+
+            <Button Grid.Column="2"
+          Width="100"
+          Height="25"
+          Content="Odbij narudžbu"
+          Click="btnDecline_Click"
+                    Name="btnDeclineOrder">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+        </Grid>
+
     </Grid>
 </Window>
