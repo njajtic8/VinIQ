@@ -36,14 +36,15 @@ namespace WinIQ.Forms
 
         private void btnWineCatalog_Click(object sender, RoutedEventArgs e)
         {
-            
-             Close();
-
+            WineCatalogHome wineCatalogHome = new WineCatalogHome();
+            wineCatalogHome.Show();
+ 
         }
 
         private void btnOrders_Click(object sender, RoutedEventArgs e)
         {
-
+            FrmOrders frmOrders = new FrmOrders();
+            frmOrders.Show();
         }
 
         private void btnCustomers_Click(object sender, RoutedEventArgs e)

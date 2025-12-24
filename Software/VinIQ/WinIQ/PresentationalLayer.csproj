@@ -81,6 +81,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmOrderUpdate.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmUpdateWine.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -104,6 +112,12 @@
     </Compile>
     <Compile Include="Forms\FrmHome.xaml.cs">
       <DependentUpon>FrmHome.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmOrders.xaml.cs">
+      <DependentUpon>FrmOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
+      <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmUpdateWine.xaml.cs">
       <DependentUpon>FrmUpdateWine.xaml</DependentUpon>

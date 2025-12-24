@@ -100,7 +100,7 @@ namespace WinIQ.Forms
         {
             Catalog newCatalog = getCatalogId();
             FrmCatalogWines frmCatalogWines = new FrmCatalogWines(newCatalog);
-            frmCatalogWines.Show();
+            frmCatalogWines.ShowDialog();
         }
     }
 }
