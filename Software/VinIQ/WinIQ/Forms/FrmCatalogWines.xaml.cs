@@ -30,7 +30,7 @@ namespace WinIQ.Forms
 
         }
 
-        void LoadCatalogWines()
+        public void LoadCatalogWines()
         {
             var winesInCatalog = catalogService.GetAllWinesFromCatalog(catalog.Id_WineCatalog);
             dgCatalogWines.ItemsSource = winesInCatalog;
@@ -64,6 +64,15 @@ namespace WinIQ.Forms
             deleteWine();   
 
 
+        }
+
+        private void btnAzuriraj_Click(object sender, RoutedEventArgs e)
+        {
+            var wine = dgCatalogWines.SelectedItem as Wine;
+            FrmUpdateWine frmUpdateWine = new FrmUpdateWine(wine);
+            frmUpdateWine.ShowDialog();
+            LoadCatalogWines() ;
+   
         }
     }
 }

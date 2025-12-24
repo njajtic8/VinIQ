@@ -7,12 +7,76 @@
         mc:Ignorable="d"
         Title="WineCatalogHome" Height="450" Width="800">
     <Grid>
-         
-        <DataGrid d:ItemsSource="{d:SampleData ItemCount=5}" Margin="71,28,87,197" Name="dgCatalogs" Loaded="dgCatalog_Load" SelectedItem="dgCatalog_selectedItem"/>
-        <Button Content="Dodaj" Name="btnAdd" HorizontalAlignment="Left" Margin="149,254,0,0" VerticalAlignment="Top" Width="54" Click="btnAdd_Click"/>
-        <Button Content="Ažuriraj" Name="btnUpdate" HorizontalAlignment="Left" Margin="221,254,0,0" VerticalAlignment="Top" Width="66" Click="btnUpdate_Click"/>
-        <Button Content="Briši"  Name="btnDelete" HorizontalAlignment="Left" Margin="303,254,0,0" VerticalAlignment="Top" Width="66" Click="btnDelete_Click"/>
-        <Button Content="Pregledaj" x:Name="btnShow" HorizontalAlignment="Left" Margin="71,254,0,0" VerticalAlignment="Top" Width="54" Click="btnShow_Click"/>
+
+        <DataGrid d:ItemsSource="{d:SampleData ItemCount=5}" 
+          Margin="71,28,87,197" 
+          Name="dgCatalogs" 
+          Loaded="dgCatalog_Load" 
+          SelectionChanged="DataGrid_SelectionChanged"/>
+        <Button Content="Dodaj novo vino"
+        Name="btnAdd"
+        HorizontalAlignment="Left"
+        Margin="137,254,0,0"
+        VerticalAlignment="Top"
+        Width="101"
+        FontSize="13"
+        Click="btnAdd_Click">
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="AliceBlue"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button Content="Ažuriraj"
+        Name="btnUpdate"
+        HorizontalAlignment="Left"
+        Margin="257,254,0,0"
+        VerticalAlignment="Top"
+        Width="66"
+        FontSize="13"
+        Click="btnUpdate_Click">
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="AliceBlue"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button Content="Briši"
+        Name="btnDelete"
+        HorizontalAlignment="Left"
+        Margin="334,254,0,0"
+        VerticalAlignment="Top"
+        Width="66"
+        FontSize="13"
+        Click="btnDelete_Click">
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="AliceBlue"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
+        <Button Content="Pregledaj"
+        x:Name="btnShow"
+        HorizontalAlignment="Left"
+        Margin="71,254,0,0"
+        VerticalAlignment="Top"
+        Width="54"
+        FontSize="13"
+        Click="btnShow_Click">
+            <Button.Resources>
+                <Style TargetType="{x:Type Border}">
+                    <Setter Property="CornerRadius" Value="5"/>
+                    <Setter Property="Background" Value="AliceBlue"/>
+                </Style>
+            </Button.Resources>
+        </Button>
+
 
     </Grid>
 </Window>
