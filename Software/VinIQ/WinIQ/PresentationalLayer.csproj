@@ -122,6 +122,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmWarehouse.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmWarehouseWines.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -150,6 +158,12 @@
     </Compile>
     <Compile Include="Forms\FrmUpdateWine.xaml.cs">
       <DependentUpon>FrmUpdateWine.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmWarehouse.xaml.cs">
+      <DependentUpon>FrmWarehouse.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmWarehouseWines.xaml.cs">
+      <DependentUpon>FrmWarehouseWines.xaml</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>

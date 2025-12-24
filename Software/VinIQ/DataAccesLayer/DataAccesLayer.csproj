@@ -59,6 +59,7 @@
     <Compile Include="Repositories\CatalogRepository.cs" />
     <Compile Include="Repositories\OrderRepository.cs" />
     <Compile Include="Repositories\Repository.cs" />
+    <Compile Include="Repositories\WarehouseRepository.cs" />
     <Compile Include="Repositories\WineRepository.cs" />
   </ItemGroup>
   <ItemGroup>
