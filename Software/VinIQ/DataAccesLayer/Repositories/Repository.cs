@@ -24,6 +24,7 @@ namespace DataAccesLayer.Repositories
         {
             var query = from e in Entities
                         select e;
+
             return query;
         }
 

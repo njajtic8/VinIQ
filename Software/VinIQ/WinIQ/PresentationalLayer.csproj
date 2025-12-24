@@ -65,11 +65,31 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Forms\FrmCatalogAdd.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmCatalogs.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Forms\FrmCatalogWines.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmHome.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmOrders.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmOrderUpdate.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateWine.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -81,11 +101,26 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Forms\FrmCatalogAdd.xaml.cs">
+      <DependentUpon>FrmCatalogAdd.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmCatalogs.xaml.cs">
       <DependentUpon>FrmCatalogs.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmCatalogWines.xaml.cs">
       <DependentUpon>FrmCatalogWines.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmHome.xaml.cs">
+      <DependentUpon>FrmHome.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmOrders.xaml.cs">
+      <DependentUpon>FrmOrders.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
+      <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateWine.xaml.cs">
+      <DependentUpon>FrmUpdateWine.xaml</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>
@@ -126,6 +161,9 @@
       <Project>{fdaba24f-be4e-49e2-bee2-911cee0dc7c4}</Project>
       <Name>EntitiesLayer</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="backroungWinIQ.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
