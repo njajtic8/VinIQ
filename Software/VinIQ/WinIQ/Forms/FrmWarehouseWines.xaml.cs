@@ -40,5 +40,14 @@ namespace WinIQ.Forms
             dgWarehouseWines.Columns[4].Visibility = Visibility.Hidden;
 
         }
+
+        private void btnUpdateQuantity_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedWarehouseItem = dgWarehouseWines.SelectedItem as WarehouseItem;
+            FrmUpdateWineQuantity frmUpdateWineQuantity = new FrmUpdateWineQuantity(selectedWarehouseItem);
+            frmUpdateWineQuantity.Show();
+            Close();
+            
+        }
     }
 }
