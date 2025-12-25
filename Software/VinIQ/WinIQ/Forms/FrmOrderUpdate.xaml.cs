@@ -31,7 +31,7 @@ namespace WinIQ.Forms
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            txtOrderNumber.Text = selectedOrder.Id_Order.ToString();
+            txtOrderNumber.Content = selectedOrder.Id_Order.ToString();
             cmbOrderStatus.ItemsSource = orderService.GetOrderStatuses();
 
 
@@ -69,6 +69,11 @@ namespace WinIQ.Forms
  
             mailClient.sendMail(mailPoruka, selectedOrder.User.Email);
 
+        }
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
         }
     }
 }

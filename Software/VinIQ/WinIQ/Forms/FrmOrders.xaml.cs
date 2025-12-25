@@ -59,5 +59,15 @@ namespace WinIQ.Forms
             Close();
 
         }
+
+        private void btnDecline_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnShowOrder_click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

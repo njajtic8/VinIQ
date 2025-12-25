@@ -59,7 +59,9 @@ namespace WinIQ.Forms
 
         private void btnWarehouse_Click(object sender, RoutedEventArgs e)
         {
-
+            FrmWarehouse frmWarehouse = new FrmWarehouse();
+            frmWarehouse.Show();
+            
         }
 
         private void btnReports_Click(object sender, RoutedEventArgs e)
