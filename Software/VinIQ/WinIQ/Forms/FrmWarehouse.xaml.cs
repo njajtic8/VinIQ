@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using DataAccesLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,23 +29,13 @@ namespace WinIQ.Forms
 
         private void btnShowWarehouses_Click(object sender, RoutedEventArgs e)
         {
+            var selectedWarehouse = dgWarehouses.SelectedItem as Warehouse;
+            FrmWarehouseWines frmWarehouseWines = new FrmWarehouseWines(selectedWarehouse);
+            frmWarehouseWines.Show();
 
         }
 
-        private void btnAddWarehouse_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void btnUpdateWarehouse_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
-
-        private void btnDeleteWarehouse_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+     
 
         private void dgWarehouses_Load(object sender, RoutedEventArgs e)
         {

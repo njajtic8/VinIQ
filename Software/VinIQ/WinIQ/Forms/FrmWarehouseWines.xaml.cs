@@ -1,4 +1,6 @@
-﻿using System;
+﻿using BusinessLogicLayer;
+using DataAccesLayer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +21,24 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmWarehouseWines : Window
     {
-        public FrmWarehouseWines()
+        Warehouse selectedWarehouse;
+        WarehouseService warehouseService = new WarehouseService();
+        public FrmWarehouseWines(Warehouse warehouse)
         {
             InitializeComponent();
+            selectedWarehouse = warehouse;
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            lblWarehouseName.Content = selectedWarehouse.Name;
+            dgWarehouseWines.ItemsSource = warehouseService.GetWinesInWarehouse(selectedWarehouse);
+            dgWarehouseWines.Columns[2].Header = "Vino";
+            dgWarehouseWines.Columns[3].Header = "Količina";
+            dgWarehouseWines.Columns[0].Visibility = Visibility.Hidden;
+            dgWarehouseWines.Columns[1].Visibility = Visibility.Hidden; 
+            dgWarehouseWines.Columns[4].Visibility = Visibility.Hidden;
+
         }
     }
 }

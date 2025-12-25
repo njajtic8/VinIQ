@@ -19,5 +19,14 @@ namespace BusinessLogicLayer
             }
         }
 
+        public List<WarehouseItem> GetWinesInWarehouse(Warehouse warehouse)
+        {
+            using (var repo = new WarehouseRepository())
+            {
+                return repo.GetWinesFromWarehouse(warehouse).ToList();
+            }
+
+        }
+
     }
 }
