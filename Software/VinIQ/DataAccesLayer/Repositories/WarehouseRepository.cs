@@ -22,20 +22,26 @@ namespace DataAccesLayer.Repositories
         {
             var sql = from e in Context.WarehouseItems.Include("Wine").Include("Warehouse")
                       where e.Warehouse_ID == warehouse.Id_Warehouse
-                      
+
 
                       select e;
 
             return sql;
-                      
-                      
-                      
-                      
-                      
-
-             
 
         }
 
+        public int UpdateWineQuantity(WarehouseItem warehouseItem, bool saveChanges = true)
+        {
+            var existing = Context.WarehouseItems.Find(warehouseItem.Warehouse_ID, warehouseItem.Wine_ID);
+            if (existing != null)
+            {
+                  existing.Quantity = warehouseItem.Quantity;
+                if (saveChanges) SaveChanges();
+                return 1;
+
+            }
+            return 0;
+
+        }
     }
 }

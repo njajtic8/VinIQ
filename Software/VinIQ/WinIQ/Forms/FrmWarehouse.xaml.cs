@@ -31,6 +31,7 @@ namespace WinIQ.Forms
         {
             var selectedWarehouse = dgWarehouses.SelectedItem as Warehouse;
             FrmWarehouseWines frmWarehouseWines = new FrmWarehouseWines(selectedWarehouse);
+            Close();
             frmWarehouseWines.Show();
 
         }

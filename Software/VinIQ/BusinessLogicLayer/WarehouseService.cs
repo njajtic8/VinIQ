@@ -28,5 +28,14 @@ namespace BusinessLogicLayer
 
         }
 
+
+        public bool UpdateQuantityOfWine(WarehouseItem warehouseItem)
+        {
+            using (var repo = new WarehouseRepository())
+            {
+                return repo.UpdateWineQuantity(warehouseItem, true) > 0;
+            }
+
+        }
     }
 }
