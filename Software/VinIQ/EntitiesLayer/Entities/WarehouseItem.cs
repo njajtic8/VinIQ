@@ -17,11 +17,11 @@ namespace DataAccesLayer
         [Column(Order = 1)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]
         public int Wine_ID { get; set; }
-
+        public virtual Wine Wine { get; set; }
         public int Quantity { get; set; }
 
         public virtual Warehouse Warehouse { get; set; }
 
-        public virtual Wine Wine { get; set; }
+      
     }
 }

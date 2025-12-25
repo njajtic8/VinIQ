@@ -5,8 +5,23 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmWarehouseWines" Height="450" Width="800">
-    <Grid>
-        
+        Title="FrmWarehouseWines" Height="450" Width="800" Loaded="Window_Loaded">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Name="lblWarehouseName"
+           HorizontalAlignment="Center"
+           FontSize="35"/>
+
+        <DataGrid Name="dgWarehouseWines"
+              Grid.Row="1"
+              HorizontalAlignment="Center"
+              VerticalAlignment="Top"
+              Width="Auto"
+              Height="Auto"/>
     </Grid>
+
 </Window>

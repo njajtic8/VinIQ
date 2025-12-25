@@ -18,6 +18,24 @@ namespace DataAccesLayer.Repositories
 
         }
 
+        public IQueryable<WarehouseItem> GetWinesFromWarehouse(Warehouse warehouse)
+        {
+            var sql = from e in Context.WarehouseItems.Include("Wine").Include("Warehouse")
+                      where e.Warehouse_ID == warehouse.Id_Warehouse
+                      
+
+                      select e;
+
+            return sql;
+                      
+                      
+                      
+                      
+                      
+
+             
+
+        }
 
     }
 }
