@@ -222,6 +222,9 @@
   <ItemGroup>
     <Resource Include="backroungWinIQ.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Forms\loginpicture.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
