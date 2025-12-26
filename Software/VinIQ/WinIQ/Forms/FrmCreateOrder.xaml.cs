@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using DataAccesLayer;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -55,7 +56,54 @@ namespace WinIQ.Forms
     
         }
 
+        private void cmbKatalog_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (cmbKatalog.SelectedItem is Catalog katalog)
+            {
+                var vina = catalogService.GetAllWinesFromCatalog(katalog.Id_WineCatalog);
+                dgVina.ItemsSource = vina;
+            }
+        }
 
+        private void btnDodajUKosaricu_Click(object sender, RoutedEventArgs e)
+        {
+            if (dgVina.SelectedItem is Wine vino)
+            {
+                if (!int.TryParse(txtKolicina.Text, out int kolicina) || kolicina <= 0)
+                {
+                    MessageBox.Show("Unesite ispravnu količinu." ,"Upozorenje!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                var postojeca = kosarica.FirstOrDefault(item => item.WineId == vino.Id_Wine);
+                if (postojeca != null)
+                {
+                    postojeca.Quantity += kolicina;
+                }
+                else
+                {
+                    kosarica.Add(new CartItem
+                    {
+                        WineId = vino.Id_Wine,
+                        WineName = vino.Name,
+                        Price = vino.Price,
+                        Quantity = kolicina
+                    });
+                }
+                dgKosarica.Items.Refresh();
+                AzurirajUkupno();
+            }
+            else
+            {
+                MessageBox.Show("Odaberite vino iz kataloga.", "Upozorenje!", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void AzurirajUkupno()
+        {
+            int ukupno = kosarica.Sum(item => item.Total);
+            lblUkupno.Text = $"Ukupno: {ukupno} €";
+        }
 
         private void btnSpremiNarudzbu_Click(object sender, RoutedEventArgs e)
         {
@@ -67,14 +115,8 @@ namespace WinIQ.Forms
 
         }
 
-        private void btnDodajUKosaricu_Click(object sender, RoutedEventArgs e)
-        {
 
-        }
 
-        private void cmbKatalog_SelectionChanged(object sender, SelectionChangedEventArgs e)
-        {
 
-        }
     }
 }
