@@ -29,31 +29,9 @@ namespace DataAccesLayer.Repositories
             return 1;
         }
 
-        public User Authenticate(string username, string password) {
-            var user = Entities.FirstOrDefault(u => u.Username == username && u.Password == password);
-            return user;
+        public User GetUser(string username, string password) { 
+            return Entities.FirstOrDefault(u => u.Username == username && u.Password == password);
         }
 
-        public User GetWorker(string username, string password)
-        {
-            var user = Entities.FirstOrDefault(u => u.Username == username && u.Password == password && u.Type == "zaposlenik");
-            return user;
-        }
-
-        public User GetCustomer(string username, string password)
-        {
-            var user = Entities.FirstOrDefault(u => u.Username == username && u.Password == password && u.Type == "Kupac");
-            return user;
-        }
-
-        public User GetUserById(int userId)
-        {
-            return Entities.Find(userId);
-        }
-
-        public User GetUserByUsername(string username)
-        {
-            return Entities.FirstOrDefault(u => u.Username == username);
-        }
     }
 }

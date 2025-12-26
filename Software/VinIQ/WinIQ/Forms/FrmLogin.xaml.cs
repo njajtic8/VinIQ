@@ -42,36 +42,40 @@ namespace WinIQ.Forms
 
             UserService userService = new UserService();
 
-            User worker = userService.GetWorker(username, password);
+            User user = userService.GetUser(username, password);
 
-            if (worker != null)
+            if (user != null)
             {
-                CurrentUser = worker;
-                MessageBox.Show("Uspješno ste se prijavili kao zaposlenik!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
+                CurrentUser = user;
+                if (user.Type.ToLower() == "zaposlenik")
+                {
+                    MessageBox.Show("Uspješno ste se prijavili kao zaposlenik!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                FrmHome frmHome = new FrmHome();
-                frmHome.Show();
+                    FrmHome frmHome = new FrmHome();
+                    frmHome.Show();
+                    this.Close();
+                }
+
+                else
+                {
+
+                    MessageBox.Show("Uspješno ste se prijavili kao kupac!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    FrmHome frmHome = new FrmHome();
+                    frmHome.Show();
+                }
                 this.Close();
-                return;
             }
 
-            User customer = userService.GetCustomer(username, password);
 
-            if (customer != null)
+            else
             {
-                CurrentUser = customer;
-                MessageBox.Show("Uspješno ste se prijavili kao kupac!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                FrmHome frmHome = new FrmHome();
-                frmHome.Show();
-                this.Close();
-                return;
+                MessageBox.Show("Pogrešno korisničko ime ili lozinka!", "Greška!", MessageBoxButton.OK, MessageBoxImage.Error);
+                txtPassword.Clear();
             }
 
-            MessageBox.Show("Pogrešno korisničko ime ili lozinka!", "Greška!", MessageBoxButton.OK, MessageBoxImage.Error);
-            txtPassword.Clear();
+
         }
-
-
     }
 }
+
