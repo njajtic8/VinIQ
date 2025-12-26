@@ -1,5 +1,7 @@
-﻿using System;
+﻿using BusinessLogicLayer;
+using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,9 +21,38 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmCreateOrder : Window
     {
+        private CatalogService catalogService = new CatalogService();
+        private OrderService orderService = new OrderService();
+        private ObservableCollection<CartItem> kosarica = new ObservableCollection<CartItem>();
         public FrmCreateOrder()
         {
             InitializeComponent();
+            dgKosarica.ItemsSource = kosarica;
+            UcitajKataloge();
+        }
+
+        private void UcitajKataloge()
+        {
+            var katalozi = catalogService.GetCatalogs();
+            cmbKatalog.ItemsSource = katalozi;
+            cmbKatalog.DisplayMemberPath = "Name";
+            
+            if (katalozi.Count > 0)
+            {
+               cmbKatalog.SelectedIndex = 0;
+            }
+        }
+
+
+        public class CartItem
+        {
+            public int WineId { get; set; }
+            public string WineName { get; set; }
+            public decimal Price { get; set; }
+            public int Quantity { get; set; }
+
+            public int Total => (int)(Price * Quantity);
+    
         }
     }
 }
