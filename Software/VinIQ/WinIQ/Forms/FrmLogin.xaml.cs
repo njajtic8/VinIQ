@@ -1,5 +1,8 @@
-﻿using System;
+﻿using BusinessLogicLayer;
+using DataAccesLayer;
+using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,6 +22,8 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmLogin : Window
     {
+        public static User CurrentUser { get; set; }
+
         public FrmLogin()
         {
             InitializeComponent();
@@ -26,7 +31,18 @@ namespace WinIQ.Forms
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            string username = txtUsername.Text.Trim();
+            string password = txtPassword.Password;
 
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Unesite korisničko ime i lozinku!", "Upozorenje!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            
         }
+
+
     }
 }
