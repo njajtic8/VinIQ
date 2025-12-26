@@ -51,5 +51,13 @@ namespace DataAccesLayer.Repositories
             Context.OrderItems.Add(orderItem);
             SaveChanges();
         }
+
+        public List<OrderItem> GetOrderItems(int orderId)
+        {
+            return Context.OrderItems
+                .Include("Wine")
+                .Where(oi => oi.Id_Order == orderId)
+                .ToList();
+        }
     }
 }

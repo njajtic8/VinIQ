@@ -98,6 +98,14 @@ namespace BusinessLogicLayer
                 return true;
             }
         }
+
+        public List<OrderItem> GetOrderItems(int orderId)
+        {
+            using (var orderRepository = new OrderRepository())
+            {
+                return orderRepository.GetOrderItems(orderId);
+            }
+        }
     }
 }
     

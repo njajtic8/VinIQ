@@ -67,7 +67,15 @@ namespace WinIQ.Forms
 
         private void btnShowOrder_click(object sender, RoutedEventArgs e)
         {
+            var selectedOrder = dgOrders.SelectedItem as Order;
 
+            if (selectedOrder == null)
+            {
+                                MessageBox.Show("Molimo odaberite narudžbu za prikaz.", "Upozorenje!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            FrmOrderDetails frmOrderDetails = new FrmOrderDetails(selectedOrder);
+            frmOrderDetails.ShowDialog();
         }
 
         private void btnCreateNewOrder_Click(object sender, RoutedEventArgs e)
