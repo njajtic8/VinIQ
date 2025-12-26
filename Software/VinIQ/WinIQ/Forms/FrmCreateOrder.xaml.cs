@@ -54,5 +54,27 @@ namespace WinIQ.Forms
             public int Total => (int)(Price * Quantity);
     
         }
+
+
+
+        private void btnSpremiNarudzbu_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnOdustani_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnDodajUKosaricu_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void cmbKatalog_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }
