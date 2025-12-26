@@ -38,7 +38,7 @@
             <TextBlock Text="Količina:" VerticalAlignment="Center" Margin="0,0,10,0"/>
             <TextBox x:Name="txtKolicina" Width="60" Text="1"/>
             <Button x:Name="btnDodajUKosaricu" Content="Dodaj u košaricu" Margin="10,0" Padding="10,5" Click="btnDodajUKosaricu_Click"  />
-            <Button x:Name="btnUkloniIzKosarice" Content="Ukloni iz košarice" Padding="10,5"  />
+            <Button x:Name="btnUkloniIzKosarice" Content="Ukloni iz košarice" Padding="10,5" Click="btnUkloniIzKosarice_Click"  />
         </StackPanel>
 
         

@@ -115,8 +115,14 @@ namespace WinIQ.Forms
 
         }
 
-
-
-
+        private void btnUkloniIzKosarice_Click(object sender, RoutedEventArgs e)
+        {
+            if (dgKosarica.SelectedItem is CartItem stavka)
+            {
+                kosarica.Remove(stavka);
+                dgKosarica.Items.Refresh();
+                AzurirajUkupno();
+            }
+        }
     }
 }
