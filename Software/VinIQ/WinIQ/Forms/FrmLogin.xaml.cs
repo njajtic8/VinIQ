@@ -40,7 +40,36 @@ namespace WinIQ.Forms
                 return;
             }
 
-            
+            UserService userService = new UserService();
+
+            User worker = userService.GetWorker(username, password);
+
+            if (worker != null)
+            {
+                CurrentUser = worker;
+                MessageBox.Show("Uspješno ste se prijavili kao zaposlenik!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                FrmHome frmHome = new FrmHome();
+                frmHome.Show();
+                this.Close();
+                return;
+            }
+
+            User customer = userService.GetCustomer(username, password);
+
+            if (customer != null)
+            {
+                CurrentUser = customer;
+                MessageBox.Show("Uspješno ste se prijavili kao kupac!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                FrmHome frmHome = new FrmHome();
+                frmHome.Show();
+                this.Close();
+                return;
+            }
+
+            MessageBox.Show("Pogrešno korisničko ime ili lozinka!", "Greška!", MessageBoxButton.OK, MessageBoxImage.Error);
+            txtPassword.Clear();
         }
 
 

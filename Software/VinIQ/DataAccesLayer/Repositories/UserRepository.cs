@@ -36,7 +36,7 @@ namespace DataAccesLayer.Repositories
 
         public User GetWorker(string username, string password)
         {
-            var user = Entities.FirstOrDefault(u => u.Username == username && u.Password == password && u.Type == "Radnik");
+            var user = Entities.FirstOrDefault(u => u.Username == username && u.Password == password && u.Type == "zaposlenik");
             return user;
         }
 
