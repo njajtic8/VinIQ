@@ -92,6 +92,28 @@ namespace BusinessLogicLayer
                     orderRepository.AddOrderItem(item);
                 }
 
+                foreach (var item in orderItems)
+                {
+                    int preostalaKolicina = item.Quantity;
+
+                    foreach (var warehouse in allWarehouses)
+                    {
+                        if (preostalaKolicina <= 0)
+                            break;
+
+                        var warehouseItems = warehouseRepository.GetWinesFromWarehouse(warehouse).ToList();
+                        var wineInWarehouse = warehouseItems.FirstOrDefault(wi => wi.Wine_ID == item.Id_Wine);
+
+                        if (wineInWarehouse != null && wineInWarehouse.Quantity > 0)
+                        {
+                            int smanjiZa = Math.Min(preostalaKolicina, preostalaKolicina);
+                            wineInWarehouse.Quantity -= smanjiZa;
+                            warehouseRepository.UpdateWineQuantity(wineInWarehouse);
+                            preostalaKolicina -= smanjiZa;
+                        }
+                    }
+                }
+
                 MailClient mailPotvrda = new MailClient();
                 mailPotvrda.sendMail(userEmail, $"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.");
 
