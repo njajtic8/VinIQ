@@ -61,7 +61,7 @@ namespace BusinessLogicLayer
                     if (totalAvailable < item.Quantity)
                     {
                         MailClient mail = new MailClient();
-                        mail.sendMail(userEmail, "Narudžba odbijena zbog nedovoljnih zaliha.");
+                        mail.sendMail( "Narudžba odbijena zbog nedovoljnih zaliha.", userEmail);
                         return false;
                     }
                 }
@@ -92,25 +92,14 @@ namespace BusinessLogicLayer
                     orderRepository.AddOrderItem(item);
                 }
 
-                if (!string.IsNullOrEmpty(userEmail))
-                {
-                    try
-                    {
-                        MailClient mail = new MailClient();
-                        mail.sendMail($"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.", userEmail);
-                    }
-                    catch (Exception ex)
-                    {
-                        
-                        System.Diagnostics.Debug.WriteLine($"Greška pri slanju maila: {ex.Message}");
-                    }
-                }
+                MailClient mailPotvrda = new MailClient();
+                mailPotvrda.sendMail(userEmail, $"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.");
 
                 return true;
             }
         }
-        }
     }
+}
     
 
 
