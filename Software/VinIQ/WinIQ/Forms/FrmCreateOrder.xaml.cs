@@ -30,6 +30,8 @@ namespace WinIQ.Forms
             InitializeComponent();
             dgKosarica.ItemsSource = kosarica;
             UcitajKataloge();
+
+            MessageBox.Show($"Email: '{FrmLogin.CurrentUser.Email}'");
         }
 
         private void UcitajKataloge()
@@ -107,12 +109,33 @@ namespace WinIQ.Forms
 
         private void btnSpremiNarudzbu_Click(object sender, RoutedEventArgs e)
         {
+            if (kosarica.Count == 0)
+            {
+                MessageBox.Show("Košarica je prazna!", "Upozorenje!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
+            var orderItems = kosarica.Select(item => new OrderItem
+            {
+                Id_Wine = item.WineId,
+                Quantity = item.Quantity,
+            }).ToList();
+
+            bool success = orderService.CreateOrder(FrmLogin.CurrentUser.ID_User, orderItems, FrmLogin.CurrentUser.Email);
+
+            if (success) { 
+                MessageBox.Show("Narudžba je uspješno kreirana.", "Informacija", MessageBoxButton.OK, MessageBoxImage.Information);
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Narudžba nije kreirana zbog nedovoljnih zaliha.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
 
         private void btnOdustani_Click(object sender, RoutedEventArgs e)
         {
-
+            this.Close();
         }
 
         private void btnUkloniIzKosarice_Click(object sender, RoutedEventArgs e)
@@ -124,5 +147,7 @@ namespace WinIQ.Forms
                 AzurirajUkupno();
             }
         }
+
+
     }
 }

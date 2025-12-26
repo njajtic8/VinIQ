@@ -33,6 +33,12 @@ namespace BusinessLogicLayer
                 return false;
             }
 
+
+            if (string.IsNullOrWhiteSpace(userEmail) || !userEmail.Contains("@"))
+            {
+                userEmail = null;
+            }
+
             using (var warehouseRepository = new WarehouseRepository())
             using (var wineRepository = new WineRepository())
             {
@@ -86,14 +92,25 @@ namespace BusinessLogicLayer
                     orderRepository.AddOrderItem(item);
                 }
 
-                MailClient mailPotvrda = new MailClient();
-                mailPotvrda.sendMail(userEmail, $"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.");
+                if (!string.IsNullOrEmpty(userEmail))
+                {
+                    try
+                    {
+                        MailClient mail = new MailClient();
+                        mail.sendMail($"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.", userEmail);
+                    }
+                    catch (Exception ex)
+                    {
+                        
+                        System.Diagnostics.Debug.WriteLine($"Greška pri slanju maila: {ex.Message}");
+                    }
+                }
 
                 return true;
             }
         }
+        }
     }
-}
     
 
 
