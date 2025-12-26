@@ -69,5 +69,15 @@ namespace WinIQ.Forms
         {
 
         }
+
+        private void btnCreateNewOrder_Click(object sender, RoutedEventArgs e)
+        {
+            FrmCreateOrder frmCreateOrder = new FrmCreateOrder();
+            frmCreateOrder.ShowDialog();
+
+
+            showOrders();
+
+        }
     }
 }
