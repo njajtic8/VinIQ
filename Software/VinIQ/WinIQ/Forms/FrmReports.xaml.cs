@@ -66,6 +66,21 @@ namespace WinIQ.Forms
             }
         }
 
+        private void GenerirajPoStatusu(List<Order> orders)
+        {
+            var rezultat = orders
+                .GroupBy(o => o.OrderStatu?.Name ?? "Nepoznat")
+                .Select(g => new
+                {
+                    Status = g.Key,
+                    BrojNarudzbi = g.Count(),
+                    UkupniIznos = g.Sum(o => o.TotalAmount)
+                })
+                .ToList();
+
+            dgRezultati.ItemsSource = rezultat;
+        }
+
         private void GenerirajPoVinu(List<Order> orders)
         {
             var sveStavke = new List<OrderItem>();
