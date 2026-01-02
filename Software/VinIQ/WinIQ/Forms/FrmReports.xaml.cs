@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BusinessLogicLayer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,14 +20,50 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmReports : Window
     {
+        private OrderService orderService = new OrderService();
         public FrmReports()
         {
             InitializeComponent();
+            cmbTipIzvjestaja.SelectedIndex = 0;
+            dpOd.SelectedDate = DateTime.Now.AddMonths(-1);
+            dpDo.SelectedDate = DateTime.Now;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
+            if (cmbTipIzvjestaja.SelectedIndex < 0)
+            {
+                MessageBox.Show("Molimo odaberite tip izvještaja.", "Upozorenje!", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
+            var orders = orderService.GetOrders();
+
+            if (dpOd.SelectedDate.HasValue)
+            {
+                orders = orders.Where(o => o.Date >= dpOd.SelectedDate.Value).ToList();
+            }
+            if (dpDo.SelectedDate.HasValue)
+            {
+                orders = orders.Where(o => o.Date >= dpDo.SelectedDate.Value).ToList();
+            }
+
+            switch (cmbTipIzvjestaja.SelectedIndex)
+            {
+                case 0:
+                    GenerirajPoKupcu(orders);
+                    break;
+                case 1:
+                    GenerirajPoVinu(orders);
+                    break;
+                case 2:
+                    GenerirajPoStatusu(orders);
+                    break;
+                case 3:
+                    GenerirajPoMjesecu(orders);
+                    break;
+            }
         }
+
     }
 }
