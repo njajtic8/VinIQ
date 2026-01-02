@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using DataAccesLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -65,5 +66,16 @@ namespace WinIQ.Forms
             }
         }
 
+        private void GenerirajPoKupcu(List<Order> orders)
+        {
+            var rezultat = orders.GroupBy(o => o.User?.ToString() ?? "Nepoznat").Select(g => new
+            {
+                Kupac = g.Key,
+                UkupnoNarudzbi = g.Count(),
+                UkupnoIznos = g.Sum(o => o.TotalAmount)
+            }).OrderByDescending(x => x.UkupnoIznos).ToList();
+
+            dgRezultati.ItemsSource = rezultat;
+        }
     }
 }
