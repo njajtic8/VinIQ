@@ -66,6 +66,29 @@ namespace WinIQ.Forms
             }
         }
 
+        private void GenerirajPoVinu(List<Order> orders)
+        {
+            var sveStavke = new List<OrderItem>();
+            foreach (var order in orders)
+            {
+                var stavke = orderService.GetOrderItems(order.Id_Order);
+                sveStavke.AddRange(stavke);
+            }
+
+            var rezultat = sveStavke
+                .GroupBy(s => s.Wine?.Name ?? "Nepoznato")
+                .Select(g => new
+                {
+                    Vino = g.Key,
+                    UkupnoKolicina = g.Sum(s => s.Quantity),
+                    UkupnoProizvodnja = g.Sum(s => s.Quantity * (s.Wine?.Price ?? 0))
+                })
+                .OrderByDescending(x => x.UkupnoKolicina)
+                .ToList();
+
+            dgRezultati.ItemsSource = rezultat;
+        }
+
         private void GenerirajPoKupcu(List<Order> orders)
         {
             var rezultat = orders.GroupBy(o => o.User?.ToString() ?? "Nepoznat").Select(g => new
