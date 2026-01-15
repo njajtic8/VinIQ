@@ -37,5 +37,13 @@ namespace BusinessLogicLayer
                 return repo.AddCustomer(customer) > 0;
             }
         }
+
+        public bool UpdateCustomer(Customer customer)
+        {
+            using (var repo = new DataAccesLayer.Repositories.CustomerRepository())
+            {
+                return repo.Update(customer, true) > 0;
+            }
+        }
     }
 }

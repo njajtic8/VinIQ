@@ -13,7 +13,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Naslov -->
         <TextBlock Text="Pregled kupaca"
                    FontSize="18"
                    FontWeight="Bold"
@@ -22,6 +21,7 @@
         <DataGrid x:Name="dgCustomers"
                   Grid.Row="1"
                   AutoGenerateColumns="True"
+                  AutoGeneratingColumn="dgCustomers_AutoGeneratingColumn"
                   IsReadOnly="True"
                   SelectionMode="Single"
                   SelectionUnit="FullRow"

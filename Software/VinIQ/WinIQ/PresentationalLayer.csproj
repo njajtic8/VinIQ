@@ -94,6 +94,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Forms\FrmAddCustomer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmCatalogAdd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -122,6 +126,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmUpdateCustomer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmUpdateWine.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -146,6 +154,9 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Forms\FrmAddCustomer.xaml.cs">
+      <DependentUpon>FrmAddCustomer.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmCatalogAdd.xaml.cs">
       <DependentUpon>FrmCatalogAdd.xaml</DependentUpon>
     </Compile>
@@ -166,6 +177,9 @@
     </Compile>
     <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
       <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateCustomer.xaml.cs">
+      <DependentUpon>FrmUpdateCustomer.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmUpdateWine.xaml.cs">
       <DependentUpon>FrmUpdateWine.xaml</DependentUpon>

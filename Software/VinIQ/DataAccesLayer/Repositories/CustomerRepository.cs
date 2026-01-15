@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using System.Linq;
+using System.Runtime.Remoting.Contexts;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -10,10 +12,6 @@ namespace DataAccesLayer.Repositories
     {
         public CustomerRepository() : base(new Database())
         {
-        }
-        public override int Update(Customer entity, bool saveChanges)
-        {
-            throw new NotImplementedException();
         }
 
         public IQueryable<Customer> GetCustomers()
@@ -44,6 +42,27 @@ namespace DataAccesLayer.Repositories
             if (saveChanges)
                 return Context.SaveChanges();
             return 1;
+        }
+
+        public override int Update(Customer entity, bool saveChanges)
+        {
+            var sql = from c in Entities
+                      where c.Id_Customer == entity.Id_Customer
+                      select c;
+            var item = sql.FirstOrDefault();
+            if (item == null) return 0;
+            item.Id_Customer = entity.Id_Customer;
+            item.FirstName = entity.FirstName;
+            item.LastName = entity.LastName;
+            item.OIB = entity.OIB;
+            item.Email = entity.Email;
+            item.Username = entity.Username;
+            if (!string.IsNullOrWhiteSpace(entity.Password))
+            {
+                item.Password = entity.Password;
+            }
+
+            return Context.SaveChanges();
         }
     }
 }
