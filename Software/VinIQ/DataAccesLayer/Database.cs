@@ -22,6 +22,8 @@ namespace DataAccesLayer
         public virtual DbSet<Wine> Wines { get; set; }
         public virtual DbSet<Customer> Customers { get; set; }
 
+        public virtual DbSet<DeliveryNote> DeliveryNotes { get; set; }
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Catalog>()

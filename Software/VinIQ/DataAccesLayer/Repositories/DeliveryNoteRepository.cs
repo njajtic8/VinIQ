@@ -4,10 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccesLayer
+namespace DataAccesLayer.Repositories
 {
-    public class Class1
+    public class DeliveryNoteRepository
     {
-        
     }
 }
