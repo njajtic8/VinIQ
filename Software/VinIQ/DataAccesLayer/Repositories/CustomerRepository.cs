@@ -1,0 +1,49 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DataAccesLayer.Repositories
+{
+    public class CustomerRepository : Repository<Customer>
+    {
+        public CustomerRepository() : base(new Database())
+        {
+        }
+        public override int Update(Customer entity, bool saveChanges)
+        {
+            throw new NotImplementedException();
+        }
+
+        public IQueryable<Customer> GetCustomers()
+        {
+            var sql = from c in Entities
+                      select c;
+            return sql;
+        }
+        public Customer GetCustomerById(int customerId)
+        {
+            var sql = from c in Entities
+                      where c.Id_Customer == customerId
+                      select c;
+            return sql.FirstOrDefault();
+        }
+        public int RemoveCustomer(Customer customer, bool saveChanges = true)
+        {
+            var item = Entities.FirstOrDefault(c => c.Id_Customer == customer.Id_Customer);
+            if (item == null) return 0;
+            Entities.Remove(item);
+            if (saveChanges)
+                return Context.SaveChanges();
+            return 1;
+        }
+        public int AddCustomer(Customer customer, bool saveChanges = true)
+        {
+            Entities.Add(customer);
+            if (saveChanges)
+                return Context.SaveChanges();
+            return 1;
+        }
+    }
+}
