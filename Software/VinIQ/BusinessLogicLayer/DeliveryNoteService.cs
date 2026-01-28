@@ -44,5 +44,19 @@ namespace BusinessLogicLayer
                 return repo.Update(deliveryNote, true) > 0;
             }
         }
+        public List<DeliveryNote> FilterDeliveryNotes(int? orderId, string name, DateTime? date)
+        {
+            using (var repo = new DataAccesLayer.Repositories.DeliveryNoteRepository())
+            {
+                var query = repo.GetDeliveryNotes();
+                if (orderId.HasValue)
+                    query = query.Where(dn => dn.Order_ID == orderId.Value);
+                if (!string.IsNullOrWhiteSpace(name))
+                    query = query.Where(dn => dn.Name.Contains(name));
+                if (date.HasValue)
+                    query = query.Where(dn => dn.Date == date.Value);
+                return query.ToList();
+            }
+        }
     }
 }

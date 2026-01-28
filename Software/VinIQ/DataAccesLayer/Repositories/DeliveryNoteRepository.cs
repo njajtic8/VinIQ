@@ -68,7 +68,22 @@ namespace DataAccesLayer.Repositories
                 return 1;
             }
         }
+        public IQueryable<DeliveryNote> FilterDeliveryNotes(int ? orderId, string name, DateTime? date)
+        {
+            using (var context = new Database())
+            {
+                var sql = from dn in context.DeliveryNotes
+                          select dn;
+                if (orderId.HasValue)
+                    sql = sql.Where(dn => dn.Order_ID == orderId.Value);
+                if (!string.IsNullOrWhiteSpace(name))
+                    sql = sql.Where(dn => dn.Name.Contains(name));
+                if (date.HasValue)
+                    sql = sql.Where(dn => dn.Date == date.Value);
+                return sql;
+            }
+        }
 
-        
+
     }
 }
