@@ -114,6 +114,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmDeliveryNotes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmHome.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -168,6 +172,9 @@
     </Compile>
     <Compile Include="Forms\FrmCustomers.xaml.cs">
       <DependentUpon>FrmCustomers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDeliveryNotes.xaml.cs">
+      <DependentUpon>FrmDeliveryNotes.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmHome.xaml.cs">
       <DependentUpon>FrmHome.xaml</DependentUpon>

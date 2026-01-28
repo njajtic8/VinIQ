@@ -75,6 +75,7 @@
   <ItemGroup>
     <Compile Include="CatalogService.cs" />
     <Compile Include="CustomerService.cs" />
+    <Compile Include="DeliveryNoteService.cs" />
     <Compile Include="MailClient.cs" />
     <Compile Include="OrderService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
