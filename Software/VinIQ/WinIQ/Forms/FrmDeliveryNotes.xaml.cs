@@ -160,6 +160,13 @@ namespace WinIQ.Forms
                     break;
                 case "Date":
                     e.Column.Header = "Datum";
+                    if(e.Column is DataGridTextColumn textColumn)
+                    {
+                        textColumn.Binding = new System.Windows.Data.Binding("Date")
+                        {
+                            StringFormat = "yyyy-MM-dd"
+                        };
+                    }
                     break;
                 case "Order_ID":
                     e.Column.Header = "Order ID";

@@ -35,6 +35,7 @@
                 <ColumnDefinition Width="Auto" />
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <Button Grid.Column="0"
@@ -73,6 +74,20 @@
           Content="Odbij narudžbu"
           Click="btnDecline_Click"
                     Name="btnDeclineOrder">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Grid.Column="3"
+                    Width="140"
+                    Height="25"
+                    Content="Kreiraj otpremnicu"
+                    Click="btnCreateDeliveryNote_Click"
+                    Margin="10 0 0 0"
+                    Name="btnCreateDeliveryNote">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>

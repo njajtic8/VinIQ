@@ -23,6 +23,7 @@ namespace WinIQ.Forms
     public partial class FrmOrders : Window
     {
         OrderService orderService = new OrderService();
+        DeliveryNoteService deliveryNoteService = new DeliveryNoteService();
         public FrmOrders()
         {
             InitializeComponent();
@@ -68,6 +69,24 @@ namespace WinIQ.Forms
         private void btnShowOrder_click(object sender, RoutedEventArgs e)
         {
 
+        }
+        private void btnCreateDeliveryNote_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedOrder = dgOrders.SelectedItem as Order;
+            if (selectedOrder == null)
+            {
+                MessageBox.Show("Molimo odaberite narudžbu za koju želite kreirati otpremnicu.", "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+            bool created = deliveryNoteService.CreateFromOrder(selectedOrder.Id_Order, out string msg);
+            if (created)
+            {
+                MessageBox.Show(msg, "Uspjeh", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                MessageBox.Show(msg, "Info", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
         }
     }
 }

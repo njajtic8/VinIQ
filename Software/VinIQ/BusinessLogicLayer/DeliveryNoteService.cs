@@ -58,5 +58,22 @@ namespace BusinessLogicLayer
                 return query.ToList();
             }
         }
+        public bool CreateFromOrder(int orderId, out string message)
+        {
+            message = "";
+
+            using (var repo = new DataAccesLayer.Repositories.DeliveryNoteRepository())
+            {
+                if (repo.ExistsForOrder(orderId))
+                {
+                    message = "Otpremnica za odabranu narudžbu već postoji.";
+                    return false;
+                }
+
+                var dn = repo.CreateForOrder(orderId, saveChanges: true);
+                message = $"Otpremnica kreirana: {dn.Name}";
+                return true;
+            }
+        }
     }
 }
