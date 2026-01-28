@@ -1,5 +1,5 @@
 ﻿using BusinessLogicLayer;
-using DataAccesLayer; // DeliveryNote
+using DataAccesLayer; 
 using System;
 using System.Globalization;
 using System.Windows;
@@ -22,14 +22,13 @@ namespace WinIQ.Forms
             dgDeliveryNotes.ItemsSource = deliveryNoteService.GetDeliveryNotes();
         }
 
-        // ===== FILTER =====
+
         private void btnFilter_Click(object sender, RoutedEventArgs e)
         {
             int? orderId = null;
             DateTime? date = null;
             string name = txtNameFilter.Text?.Trim();
 
-            // OrderId
             if (!string.IsNullOrWhiteSpace(txtOrderIdFilter.Text))
             {
                 if (int.TryParse(txtOrderIdFilter.Text.Trim(), out int parsed))
@@ -41,7 +40,6 @@ namespace WinIQ.Forms
                 }
             }
 
-            // Date (yyyy-MM-dd)
             if (!string.IsNullOrWhiteSpace(txtDateFilter.Text))
             {
                 if (DateTime.TryParseExact(txtDateFilter.Text.Trim(), "yyyy-MM-dd",
@@ -66,11 +64,10 @@ namespace WinIQ.Forms
             LoadDeliveryNotes();
         }
 
-        // ===== ADD =====
+
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            // Ako još nemaš Add formu, privremeno samo pokaži poruku
-            // MessageBox.Show("Add ćemo kasnije povezati na Create from Order.", "Info");
+
 
             var frm = new FrmAddDeliveryNote();
             frm.Owner = this;
@@ -80,7 +77,6 @@ namespace WinIQ.Forms
                 LoadDeliveryNotes();
         }
 
-        // ===== UPDATE =====
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
             var selected = dgDeliveryNotes.SelectedItem as DeliveryNote;
@@ -90,7 +86,7 @@ namespace WinIQ.Forms
                 return;
             }
 
-            // Dohvati svježi objekt po ID-u (sigurnije)
+
             var dn = deliveryNoteService.GetDeliveryNoteById(selected.Id_DeliveryNote);
             if (dn == null)
             {
@@ -107,7 +103,6 @@ namespace WinIQ.Forms
                 LoadDeliveryNotes();
         }
 
-        // ===== DELETE =====
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             var selected = dgDeliveryNotes.SelectedItem as DeliveryNote;
@@ -137,10 +132,10 @@ namespace WinIQ.Forms
             }
         }
 
-        // ===== DATAGRID HEADERS / HIDE NAVIGATION =====
+
         private void dgDeliveryNotes_AutoGeneratingColumn(object sender, DataGridAutoGeneratingColumnEventArgs e)
         {
-            // Sakrij navigacijske propertyje (npr. Order) ako se pojave
+
             if (e.PropertyType != null &&
                 !e.PropertyType.IsPrimitive &&
                 e.PropertyType != typeof(string) &&

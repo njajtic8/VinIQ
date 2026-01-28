@@ -32,7 +32,6 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- ID (read-only) -->
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="ID:"
                            VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtId"
@@ -42,7 +41,6 @@
                          IsReadOnly="True"
                          Opacity="0.8"/>
 
-                <!-- Name -->
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Oznaka:"
                            VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtName"
@@ -50,7 +48,6 @@
                          Height="26"
                          Margin="0,0,0,10"/>
 
-                <!-- Date -->
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Datum (yyyy-mm-dd):"
                            VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtDate"
@@ -58,7 +55,6 @@
                          Height="26"
                          Margin="0,0,0,10"/>
 
-                <!-- Order ID (read-only) -->
                 <TextBlock Grid.Row="3" Grid.Column="0" Text="Order ID:"
                            VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <TextBox x:Name="txtOrderId"

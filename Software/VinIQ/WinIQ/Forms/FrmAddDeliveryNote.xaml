@@ -31,7 +31,6 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- Order ID -->
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Order ID:"
                            VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtOrderId"
@@ -39,7 +38,6 @@
                          Margin="0,0,0,10"
                          Height="26"/>
 
-                <!-- Info (read-only) -->
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Datum:"
                            VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtDate"

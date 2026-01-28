@@ -15,7 +15,6 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- FILTER BAR -->
         <Border Grid.Row="0" Padding="10" CornerRadius="6" BorderBrush="#DDDDDD" BorderThickness="1">
             <Grid>
                 <Grid.ColumnDefinitions>
@@ -45,7 +44,6 @@
             </Grid>
         </Border>
 
-        <!-- DATAGRID -->
         <DataGrid Grid.Row="1"
                   x:Name="dgDeliveryNotes"
                   Margin="0,12,0,12"
@@ -57,7 +55,6 @@
                   CanUserDeleteRows="False"
                   AutoGeneratingColumn="dgDeliveryNotes_AutoGeneratingColumn"/>
 
-        <!-- ACTION BUTTONS -->
         <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
             <Button x:Name="btnRefresh" Content="Refresh" Width="90" Margin="0,0,8,0"
                     Click="btnRefresh_Click"/>
