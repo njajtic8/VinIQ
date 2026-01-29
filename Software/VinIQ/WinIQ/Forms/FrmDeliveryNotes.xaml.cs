@@ -1,7 +1,9 @@
 ﻿using BusinessLogicLayer;
 using DataAccesLayer; 
 using System;
+using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -10,6 +12,8 @@ namespace WinIQ.Forms
     public partial class FrmDeliveryNotes : Window
     {
         private readonly DeliveryNoteService deliveryNoteService = new DeliveryNoteService();
+        private readonly DocumentExportService documentExportService = new DocumentExportService();
+        private readonly OrderService orderService = new OrderService();
 
         public FrmDeliveryNotes()
         {
@@ -167,6 +171,28 @@ namespace WinIQ.Forms
                     e.Column.Header = "Order ID";
                     break;
             }
+        }
+        private void btnDeliveryNotePdf_Click(object sender, RoutedEventArgs e)
+        {
+            var selected = dgDeliveryNotes.SelectedItem as DeliveryNote;
+            if (selected == null)
+            {
+                MessageBox.Show("Odaberi otpremnicu iz liste.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            var fullOrder = orderService.GetOrderWithDetails(selected.Order_ID);
+            if (fullOrder == null)
+            {
+                MessageBox.Show("Povezana narudžba nije pronađena.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            string outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "ViniQ_PDF");
+            string path = documentExportService.ExportDeliveryNotePdf(selected, fullOrder, fullOrder.OrderItems, outDir);
+
+            MessageBox.Show($"PDF generiran:\n{path}", "Uspjeh", MessageBoxButton.OK, MessageBoxImage.Information);
+            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
         }
     }
 }

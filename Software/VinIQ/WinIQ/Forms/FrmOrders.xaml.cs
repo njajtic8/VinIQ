@@ -1,6 +1,7 @@
 ﻿using BusinessLogicLayer;
 using DataAccesLayer;
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -13,7 +14,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Diagnostics;
 
 namespace WinIQ.Forms
 {
@@ -24,6 +25,7 @@ namespace WinIQ.Forms
     {
         OrderService orderService = new OrderService();
         DeliveryNoteService deliveryNoteService = new DeliveryNoteService();
+        private readonly DocumentExportService documentExportService = new DocumentExportService();
         public FrmOrders()
         {
             InitializeComponent();
@@ -87,6 +89,28 @@ namespace WinIQ.Forms
             {
                 MessageBox.Show(msg, "Info", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+        }
+        private void btnOrderPdf_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedOrder = dgOrders.SelectedItem as Order;
+            if(selectedOrder == null)
+            {
+                MessageBox.Show("Odaberi narudžbu iz liste.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            var fullOrder = orderService.GetOrderWithDetails(selectedOrder.Id_Order);
+            if(fullOrder == null)
+            {
+                MessageBox.Show("Narudžba nije pronađena u bazi", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                return;
+            }
+            string outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "VinIQ_PDF");
+            string path = documentExportService.ExportOrderPdf(fullOrder, fullOrder.OrderItems, outDir);
+
+            MessageBox.Show($"PDF generiran:\n{path}", "Uspjeh", MessageBoxButton.OK, MessageBoxImage.Information);
+
+            Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
+
         }
     }
 }

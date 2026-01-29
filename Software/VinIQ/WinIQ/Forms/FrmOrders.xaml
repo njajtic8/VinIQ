@@ -36,6 +36,7 @@
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
                 <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
 
             <Button Grid.Column="0"
@@ -88,6 +89,20 @@
                     Click="btnCreateDeliveryNote_Click"
                     Margin="10 0 0 0"
                     Name="btnCreateDeliveryNote">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+            <Button Grid.Column="4"
+                    Width="120"
+                    Height="25"
+                    Content="PDF narudžbe"
+                    Click="btnOrderPdf_Click"
+                    Margin="10 0 0 0"
+                    Name="btnOrderPdf">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
