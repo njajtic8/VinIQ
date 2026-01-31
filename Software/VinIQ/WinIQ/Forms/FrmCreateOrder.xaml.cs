@@ -31,7 +31,6 @@ namespace WinIQ.Forms
             dgKosarica.ItemsSource = kosarica;
             UcitajKataloge();
 
-            MessageBox.Show($"Email: '{FrmLogin.CurrentUser.Email}'");
         }
 
         private void UcitajKataloge()

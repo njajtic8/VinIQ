@@ -42,6 +42,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Analysis\ProfitObjectType.cs" />
     <Compile Include="Entities\Catalog.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="Entities\Order.cs" />
@@ -53,5 +54,6 @@
     <Compile Include="Entities\WarehouseItem.cs" />
     <Compile Include="Entities\Wine.cs" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
