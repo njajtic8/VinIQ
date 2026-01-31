@@ -1,0 +1,79 @@
+﻿<Window x:Class="WinIQ.Forms.FrmProfitabilityAnalysis"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinIQ.Forms"
+        mc:Ignorable="d"
+        Title="FrmProfitabilityAnalysis" Height="450" Width="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+
+        <GroupBox Grid.Row="0" Header="Parametri analize" Margin="0,0,0,10">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Objekt analize:" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbObjektAnalize" Width="200">
+                        <ComboBoxItem Content="Proizvod"/>
+                        <ComboBoxItem Content="Kupac"/>
+                        <ComboBoxItem Content="Vremensko razdoblje"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Datum od:" Width="120" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dpOd" Width="150"/>
+                    <TextBlock Text="do:" Margin="20,0,10,0" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dpDo" Width="150"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Kupac:" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbKupac" Width="200"/>
+                    <Button Content="Očisti" Margin="10,0,0,0" Padding="10,2" Click="btnOcistiKupca_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Proizvod:" Width="120" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbProizvod" Width="200"/>
+                    <Button Content="Očisti" Margin="10,0,0,0" Padding="10,2" Click="btnOcistiProizvod_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Prikaz:" Width="120" VerticalAlignment="Center"/>
+                    <RadioButton x:Name="rbTablicni" Content="Tablični" IsChecked="True" Margin="0,0,20,0"/>
+                    <RadioButton x:Name="rbGraficki" Content="Grafički"/>
+                    <Button Content="Pokreni analizu" Margin="50,0,0,0" Padding="15,5" Background="Green" Foreground="White" Click="btnPokreniAnalizu_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+
+        <GroupBox Grid.Row="1" Header="Rezultati analize profitabilnosti">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <DataGrid Grid.Row="0" x:Name="dgRezultati" AutoGenerateColumns="False" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Objekt" Binding="{Binding ObjectKey}" Width="*"/>
+                        <DataGridTextColumn Header="Prihod (€)" Binding="{Binding Revenue, StringFormat=N2}" Width="120"/>
+                        <DataGridTextColumn Header="Trošak (€)" Binding="{Binding Cost, StringFormat=N2}" Width="120"/>
+                        <DataGridTextColumn Header="Profit (€)" Binding="{Binding Profit, StringFormat=N2}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <TextBlock x:Name="lblUkupno" FontSize="14" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>

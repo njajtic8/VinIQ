@@ -18,6 +18,7 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
             <Button Grid.Column="0" Content="Vina" Click="btnWines_Click" Margin="0 0 10 0" FontSize="13">
@@ -83,7 +84,14 @@
                 </Button.Resources>
             </Button>
 
-
+            <Button Grid.Column="7" Content="Analiza profit." x:Name="btnAnaliza" Margin="0 0 10 0" FontSize="13" Click="btnAnaliza_Click" >
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
 
         </Grid>
         <Image Source="/backroungWinIQ.png" DockPanel.Dock="Bottom"></Image>

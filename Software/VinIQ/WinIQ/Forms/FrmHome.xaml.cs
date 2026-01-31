@@ -69,5 +69,11 @@ namespace WinIQ.Forms
             FrmReports frmReports = new FrmReports();
             frmReports.Show();
         }
+
+        private void btnAnaliza_Click(object sender, RoutedEventArgs e)
+        {
+            FrmProfitabilityAnalysis frmProfitabilityAnalysis = new FrmProfitabilityAnalysis();
+            frmProfitabilityAnalysis.Show();
+        }
     }
 }
