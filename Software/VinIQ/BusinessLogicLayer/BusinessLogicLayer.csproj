@@ -73,6 +73,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AnalysisService.cs" />
     <Compile Include="CatalogService.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="MailClient.cs" />
