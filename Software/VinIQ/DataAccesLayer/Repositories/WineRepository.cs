@@ -15,12 +15,12 @@ namespace DataAccesLayer.Repositories
         public override int Update(Wine entity, bool saveChanges = true)
         {
 
-            
 
-             var existing = Entities.Find(entity.Id_Wine);
+
+            var existing = Entities.Find(entity.Id_Wine);
             if (existing == null) return 0;
 
-             existing.Name = entity.Name;
+            existing.Name = entity.Name;
             existing.Sort = entity.Sort;
             existing.VintageYear = entity.VintageYear;
             existing.Price = entity.Price;
@@ -28,9 +28,25 @@ namespace DataAccesLayer.Repositories
             if (saveChanges) SaveChanges();
             return 1;
         }
+
+
+        public override int Add(Wine entity, bool saveChanges = true)
+        {
+            Entities.Add(entity);
+
+            if (saveChanges)
+            {
+                SaveChanges();
+                return 1;
+            }
+            return 0;
+
         }
 
+        
 
-       
+
+
     }
+}
 

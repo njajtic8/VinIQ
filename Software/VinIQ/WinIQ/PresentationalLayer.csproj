@@ -94,6 +94,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Forms\FrmAddNewWine.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmCatalogAdd.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -118,6 +122,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmUpdate.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmUpdateWine.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -134,6 +142,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmWines.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
@@ -141,6 +153,9 @@
     <Compile Include="App.xaml.cs">
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAddNewWine.xaml.cs">
+      <DependentUpon>FrmAddNewWine.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmCatalogAdd.xaml.cs">
       <DependentUpon>FrmCatalogAdd.xaml</DependentUpon>
@@ -160,6 +175,9 @@
     <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
       <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmUpdate.xaml.cs">
+      <DependentUpon>FrmUpdate.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmUpdateWine.xaml.cs">
       <DependentUpon>FrmUpdateWine.xaml</DependentUpon>
     </Compile>
@@ -171,6 +189,9 @@
     </Compile>
     <Compile Include="Forms\FrmWarehouseWines.xaml.cs">
       <DependentUpon>FrmWarehouseWines.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmWines.xaml.cs">
+      <DependentUpon>FrmWines.xaml</DependentUpon>
     </Compile>
     <Compile Include="MainWindow.xaml.cs">
       <DependentUpon>MainWindow.xaml</DependentUpon>

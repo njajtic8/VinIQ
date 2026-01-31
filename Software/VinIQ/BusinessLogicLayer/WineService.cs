@@ -11,14 +11,7 @@ namespace BusinessLogicLayer
     public class WineService
     {
         WineRepository wineRepo = new WineRepository();
-        public List<Wine> GetWines()
-        {
-            using(var wineRepo = new WineRepository())
-            {
-                var wines = wineRepo.GetAll().GroupBy(w => w.Name).Select(w => w.FirstOrDefault());
-                return wines.ToList();
-            }
-        }
+         
 
         public bool UpdateWine(Wine wine)
         {
@@ -29,6 +22,23 @@ namespace BusinessLogicLayer
             }
         }
 
+        public bool AddWine(Wine wine)
+        {
+            using(var wineRepo = new WineRepository())
+            {
+                return wineRepo.Add(wine) > 0;
+            }
+
+        }
+
+        public List<Wine> GetWines()
+        {
+            using (var wineRepo = new WineRepository())
+            {
+                return wineRepo.GetAll().ToList();
+            }
+
+        }
        
 
     }
