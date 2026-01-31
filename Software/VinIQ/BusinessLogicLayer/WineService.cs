@@ -16,10 +16,24 @@ namespace BusinessLogicLayer
         public bool UpdateWine(Wine wine)
         {
 
+
+
             using (var wineRepo = new WineRepository())
             {
-                return wineRepo.Update(wine) > 0;
+                var existing = wineRepo.GetAll().FirstOrDefault(e => e.Id_Wine == wine.Id_Wine);
+
+
+
+                if (existing != null)
+                {
+                    existing.Name = wine.Name;
+                    existing.Price = wine.Price;
+                    existing.VintageYear = wine.VintageYear;
+                    existing.Sort = wine.Sort;
+                    return wineRepo.Update(existing) > 0;
+                }
             }
+            return false;
         }
 
         public bool AddWine(Wine wine)

@@ -23,6 +23,7 @@ namespace WinIQ.Forms
     {
         
         private WineService wineService = new WineService();
+
         public FrmWines()
         {
             InitializeComponent();
@@ -72,8 +73,19 @@ namespace WinIQ.Forms
 
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
-
+            var selectedWine = dgWines.SelectedItem as Wine;
+            if (selectedWine == null)
+            {
+                MessageBox.Show("Morate odabrati vino koje želite ažurirati", "Pogreška");
+                return;
+            }
+            FrmUpdateWine frmUpdateWine = new FrmUpdateWine(selectedWine, true);
+            Close();
+            frmUpdateWine.Show();
+            
+  
         }
+
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {

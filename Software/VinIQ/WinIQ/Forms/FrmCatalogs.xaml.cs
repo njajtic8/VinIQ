@@ -69,12 +69,13 @@ namespace WinIQ.Forms
         {
             var selectedCatalog = ReturnSelectedCatalog();
             FrmCatalogAdd frmCatalogAdd = new FrmCatalogAdd(selectedCatalog);
+            Close();
             frmCatalogAdd.Show();
         }
 
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
-
+            Close();
         }
 
      private Catalog getCatalogId()
@@ -100,6 +101,7 @@ namespace WinIQ.Forms
         {
             Catalog newCatalog = getCatalogId();
             FrmCatalogWines frmCatalogWines = new FrmCatalogWines(newCatalog);
+            Close();
             frmCatalogWines.ShowDialog();
         }
     }

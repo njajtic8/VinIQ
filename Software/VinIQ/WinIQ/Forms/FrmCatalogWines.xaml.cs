@@ -69,9 +69,11 @@ namespace WinIQ.Forms
         private void btnAzuriraj_Click(object sender, RoutedEventArgs e)
         {
             var wine = dgCatalogWines.SelectedItem as Wine;
-            FrmUpdateWine frmUpdateWine = new FrmUpdateWine(wine);
+            FrmUpdateWine frmUpdateWine = new FrmUpdateWine(wine, false);
+            Close();
             frmUpdateWine.ShowDialog();
             LoadCatalogWines() ;
+            
    
         }
     }
