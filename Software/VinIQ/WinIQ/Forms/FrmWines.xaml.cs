@@ -47,7 +47,8 @@ namespace WinIQ.Forms
 
         }
 
-        private void dgWines_Loaded(object sender, RoutedEventArgs e)
+
+        private void FillDataGrid()
         {
             var podaci = LoadWines();
             dgWines.ItemsSource = podaci;
@@ -55,11 +56,16 @@ namespace WinIQ.Forms
             dgWines.Columns[5].Visibility = Visibility.Hidden;
             dgWines.Columns[6].Visibility = Visibility.Hidden;
             dgWines.Columns[7].Visibility = Visibility.Hidden;
-            
+
             dgWines.Columns[1].Header = "Ime";
             dgWines.Columns[2].Header = "Sorta";
             dgWines.Columns[3].Header = "Godina proizvodnje";
             dgWines.Columns[4].Header = "Cijena";
+
+        }
+        private void dgWines_Loaded(object sender, RoutedEventArgs e)
+        {
+           FillDataGrid();
    
             
         }
@@ -71,7 +77,20 @@ namespace WinIQ.Forms
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
+            var selectedWine = dgWines.SelectedItem as Wine;
+            if (selectedWine != null)
+            {
+                
+               var messageBox = MessageBox.Show("Jeste li sigurni da želite obrisati vino: " + selectedWine.Name,"Oprez", MessageBoxButton.OKCancel);
+                if (messageBox == MessageBoxResult.OK)
+                {
 
+                    wineService.RemoveWine(selectedWine);
+                    MessageBox.Show("Uspješno obrisano vino", "Uspjeh");
+                    FillDataGrid();
+                }
+            }
+            else MessageBox.Show("Morate odabrati vino za brisanje", "Greška");
         }
     }
 }

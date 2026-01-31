@@ -11,7 +11,7 @@ namespace BusinessLogicLayer
     public class WineService
     {
         WineRepository wineRepo = new WineRepository();
-         
+
 
         public bool UpdateWine(Wine wine)
         {
@@ -24,7 +24,7 @@ namespace BusinessLogicLayer
 
         public bool AddWine(Wine wine)
         {
-            using(var wineRepo = new WineRepository())
+            using (var wineRepo = new WineRepository())
             {
                 return wineRepo.Add(wine) > 0;
             }
@@ -39,7 +39,15 @@ namespace BusinessLogicLayer
             }
 
         }
-       
 
+        public bool RemoveWine(Wine wine)
+        {
+            using (var wineRepo = new WineRepository())
+            {
+                return wineRepo.Remove(wine) > 0;
+            }
+
+
+        }
     }
 }
