@@ -1,7 +1,9 @@
+using EntitiesLayer.Entities;
 using System;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
 using System.Linq;
+
 
 namespace DataAccesLayer
 {
@@ -20,6 +22,9 @@ namespace DataAccesLayer
         public virtual DbSet<Warehouse> Warehouses { get; set; }
         public virtual DbSet<WarehouseItem> WarehouseItems { get; set; }
         public virtual DbSet<Wine> Wines { get; set; }
+        public virtual DbSet<Winery> Wineries { get; set; }
+        public virtual DbSet<Region> Regions { get; set; }
+
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

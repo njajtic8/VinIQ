@@ -31,6 +31,10 @@ namespace DataAccesLayer
 
         public int Price { get; set; }
 
+        public int CostPrice { get; set; }
+        public int? Winery_ID { get; set; }
+
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderItem> OrderItems { get; set; }
 
