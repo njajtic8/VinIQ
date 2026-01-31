@@ -1,4 +1,6 @@
-﻿using System;
+﻿using EntitiesLayer.Analysis;
+using LiveCharts;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +21,31 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmProfitabilityChart : Window
     {
-        public FrmProfitabilityChart()
+        public FrmProfitabilityChart(List<ProfitData> rezultati, string tipAnalize)
         {
             InitializeComponent();
+            lblNaslov.Text = $"Analiza profitabilnosti - {tipAnalize}";
+            GenerirajGraf(rezultati);
+        }
+
+        private void GenerirajGraf(List<ProfitData> rezultati)
+        {
+            var labels = new List<string>();
+            var profitValues = new ChartValues<double>();
+
+            foreach (var item in rezultati.Take(10))
+            {
+                labels.Add(item.ObjectKey);
+                profitValues.Add((double)item.Profit);
+            }
+
+            seriesProfit.Values = profitValues;
+            axisX.Labels = labels;
+        }
+
+        private void btnZatvori_Click(object sender, RoutedEventArgs e)
+        {
+            this.Close();
         }
     }
 }

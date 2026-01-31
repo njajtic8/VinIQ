@@ -1,5 +1,6 @@
 namespace DataAccesLayer
 {
+    using EntitiesLayer.Entities;
     using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
@@ -32,7 +33,12 @@ namespace DataAccesLayer
         public int Price { get; set; }
 
         public int CostPrice { get; set; }
+
+        [Column("Winery_ID")]
         public int? Winery_ID { get; set; }
+
+        [ForeignKey("Winery_ID")]
+        public virtual Winery Winery { get; set; }
 
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
