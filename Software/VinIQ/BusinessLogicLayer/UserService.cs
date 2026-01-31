@@ -19,5 +19,12 @@ namespace BusinessLogicLayer
             }
         }
 
+        public List<User> GetAllUsers()
+        {
+            using (var repo = new UserRepository())
+            {
+                return repo.GetAllUsers();
+            }
+        }
     }
 }

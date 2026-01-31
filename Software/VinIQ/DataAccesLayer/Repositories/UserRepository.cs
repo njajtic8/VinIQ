@@ -29,8 +29,13 @@ namespace DataAccesLayer.Repositories
             return 1;
         }
 
-        public User GetUser(string username, string password) { 
+        public User GetUser(string username, string password) {
             return Entities.FirstOrDefault(u => u.Username == username && u.Password == password);
+        }
+
+        public List<User> GetAllUsers()
+        {
+            return Entities.ToList();
         }
 
     }

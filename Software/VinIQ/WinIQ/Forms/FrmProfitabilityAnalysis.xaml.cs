@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BusinessLogicLayer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,9 +20,30 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmProfitabilityAnalysis : Window
     {
+        private AnalysisService analysisService = new AnalysisService();
+        private UserService userService = new UserService();
+        private WineService wineService = new WineService();
+
         public FrmProfitabilityAnalysis()
         {
             InitializeComponent();
+            UcitajPodatke();
+        }
+
+        private void UcitajPodatke()
+        {
+            cmbObjektAnalize.SelectedIndex = 0;
+            dpOd.SelectedDate = DateTime.Now.AddMonths(-6);
+            dpDo.SelectedDate = DateTime.Now;
+
+
+            var kupci = userService.GetUser();
+            cmbKupac.ItemsSource = kupci;
+            cmbKupac.DisplayMemberPath = "Username";
+
+            var vina = wineService.GetWines();
+            cmbProizvod.ItemsSource = vina;
+            cmbProizvod.DisplayMemberPath = "Name";
         }
     }
 }
