@@ -54,38 +54,49 @@ namespace WinIQ.Forms
                 return;
             }
 
-            switch (cmbTipIzvjestaja.SelectedIndex)
+            if (rbGraficki.IsChecked == true)
             {
-                case 0:
-                    GenerirajPoKupcu(orders);
-                    break;
-                case 1:
-                    GenerirajPoVinu(orders);
-                    break;
-                case 2:
-                    GenerirajPoStatusu(orders);
-                    break;
-                case 3:
-                    GenerirajPoMjesecu(orders);
-                    break;
+
+
+                switch (cmbTipIzvjestaja.SelectedIndex)
+                {
+                    case 0:
+                        GenerirajPoKupcu(orders);
+                        break;
+                    case 1:
+                        GenerirajPoVinu(orders);
+                        break;
+                    case 2:
+                        GenerirajPoStatusu(orders);
+                        break;
+                    case 3:
+                        GenerirajPoMjesecu(orders);
+                        break;
+                }
+            }
+            else if (rbGraficki.IsChecked == true)
+            {
+                string tipIzvjestaja = ((ComboBoxItem)cmbTipIzvjestaja.SelectedItem).Content.ToString();
+                FrmReportChart frmChart = new FrmReportChart(orders, cmbTipIzvjestaja.SelectedIndex, tipIzvjestaja, orderService);
+                frmChart.ShowDialog();
             }
         }
 
-        private void GenerirajPoMjesecu(List<Order> orders)
-        {
-            var rezultat = orders
-                .GroupBy(o => new { o.Date.Year, o.Date.Month })
-                .Select(g => new
+                private void GenerirajPoMjesecu(List<Order> orders)
                 {
-                    Mjesec = $"{g.Key.Month}/{g.Key.Year}",
-                    BrojNarudzbi = g.Count(),
-                    UkupniPrihod = g.Sum(o => o.TotalAmount)
-                })
-                .OrderBy(x => x.Mjesec)
-                .ToList();
+                    var rezultat = orders
+                        .GroupBy(o => new { o.Date.Year, o.Date.Month })
+                        .Select(g => new
+                        {
+                            Mjesec = $"{g.Key.Month}/{g.Key.Year}",
+                            BrojNarudzbi = g.Count(),
+                            UkupniPrihod = g.Sum(o => o.TotalAmount)
+                        })
+                        .OrderBy(x => x.Mjesec)
+                        .ToList();
 
-            dgRezultati.ItemsSource = rezultat;
-        }
+                    dgRezultati.ItemsSource = rezultat;
+                }
 
         private void GenerirajPoStatusu(List<Order> orders)
         {

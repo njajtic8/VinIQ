@@ -7,15 +7,19 @@
         WindowStartupLocation="CenterScreen">
 
     <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="179*"/>
+            <ColumnDefinition Width="491*"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Grid.Row="0" x:Name="lblNaslov" FontSize="18" FontWeight="Bold" Margin="0,0,0,15"/>
+        <TextBlock Grid.Row="0" x:Name="lblNaslov" FontSize="18" FontWeight="Bold" Margin="0,0,0,15" Grid.ColumnSpan="2"/>
 
-        <lvc:CartesianChart Grid.Row="1" x:Name="chart">
+        <lvc:CartesianChart Grid.Row="1" x:Name="chart" Grid.ColumnSpan="2">
             <lvc:CartesianChart.Series>
                 <lvc:ColumnSeries x:Name="columnSeries" Title="Vrijednost"/>
             </lvc:CartesianChart.Series>
@@ -27,6 +31,6 @@
             </lvc:CartesianChart.AxisY>
         </lvc:CartesianChart>
 
-        <Button Grid.Row="2" Content="Zatvori" Width="100" HorizontalAlignment="Right" Margin="0,15,0,0" Padding="10,5" Click="btnZatvori_Click"/>
+        <Button Grid.Row="2" Content="Zatvori" Width="100" HorizontalAlignment="Right" Margin="0,15,0,0" Padding="10,5" Click="btnZatvori_Click" Grid.Column="1"/>
     </Grid>
 </Window>
