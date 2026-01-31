@@ -6,7 +6,7 @@
         xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmProfitabilityChart" Height="450" Width="800">
+        Title="Grafički prikaz analize profitabilnosti" Height="450" Width="800">
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

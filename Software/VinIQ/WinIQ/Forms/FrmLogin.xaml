@@ -5,15 +5,83 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="Prijava" Height="335" Width="442">
-    <Grid Background="AliceBlue">
-        <Label Content="Korisničko ime:" TextBlock.FontWeight="DemiBold" HorizontalAlignment="Left" Margin="100,150,0,0" VerticalAlignment="Top"/>
-        <Label Content="Lozinka:" HorizontalAlignment="Left" TextBlock.FontWeight="DemiBold" Margin="100,201,0,0" VerticalAlignment="Top"/>
-        <TextBox x:Name="txtUsername" HorizontalAlignment="Left" Margin="206,158,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
-        <Button x:Name="btnPrijava" Background="CornflowerBlue" TextBlock.FontWeight="DemiBold" Content="Prijavi se" HorizontalAlignment="Center" Margin="0,249,0,0" VerticalAlignment="Top" Height="30" Width="84" Click="Button_Click"/>
-        <PasswordBox x:Name="txtPassword" HorizontalAlignment="Left" Margin="206,205,0,0" VerticalAlignment="Top" Width="120"/>
-        <Label Content="VinIQ"  Background="AliceBlue" TextBlock.FontWeight="Bold" TextBlock.FontFamily="Arial" TextBlock.FontSize="28" TextBlock.FontStyle="Italic"  HorizontalAlignment="Center" Margin="0,12,0,0" VerticalAlignment="Top" Height="42" Width="90"/>
-        <Image HorizontalAlignment="Center" Height="63" Margin="0,77,0,0" VerticalAlignment="Top" Width="56" Source="/Forms/loginpicture.png"/>
+        Title="VinIQ - Prijava" Height="335" Width="442"
+        ResizeMode="NoResize">
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <Grid Grid.Column="0" Background="#F5F5F0">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Image Source="/VinIQ-logo.png" 
+                       Height="150" 
+                       Margin="0,0,0,10"/>
+                <TextBlock Text="Sustav za upravljanje vinom" 
+                           FontSize="12" 
+                           Foreground="#5C7A4A"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+        </Grid>
+
+
+        <Grid Grid.Column="1" Background="White" Margin="34,21,34,21">
+            <StackPanel VerticalAlignment="Center">
+
+
+                <TextBlock Text="Prijava" 
+                           FontSize="22" 
+                           FontWeight="SemiBold"
+                           Foreground="#8B2D2D"
+                           Height="39" Width="94"/>
+
+
+                <TextBlock Text="Korisničko ime:" 
+                           FontSize="12" 
+                           Foreground="#5C7A4A" 
+                           Margin="0,0,0,5"/>
+                <TextBox x:Name="txtUsername" 
+                         Height="35" 
+                         FontSize="14"
+                         Padding="8,5"
+                         BorderBrush="#CCCCCC"
+                         BorderThickness="0,0,0,1"
+                         Margin="0,0,0,20"/>
+
+                <TextBlock Text="Lozinka:" 
+                           FontSize="12" 
+                           Foreground="#5C7A4A" 
+                           Margin="0,0,0,5"/>
+                <PasswordBox x:Name="txtPassword" 
+                             Height="35" 
+                             FontSize="14"
+                             Padding="8,5"
+                             BorderBrush="#CCCCCC"
+                             BorderThickness="0,0,0,1"
+                             Margin="0,0,0,30"/>
+
+
+                <Button x:Name="btnPrijava"
+                        Content="PRIJAVA" 
+                        Height="31"
+                        Background="#8B2D2D"
+                        Foreground="White"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="btnPrijava_Click" Width="140"/>
+
+
+                <TextBlock x:Name="lblGreska"
+                           Foreground="#8B2D2D"
+                           FontSize="12"
+                           Margin="0,15,0,0"
+                           TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>
