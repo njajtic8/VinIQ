@@ -136,6 +136,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmReportChart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmReports.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -190,6 +194,9 @@
     </Compile>
     <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
       <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmReportChart.xaml.cs">
+      <DependentUpon>FrmReportChart.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmReports.xaml.cs">
       <DependentUpon>FrmReports.xaml</DependentUpon>
