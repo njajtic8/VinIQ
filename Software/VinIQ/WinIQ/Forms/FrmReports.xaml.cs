@@ -54,7 +54,8 @@ namespace WinIQ.Forms
                 return;
             }
 
-            if (rbGraficki.IsChecked == true)
+
+            if (rbTablicni.IsChecked == true)
             {
 
 
