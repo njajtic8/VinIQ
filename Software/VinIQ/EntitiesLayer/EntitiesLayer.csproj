@@ -45,6 +45,7 @@
     <Compile Include="Analysis\ProfitCriteria.cs" />
     <Compile Include="Analysis\ProfitData.cs" />
     <Compile Include="Analysis\ProfitObjectType.cs" />
+    <Compile Include="Analysis\ProfitReport.cs" />
     <Compile Include="Entities\Catalog.cs" />
     <Compile Include="Class1.cs" />
     <Compile Include="Entities\Order.cs" />
