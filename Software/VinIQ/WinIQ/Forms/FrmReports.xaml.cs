@@ -48,7 +48,11 @@ namespace WinIQ.Forms
             {
                 orders = orders.Where(o => o.Date >= dpDo.SelectedDate.Value).ToList();
             }
-
+            if (orders.Count == 0)
+            {
+                MessageBox.Show("Nema narudžbi u odabranom razdoblju!", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
 
             switch (cmbTipIzvjestaja.SelectedIndex)
             {
