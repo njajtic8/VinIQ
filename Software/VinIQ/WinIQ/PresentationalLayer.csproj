@@ -114,11 +114,19 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmNewCatalog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmOrders.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Forms\FrmOrderUpdate.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateCatalogProp.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -135,6 +143,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Forms\FrmWarehouseWines.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmWineDetails.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -165,11 +177,17 @@
     <Compile Include="Forms\FrmHome.xaml.cs">
       <DependentUpon>FrmHome.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmNewCatalog.xaml.cs">
+      <DependentUpon>FrmNewCatalog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmOrders.xaml.cs">
       <DependentUpon>FrmOrders.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
       <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateCatalogProp.xaml.cs">
+      <DependentUpon>FrmUpdateCatalogProp.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmUpdateWine.xaml.cs">
       <DependentUpon>FrmUpdateWine.xaml</DependentUpon>
@@ -182,6 +200,9 @@
     </Compile>
     <Compile Include="Forms\FrmWarehouseWines.xaml.cs">
       <DependentUpon>FrmWarehouseWines.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmWineDetails.xaml.cs">
+      <DependentUpon>FrmWineDetails.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmWines.xaml.cs">
       <DependentUpon>FrmWines.xaml</DependentUpon>

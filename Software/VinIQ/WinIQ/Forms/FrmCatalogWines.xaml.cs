@@ -35,14 +35,17 @@ namespace WinIQ.Forms
             var winesInCatalog = catalogService.GetAllWinesFromCatalog(catalog.Id_WineCatalog);
             dgCatalogWines.ItemsSource = winesInCatalog;
             dgCatalogWines.Columns[0].Visibility = Visibility.Hidden;
+            dgCatalogWines.Columns[2].Visibility = Visibility.Hidden;
+            dgCatalogWines.Columns[3].Visibility = Visibility.Hidden;
+            dgCatalogWines.Columns[4].Visibility = Visibility.Hidden;
             dgCatalogWines.Columns[5].Visibility = Visibility.Hidden;
             dgCatalogWines.Columns[6].Visibility = Visibility.Hidden;
             dgCatalogWines.Columns[7].Visibility = Visibility.Hidden;
             dgCatalogWines.Columns[1].Header = "Ime";
-            dgCatalogWines.Columns[2].Header = "Vrsta";
+          /*  dgCatalogWines.Columns[2].Header = "Vrsta";
             dgCatalogWines.Columns[3].Header = "Godina proizvodnje";
             dgCatalogWines.Columns[4].Header = "Cijena(€)";
-
+          */
         }
         private void dgCatalogWines_Loaded(object sender, RoutedEventArgs e)
         {
@@ -55,9 +58,14 @@ namespace WinIQ.Forms
         void deleteWine()
         {
             var selectedWine = dgCatalogWines.SelectedItem as Wine;
-            catalogService.RemoveWineFromCatalog(selectedWine, catalog);
-            LoadCatalogWines();
-            
+            if (selectedWine != null)
+            {
+                catalogService.RemoveWineFromCatalog(selectedWine, catalog);
+                LoadCatalogWines();
+            }
+            else MessageBox.Show("Potrebno je odabrati vino", "Upozorenje");
+
+
         }
         private void btnDeleteWineFromCatalog_Click(object sender, RoutedEventArgs e)
         {
@@ -69,12 +77,32 @@ namespace WinIQ.Forms
         private void btnAzuriraj_Click(object sender, RoutedEventArgs e)
         {
             var wine = dgCatalogWines.SelectedItem as Wine;
-            FrmUpdateWine frmUpdateWine = new FrmUpdateWine(wine, false);
-            Close();
-            frmUpdateWine.ShowDialog();
-            LoadCatalogWines() ;
-            
-   
+            if (wine != null)
+            {
+                FrmUpdateWine frmUpdateWine = new FrmUpdateWine(wine, false);
+                Close();
+                frmUpdateWine.ShowDialog();
+                LoadCatalogWines();
+            }
+            else MessageBox.Show("Potrebno je odabrati vino", "Upozorenje");
+
+
         }
+
+        private void btnDetalji_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedWine = dgCatalogWines.SelectedItem as Wine;
+            if (selectedWine != null)
+            {
+                FrmWineDetails frmWineDetails = new FrmWineDetails(selectedWine);
+                Close();
+                frmWineDetails.Show();
+
+            }
+            else MessageBox.Show("Potrebno je odabrati vino", "Upozorenje");
+        
+        }
+
+
     }
 }

@@ -19,36 +19,46 @@
                   Loaded="dgCatalogWines_Loaded"
                   Grid.Row="1"
                   HorizontalAlignment="Center"
-                  VerticalAlignment="Top"
-                  />
+                  VerticalAlignment="Top" />
 
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Margin="0 20 0 0">
+
             <Button Content="Briši"
                     Width="100" Height="35"
                     Name="btnDeleteWineFromCatalog"
                     Click="btnDeleteWineFromCatalog_Click"
                     Margin="0 0 20 0">
-
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
-                     </Style>
+                    </Style>
                 </Button.Resources>
             </Button>
-
 
             <Button Content="Ažuriraj"
                     Width="100" Height="35"
                     Name="btnAzuriraj"
-                    Click="btnAzuriraj_Click">
-
+                    Click="btnAzuriraj_Click"
+                    Margin="0 0 20 0">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
-                     </Style>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <!-- NOVI GUMB DETALJI -->
+            <Button Content="Detalji"
+                    Width="100" Height="35"
+                    Name="btnDetalji"
+                    Click="btnDetalji_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
                 </Button.Resources>
             </Button>
 

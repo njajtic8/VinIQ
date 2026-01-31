@@ -64,5 +64,24 @@ namespace BusinessLogicLayer
 
             }
         }
+
+        public int AddCatalog(Catalog catalog) {
+            using (var catalogRepository = new CatalogRepository())
+            {
+                return catalogRepository.Add(catalog);
+
+            }
+        }
+
+        public int UpdateCatalog(Catalog catalog)
+        {
+            using (var catalogRepository = new CatalogRepository())
+            {
+                return catalogRepository.Update(catalog);
+
+            }
+        }
+
+
     }
 }

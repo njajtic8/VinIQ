@@ -2,6 +2,7 @@
 using DataAccesLayer;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -90,16 +91,23 @@ namespace WinIQ.Forms
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
             var selectedWine = dgWines.SelectedItem as Wine;
+            
             if (selectedWine != null)
             {
-                
-               var messageBox = MessageBox.Show("Jeste li sigurni da želite obrisati vino: " + selectedWine.Name,"Oprez", MessageBoxButton.OKCancel);
-                if (messageBox == MessageBoxResult.OK)
+                try
                 {
+                    var messageBox = MessageBox.Show("Jeste li sigurni da želite obrisati vino: " + selectedWine.Name, "Oprez", MessageBoxButton.OKCancel);
+                    if (messageBox == MessageBoxResult.OK)
+                    {
 
-                    wineService.RemoveWine(selectedWine);
-                    MessageBox.Show("Uspješno obrisano vino", "Uspjeh");
-                    FillDataGrid();
+                        wineService.RemoveWine(selectedWine);
+                        MessageBox.Show("Uspješno obrisano vino", "Uspjeh");
+                        FillDataGrid();
+                    }
+                }
+                catch(DbUpdateException ex)
+                {
+                    MessageBox.Show("Vino prisutno u katalogu. Prvo izbrišite vino iz kataloga.", "Upozorenje");
                 }
             }
             else MessageBox.Show("Morate odabrati vino za brisanje", "Greška");

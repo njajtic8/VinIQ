@@ -12,27 +12,28 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-         <Label Content="VinIQ - katalozi"
+        <Label Content="VinIQ - katalozi"
                FontSize="35"
                HorizontalAlignment="Center"
                Margin="0 0 0 10"/>
 
-         <DataGrid Name="dgCatalogs"
+        <DataGrid Name="dgCatalogs"
                   Grid.Row="2"
                   Loaded="dgCatalog_Load"
                   SelectionChanged="DataGrid_SelectionChanged"
-                  HorizontalAlignment="Center" Margin="0,0,0,55" Grid.RowSpan="2"
-                   />
+                  HorizontalAlignment="Center"
+                  Margin="0,0,0,55"
+                  Grid.RowSpan="2" />
 
-         <StackPanel Grid.Row="3"
+        <StackPanel Grid.Row="3"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Margin="0 20 0 0">
 
             <Button Content="Pregledaj"
                     x:Name="btnShow"
-                    Width="120"
-                    Height="35"
+                    Width="99"
+                    Height="24"
                     FontSize="14"
                     Margin="0 0 15 0"
                     Click="btnShow_Click">
@@ -46,8 +47,8 @@
 
             <Button Content="Dodaj novo vino"
                     Name="btnAdd"
-                    Width="150"
-                    Height="35"
+                    Width="131"
+                    Height="23"
                     FontSize="14"
                     Margin="0 0 15 0"
                     Click="btnAdd_Click">
@@ -59,13 +60,13 @@
                 </Button.Resources>
             </Button>
 
-            <Button Content="Ažuriraj"
-                    Name="btnUpdate"
-                    Width="120"
-                    Height="35"
+            <Button Content="Kreiraj novi katalog"
+                    Name="btnCreateNew"
+                    Width="131"
+                    Height="26"
                     FontSize="14"
                     Margin="0 0 15 0"
-                    Click="btnUpdate_Click">
+                    Click="btnCreateNew_Click">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -76,10 +77,25 @@
 
             <Button Content="Briši"
                     Name="btnDelete"
-                    Width="120"
-                    Height="35"
+                    Width="111"
+                    Height="21"
                     FontSize="14"
+                    Margin="0 0 15 0"
                     Click="btnDelete_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+             <Button Content="Uredi"
+                    Name="btnEdit"
+                    Width="111"
+                    Height="21"
+                    FontSize="14"
+                    Click="btnEdit_Click">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
