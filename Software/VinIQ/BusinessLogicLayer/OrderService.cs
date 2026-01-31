@@ -106,7 +106,7 @@ namespace BusinessLogicLayer
 
                         if (wineInWarehouse != null && wineInWarehouse.Quantity > 0)
                         {
-                            int smanjiZa = Math.Min(preostalaKolicina, preostalaKolicina);
+                            int smanjiZa = Math.Min(wineInWarehouse.Quantity, preostalaKolicina);
                             wineInWarehouse.Quantity -= smanjiZa;
                             warehouseRepository.UpdateWineQuantity(wineInWarehouse);
                             preostalaKolicina -= smanjiZa;
@@ -115,7 +115,7 @@ namespace BusinessLogicLayer
                 }
 
                 MailClient mailPotvrda = new MailClient();
-                mailPotvrda.sendMail(userEmail, $"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.");
+                mailPotvrda.sendMail( $"Vaša narudžba broj {createdOrder.Id_Order} je uspješno zaprimljena.", userEmail);
 
                 return true;
             }

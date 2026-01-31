@@ -49,6 +49,7 @@ namespace WinIQ.Forms
                 orders = orders.Where(o => o.Date >= dpDo.SelectedDate.Value).ToList();
             }
 
+
             switch (cmbTipIzvjestaja.SelectedIndex)
             {
                 case 0:
@@ -64,6 +65,22 @@ namespace WinIQ.Forms
                     GenerirajPoMjesecu(orders);
                     break;
             }
+        }
+
+        private void GenerirajPoMjesecu(List<Order> orders)
+        {
+            var rezultat = orders
+                .GroupBy(o => new { o.Date.Year, o.Date.Month })
+                .Select(g => new
+                {
+                    Mjesec = $"{g.Key.Month}/{g.Key.Year}",
+                    BrojNarudzbi = g.Count(),
+                    UkupniPrihod = g.Sum(o => o.TotalAmount)
+                })
+                .OrderBy(x => x.Mjesec)
+                .ToList();
+
+            dgRezultati.ItemsSource = rezultat;
         }
 
         private void GenerirajPoStatusu(List<Order> orders)

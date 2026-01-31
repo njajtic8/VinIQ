@@ -66,7 +66,8 @@ namespace WinIQ.Forms
 
         private void btnReports_Click(object sender, RoutedEventArgs e)
         {
-
+            FrmReports frmReports = new FrmReports();
+            frmReports.Show();
         }
     }
 }
