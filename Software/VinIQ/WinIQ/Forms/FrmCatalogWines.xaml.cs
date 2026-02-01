@@ -74,20 +74,6 @@ namespace WinIQ.Forms
 
         }
 
-        private void btnAzuriraj_Click(object sender, RoutedEventArgs e)
-        {
-            var wine = dgCatalogWines.SelectedItem as Wine;
-            if (wine != null)
-            {
-                FrmUpdateWine frmUpdateWine = new FrmUpdateWine(wine, false);
-                Close();
-                frmUpdateWine.ShowDialog();
-                LoadCatalogWines();
-            }
-            else MessageBox.Show("Potrebno je odabrati vino", "Upozorenje");
-
-
-        }
 
         private void btnDetalji_Click(object sender, RoutedEventArgs e)
         {
