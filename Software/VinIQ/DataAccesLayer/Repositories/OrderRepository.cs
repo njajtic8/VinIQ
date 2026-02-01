@@ -26,7 +26,9 @@ namespace DataAccesLayer.Repositories
             var existing = Entities.Find(entity.Id_Order);
             if (existing == null) return 0;
              existing.OrderStatus_ID = entity.OrderStatus_ID;
- 
+            existing.TotalAmount = entity.TotalAmount;
+            existing.Date = entity.Date;
+
 
             if (saveChanges) SaveChanges();
             return 1;
@@ -35,6 +37,27 @@ namespace DataAccesLayer.Repositories
         public IQueryable<OrderStatu> GetStatuses()
         {
             return Context.Set<OrderStatu>();
+        }
+
+        public Order CreateOrder (Order order)
+        {
+            var createdOrder = Entities.Add(order);
+            SaveChanges();
+            return createdOrder;
+        }
+
+        public void AddOrderItem(OrderItem orderItem)
+        {
+            Context.OrderItems.Add(orderItem);
+            SaveChanges();
+        }
+
+        public List<OrderItem> GetOrderItems(int orderId)
+        {
+            return Context.OrderItems
+                .Include("Wine")
+                .Where(oi => oi.Id_Order == orderId)
+                .ToList();
         }
         public IQueryable<Order> GetOrderWithDetails(int orderId)
         {

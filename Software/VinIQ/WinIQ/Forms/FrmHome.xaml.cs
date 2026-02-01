@@ -70,7 +70,14 @@ namespace WinIQ.Forms
 
         private void btnReports_Click(object sender, RoutedEventArgs e)
         {
+            FrmReports frmReports = new FrmReports();
+            frmReports.Show();
+        }
 
+        private void btnAnaliza_Click(object sender, RoutedEventArgs e)
+        {
+            FrmProfitabilityAnalysis frmProfitabilityAnalysis = new FrmProfitabilityAnalysis();
+            frmProfitabilityAnalysis.Show();
         }
     }
 }

@@ -8,9 +8,15 @@ namespace DataAccesLayer.Repositories
 {
     public class WarehouseRepository : Repository<Warehouse>
     {
-        public override int Update(Warehouse entity, bool saveChanges)
+        public override int Update(Warehouse entity, bool saveChanges = true)
         {
-            throw new NotImplementedException();
+            var existing = Entities.Find(entity.Id_Warehouse);
+            if (existing == null) return 0;
+
+            existing.Name = entity.Name;
+            existing.Adress = entity.Adress;
+
+            if (saveChanges) SaveChanges(); return 1;
         }
 
         public WarehouseRepository() : base(new Database())
