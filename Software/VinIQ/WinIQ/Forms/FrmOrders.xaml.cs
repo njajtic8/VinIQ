@@ -27,17 +27,23 @@ namespace WinIQ.Forms
         DeliveryNoteService deliveryNoteService = new DeliveryNoteService();
         private readonly DocumentExportService documentExportService = new DocumentExportService();
         User loggedUser;
+        private List<Order> sveNarudzbe;
+
         public FrmOrders(User user)
         {
 
             InitializeComponent();
             loggedUser = user;
             ShowButtons(loggedUser);
+
         }
+
 
         private void loadDgOrders(object sender, RoutedEventArgs e)
         {
             showOrders();
+            UcitajFiltere();
+
             dgOrders.Columns[0].Header = "Broj narudžbe";
             dgOrders.Columns[1].Header = "Datum";
             dgOrders.Columns[2].Header = "Ukupna cijena";
@@ -45,21 +51,83 @@ namespace WinIQ.Forms
             dgOrders.Columns[4].Visibility = Visibility.Hidden;
             dgOrders.Columns[5].Header = "Kupac";
             dgOrders.Columns[6].Header = "Status narudžbe";
-            dgOrders.Columns[7].Visibility = Visibility.Hidden;
-
-
-
 
         }
 
         public void showOrders()
         {
-            if(loggedUser.Type =="zaposlenik")
-            dgOrders.ItemsSource = orderService.GetOrders();
 
-            else dgOrders.ItemsSource = orderService.GetOrdersFromUser(loggedUser);
+            if (loggedUser.Type.ToLower() == "zaposlenik")
+                sveNarudzbe = orderService.GetOrders();
+            else
+                sveNarudzbe = orderService.GetOrdersFromUser(loggedUser);
+
+            dgOrders.ItemsSource = sveNarudzbe;
 
         }
+
+        private void UcitajFiltere()
+        {
+
+            cmbFilterStatus.Items.Clear();
+            cmbFilterStatus.Items.Add("Svi statusi");
+            var statusi = orderService.GetOrderStatuses();
+            foreach (var status in statusi)
+            {
+                cmbFilterStatus.Items.Add(status.Name);
+            }
+            cmbFilterStatus.SelectedIndex = 0;
+
+
+            cmbFilterKupac.Items.Clear();
+            cmbFilterKupac.Items.Add("Svi kupci");
+            if (loggedUser.Type.ToLower() == "zaposlenik" && sveNarudzbe != null)
+            {
+                var kupci = sveNarudzbe
+                    .Where(o => o.User != null)
+                    .Select(o => o.User.FirstName + " " + o.User.LastName)
+                    .Distinct()
+                    .ToList();
+
+                foreach (var kupac in kupci)
+                {
+                    cmbFilterKupac.Items.Add(kupac);
+                }
+            }
+            cmbFilterKupac.SelectedIndex = 0;
+        }
+
+        private void btnFiltriraj_Click(object sender, RoutedEventArgs e)
+        {
+            if (sveNarudzbe == null) return;
+
+            var filtrirano = sveNarudzbe.AsEnumerable();
+
+
+            if (cmbFilterKupac.SelectedIndex > 0)
+            {
+                string odabraniKupac = cmbFilterKupac.SelectedItem.ToString();
+                filtrirano = filtrirano.Where(o => o.User != null &&
+                    (o.User.FirstName + " " + o.User.LastName) == odabraniKupac);
+            }
+
+            if (cmbFilterStatus.SelectedIndex > 0)
+            {
+                string odabraniStatus = cmbFilterStatus.SelectedItem.ToString();
+                filtrirano = filtrirano.Where(o => o.OrderStatu != null &&
+                    o.OrderStatu.Name == odabraniStatus);
+            }
+
+            dgOrders.ItemsSource = filtrirano.ToList();
+        }
+
+        private void btnOcistiFiltere_Click(object sender, RoutedEventArgs e)
+        {
+            cmbFilterKupac.SelectedIndex = 0;
+            cmbFilterStatus.SelectedIndex = 0;
+            dgOrders.ItemsSource = sveNarudzbe;
+        }
+
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             var selectedOrder = dgOrders.SelectedItem as Order;
@@ -69,6 +137,7 @@ namespace WinIQ.Forms
             Close();
 
         }
+
 
         private void btnDecline_Click(object sender, RoutedEventArgs e)
         {
@@ -140,7 +209,7 @@ namespace WinIQ.Forms
 
         private void ShowButtons(User user)
         {
-            if(user.Type == "zaposlenik")
+            if(user.Type.ToLower() == "zaposlenik")
             {
                 btnCreateNewOrder.Visibility = Visibility.Collapsed;
 

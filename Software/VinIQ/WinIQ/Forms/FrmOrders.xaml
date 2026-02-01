@@ -11,8 +11,9 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0"
@@ -20,33 +21,34 @@
                    FontSize="35"
                    TextAlignment="Center"
                    HorizontalAlignment="Center"
-                   Margin="10 20"/>
+                   Margin="10,20,10,20"/>
 
-        <DataGrid Grid.Row="1"
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15">
+            <TextBlock Text="Kupac:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox x:Name="cmbFilterKupac" Width="150" Margin="0,0,20,0"/>
+
+            <TextBlock Text="Status:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox x:Name="cmbFilterStatus" Width="120" Margin="0,0,20,0"/>
+
+            <Button Content="Filtriraj" Padding="15,3" Background="#5C7A4A" Foreground="White" Click="btnFiltriraj_Click" Margin="0,0,10,0"/>
+            <Button Content="Očisti" Padding="10,3" Click="btnOcistiFiltere_Click"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="2"
                   Name="dgOrders"
                   Loaded="loadDgOrders"
-                  Width="auto"
-                  Height="auto"
+                  Width="Auto"
+                  Height="Auto"
                   HorizontalAlignment="Center"
-                  Margin="0 10 0 20"/>
+                  Margin="0,10,0,20"/>
 
-        <Grid Grid.Row="2" HorizontalAlignment="Center">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-
-            <Button Grid.Column="0"
-        Width="150"
-        Height="25"
-        Content="Kreiraj novu narudžbu"
-        Click="btnCreateNewOrder_Click"
-        Margin="10 0 10 0"
-        Name="btnCreateNewOrder">
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center">
+            <Button Width="150"
+                    Height="25"
+                    Content="Kreiraj novu narudžbu"
+                    Click="btnCreateNewOrder_Click"
+                    Margin="5,0"
+                    Name="btnCreateNewOrder">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -55,11 +57,11 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="1"
-                    Width="125"
+            <Button Width="125"
                     Height="25"
                     Content="Pregledaj narudžbu"
                     Click="btnShowOrder_click"
+                    Margin="5,0"
                     Name="btnShowOrder">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
@@ -69,12 +71,11 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="2"
-                    Width="150"
+            <Button Width="150"
                     Height="25"
                     Content="Promijeni stanje narudžbe"
                     Click="Button_Click"
-                    Margin="10 0 10 0"
+                    Margin="5,0"
                     Name="btnChangeOrderStatus">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
@@ -84,14 +85,11 @@
                 </Button.Resources>
             </Button>
 
-
-            
-            <Button Grid.Column="3"
-                    Width="140"
+            <Button Width="140"
                     Height="25"
                     Content="Kreiraj otpremnicu"
                     Click="btnCreateDeliveryNote_Click"
-                    Margin="10 0 0 0"
+                    Margin="5,0"
                     Name="btnCreateDeliveryNote">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
@@ -100,12 +98,12 @@
                     </Style>
                 </Button.Resources>
             </Button>
-            <Button Grid.Column="4"
-                    Width="120"
+
+            <Button Width="120"
                     Height="25"
                     Content="PDF narudžbe"
                     Click="btnOrderPdf_Click"
-                    Margin="10 0 0 0"
+                    Margin="5,0"
                     Name="btnOrderPdf">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
@@ -114,7 +112,6 @@
                     </Style>
                 </Button.Resources>
             </Button>
-        </Grid>
-
+        </StackPanel>
     </Grid>
 </Window>
