@@ -22,13 +22,15 @@ namespace WinIQ.Forms
     public partial class FrmUpdateCatalogProp : Window
     {
         Catalog selectedCatalog;
-         public FrmUpdateCatalogProp(Catalog catalog)
+        User loggedUser;
+         public FrmUpdateCatalogProp(Catalog catalog, User user)
         {
              InitializeComponent();
-
+            loggedUser = user;
             txtName.Text = catalog.Name;
             txtDescription.Text = catalog.Description;
             selectedCatalog = catalog;
+            
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)
@@ -50,7 +52,7 @@ namespace WinIQ.Forms
 
             if(txtDescription.Text != "" && txtDescription.Text.Length<=20 && txtName.Text != "")
             catalogService.UpdateCatalog(catalog);
-            WineCatalogHome wineCatalogHome = new WineCatalogHome();
+            WineCatalogHome wineCatalogHome = new WineCatalogHome(loggedUser);
             Close();
             wineCatalogHome.Show();
 

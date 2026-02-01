@@ -51,7 +51,7 @@ namespace WinIQ.Forms
                 {
                     MessageBox.Show("Uspješno ste se prijavili kao zaposlenik!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    FrmHome frmHome = new FrmHome();
+                    FrmHome frmHome = new FrmHome(user);
                     frmHome.Show();
                     this.Close();
                 }
@@ -61,7 +61,7 @@ namespace WinIQ.Forms
 
                     MessageBox.Show("Uspješno ste se prijavili kao kupac!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
 
-                    FrmHome frmHome = new FrmHome();
+                    FrmHome frmHome = new FrmHome(user);
                     frmHome.Show();
                 }
                 this.Close();

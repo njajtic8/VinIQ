@@ -17,6 +17,12 @@ namespace BusinessLogicLayer
 
         }
 
+
+        public List<Order> GetOrdersFromUser(User user)
+        {
+            return orderRepository.GetAllFromUser(user).ToList();
+
+        }
         public List<OrderStatu> GetOrderStatuses()
         {
             return orderRepository.GetStatuses().ToList();
@@ -128,18 +134,20 @@ namespace BusinessLogicLayer
                 return orderRepository.GetOrderItems(orderId);
             }
         }
-    }
-}
     
-
-
         
+            
         public Order GetOrderWithDetails(int orderId)
         {
-            using(var repo = new OrderRepository())
+            using (var repo = new OrderRepository())
             {
                 return repo.GetOrderWithDetails(orderId).FirstOrDefault();
             }
         }
     }
 }
+
+
+    
+
+

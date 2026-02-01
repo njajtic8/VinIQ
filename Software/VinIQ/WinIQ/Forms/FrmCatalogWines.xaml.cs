@@ -23,10 +23,12 @@ namespace WinIQ.Forms
     {
         CatalogService catalogService = new CatalogService();
         Catalog catalog;
-        public FrmCatalogWines(Catalog catalogID)
+        User loggedUser;
+        public FrmCatalogWines(Catalog catalogID, User user)
         {
             InitializeComponent();
             catalog = catalogID;
+            ShowButtons(user);
 
         }
 
@@ -87,6 +89,13 @@ namespace WinIQ.Forms
             }
             else MessageBox.Show("Potrebno je odabrati vino", "Upozorenje");
         
+        }
+        private void ShowButtons(User user)
+        {
+            if (user.Type == "kupac")
+            {
+                btnDeleteWineFromCatalog.Visibility = Visibility.Collapsed;
+            }
         }
 
 

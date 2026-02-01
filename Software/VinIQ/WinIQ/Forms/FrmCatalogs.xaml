@@ -60,13 +60,14 @@
                 </Button.Resources>
             </Button>
 
-            <Button Content="Kreiraj novi katalog"
+            <Button  Content="Kreiraj novi katalog"
                     Name="btnCreateNew"
                     Width="131"
                     Height="26"
                     FontSize="14"
                     Margin="0 0 15 0"
                     Click="btnCreateNew_Click">
+                
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>

@@ -26,9 +26,13 @@ namespace WinIQ.Forms
         OrderService orderService = new OrderService();
         DeliveryNoteService deliveryNoteService = new DeliveryNoteService();
         private readonly DocumentExportService documentExportService = new DocumentExportService();
-        public FrmOrders()
+        User loggedUser;
+        public FrmOrders(User user)
         {
+
             InitializeComponent();
+            loggedUser = user;
+            ShowButtons(loggedUser);
         }
 
         private void loadDgOrders(object sender, RoutedEventArgs e)
@@ -50,13 +54,16 @@ namespace WinIQ.Forms
 
         public void showOrders()
         {
+            if(loggedUser.Type =="zaposlenik")
             dgOrders.ItemsSource = orderService.GetOrders();
+
+            else dgOrders.ItemsSource = orderService.GetOrdersFromUser(loggedUser);
 
         }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
             var selectedOrder = dgOrders.SelectedItem as Order;
-            FrmOrderUpdate frmOrderUpdate = new FrmOrderUpdate(selectedOrder);
+            FrmOrderUpdate frmOrderUpdate = new FrmOrderUpdate(selectedOrder, loggedUser);
  
              frmOrderUpdate.Show();
             Close();
@@ -129,6 +136,21 @@ namespace WinIQ.Forms
 
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });
 
+        }
+
+        private void ShowButtons(User user)
+        {
+            if(user.Type == "zaposlenik")
+            {
+                btnCreateNewOrder.Visibility = Visibility.Collapsed;
+
+            }
+            else
+            {
+                btnChangeOrderStatus.Visibility = Visibility.Collapsed;
+                btnCreateDeliveryNote.Visibility = Visibility.Collapsed;
+                
+            }
         }
     }
 }

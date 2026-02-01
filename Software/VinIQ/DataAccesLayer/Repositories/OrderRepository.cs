@@ -20,7 +20,14 @@ namespace DataAccesLayer.Repositories
                       select e;
             return sql;
         }
-     
+
+        public IQueryable<Order> GetAllFromUser(User user)
+        {
+            var sql = from e in Entities.Include(e => e.OrderStatu).Include(e => e.User).Include(e => e.OrderItems).Where(e => e.User.ID_User == user.ID_User)
+                      select e;
+            return sql;
+        }
+
         public override int Update(Order entity, bool saveChanges =true)
         {
             var existing = Entities.Find(entity.Id_Order);

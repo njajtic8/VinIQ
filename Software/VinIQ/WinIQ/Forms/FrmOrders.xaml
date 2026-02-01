@@ -85,19 +85,7 @@
             </Button>
 
 
-            <Button Grid.Column="3"
-          Width="100"
-          Height="25"
-          Content="Odbij narudžbu"
-          Click="btnDecline_Click"
-                    Name="btnDeclineOrder">
-                <Button.Resources>
-                    <Style TargetType="{x:Type Border}">
-                        <Setter Property="CornerRadius" Value="5"/>
-                        <Setter Property="Background" Value="AliceBlue"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
+            
             <Button Grid.Column="3"
                     Width="140"
                     Height="25"

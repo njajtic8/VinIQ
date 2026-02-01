@@ -23,10 +23,12 @@ namespace WinIQ.Forms
     {
          Order selectedOrder;
         OrderService orderService = new OrderService();
-        public FrmOrderUpdate(Order order)
+        User loggedUser;
+        public FrmOrderUpdate(Order order, User user)
         {
             InitializeComponent();
             selectedOrder = order;
+            loggedUser = user;
          }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -57,7 +59,7 @@ namespace WinIQ.Forms
              orderService.UpdateOrder(selectedOrder);
 
            
-            FrmOrders frmOrders = new FrmOrders();
+            FrmOrders frmOrders = new FrmOrders(loggedUser);
             frmOrders.Show();
             Close();
             string mailPoruka = "Poštovani " + selectedOrder.User.FirstName + " " + selectedOrder.User.LastName  + "\n\n Vaša narudžba br.  "

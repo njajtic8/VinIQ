@@ -1,5 +1,7 @@
-﻿using System;
+﻿using DataAccesLayer;
+using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,9 +21,14 @@ namespace WinIQ.Forms
     /// </summary>
     public partial class FrmHome : Window
     {
-        public FrmHome()
+        User loggedUser;
+        public FrmHome(User user)
         {
             InitializeComponent();
+            loggedUser = user;
+            ShowButtons(user);
+            txtUser.Text = user.Username;
+            
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -38,14 +45,14 @@ namespace WinIQ.Forms
 
         private void btnWineCatalog_Click(object sender, RoutedEventArgs e)
         {
-            WineCatalogHome wineCatalogHome = new WineCatalogHome();
+            WineCatalogHome wineCatalogHome = new WineCatalogHome(loggedUser);
             wineCatalogHome.Show();
  
         }
 
         private void btnOrders_Click(object sender, RoutedEventArgs e)
         {
-            FrmOrders frmOrders = new FrmOrders();
+            FrmOrders frmOrders = new FrmOrders(loggedUser);
             frmOrders.Show();
         }
 
@@ -78,6 +85,31 @@ namespace WinIQ.Forms
         {
             FrmProfitabilityAnalysis frmProfitabilityAnalysis = new FrmProfitabilityAnalysis();
             frmProfitabilityAnalysis.Show();
+        }
+
+        private void ShowButtons(User user)
+        {
+            if (user.Type == "kupac")
+            {
+                btnAnaliza.Visibility = Visibility.Collapsed;
+                btnCustomers.Visibility = Visibility.Collapsed;
+                btnDeliveryNote.Visibility = Visibility.Collapsed;
+                btnWarehouse.Visibility = Visibility.Collapsed;
+                btnReports.Visibility = Visibility.Collapsed;
+                btnWines.Visibility = Visibility.Collapsed;
+
+            }
+            else if(user.Type == "dostavljac")
+            {
+                btnAnaliza.Visibility = Visibility.Collapsed;
+                btnCustomers.Visibility = Visibility.Collapsed;
+                btnDeliveryNote.Visibility = Visibility.Collapsed;
+                 btnReports.Visibility = Visibility.Collapsed;
+                btnWines.Visibility = Visibility.Collapsed;
+                btnWineCatalog.Visibility = Visibility.Collapsed;
+                btnOrders.Visibility = Visibility.Collapsed;
+
+            }
         }
     }
 }
