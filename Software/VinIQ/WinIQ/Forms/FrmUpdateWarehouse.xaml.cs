@@ -23,12 +23,14 @@ namespace WinIQ.Forms
     {
         Warehouse selected = new Warehouse();
         WarehouseService warehouseService = new WarehouseService();
-        public FrmUpdateWarehouse(Warehouse warehouse)
+        User selectedUser;
+        public FrmUpdateWarehouse(Warehouse warehouse, User user)
         {
             InitializeComponent();
             txtAdress.Text = warehouse.Adress;
             txtName.Text = warehouse.Name;
             selected = warehouse;
+            selectedUser = user;
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -49,7 +51,7 @@ namespace WinIQ.Forms
                 };
 
                 warehouseService.UpdateWarehouse(newWarehouse);
-                FrmWarehouse frmWarehouse = new FrmWarehouse();
+                FrmWarehouse frmWarehouse = new FrmWarehouse(selectedUser);
                 Close();
                 frmWarehouse.Show();
                 

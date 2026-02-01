@@ -23,10 +23,13 @@ namespace WinIQ.Forms
     {
         Warehouse selectedWarehouse;
         WarehouseService warehouseService = new WarehouseService();
-        public FrmWarehouseWines(Warehouse warehouse)
+        User selectedUser;
+        public FrmWarehouseWines(Warehouse warehouse, User user)
         {
             InitializeComponent();
             selectedWarehouse = warehouse;
+            selectedUser = user;
+            showButtons(selectedUser);
         }
 
         private void ShowData()
@@ -51,7 +54,7 @@ namespace WinIQ.Forms
             var selectedWarehouseItem = dgWarehouseWines.SelectedItem as WarehouseItem;
             if (selectedWarehouseItem != null)
             {
-                FrmUpdateWineQuantity frmUpdateWineQuantity = new FrmUpdateWineQuantity(selectedWarehouseItem);
+                FrmUpdateWineQuantity frmUpdateWineQuantity = new FrmUpdateWineQuantity(selectedWarehouseItem, selectedUser);
                 frmUpdateWineQuantity.Show();
                 Close();
             }
@@ -79,9 +82,18 @@ namespace WinIQ.Forms
 
         private void btnAddNewWine_Click(object sender, RoutedEventArgs e)
         {
-            FrmAddNewWineIntoWarehouse frm = new FrmAddNewWineIntoWarehouse(selectedWarehouse);
+            FrmAddNewWineIntoWarehouse frm = new FrmAddNewWineIntoWarehouse(selectedWarehouse, selectedUser);
             frm.Show();
             Close();
+        }
+
+        private void showButtons(User user)
+        {
+            if(user.Type == "dostavljac")
+            {
+                btnUpdateQuantity.Visibility = Visibility.Collapsed;
+                btnDeleteWine.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }

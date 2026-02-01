@@ -55,7 +55,15 @@ namespace WinIQ.Forms
                     frmHome.Show();
                     this.Close();
                 }
+                else if(user.Type.ToLower() == "dostavljac")
+                {
+                    MessageBox.Show("Uspješno ste se prijavili kao dostavljac!", "Prijava uspješna!", MessageBoxButton.OK, MessageBoxImage.Information);
 
+                    FrmHome frmHome = new FrmHome(user);
+                    frmHome.Show();
+                    this.Close();
+
+                }
                 else
                 {
 

@@ -22,15 +22,18 @@ namespace WinIQ.Forms
     public partial class FrmWarehouse : Window
     {
         WarehouseService warehouseService = new WarehouseService();
-        public FrmWarehouse()
+        User selectedUser;
+        public FrmWarehouse(User user)
         {
+            selectedUser = user;
             InitializeComponent();
+            ShowButtons(selectedUser);
         }
 
         private void btnShowWarehouses_Click(object sender, RoutedEventArgs e)
         {
             var selectedWarehouse = dgWarehouses.SelectedItem as Warehouse;
-            FrmWarehouseWines frmWarehouseWines = new FrmWarehouseWines(selectedWarehouse);
+            FrmWarehouseWines frmWarehouseWines = new FrmWarehouseWines(selectedWarehouse, selectedUser);
             Close();
             frmWarehouseWines.Show();
 
@@ -66,7 +69,7 @@ namespace WinIQ.Forms
 
         private void btnAddWarehouse_Click(object sender, RoutedEventArgs e)
         {
-            FrmAddWarehouse frm = new FrmAddWarehouse();
+            FrmAddWarehouse frm = new FrmAddWarehouse(selectedUser);
             frm.Show();
             Close();
             dgWarehouses.ItemsSource = warehouseService.GetWarehouses();
@@ -77,10 +80,20 @@ namespace WinIQ.Forms
         {
 
             var selected = dgWarehouses.SelectedItem as Warehouse;
-            FrmUpdateWarehouse frm = new FrmUpdateWarehouse(selected);  
+            FrmUpdateWarehouse frm = new FrmUpdateWarehouse(selected, selectedUser);  
             frm.Show(); 
             Close();
 
+        }
+
+        private void ShowButtons(User user)
+        {
+            if(user.Type == "dostavljac")
+            {
+                btnAddWarehouse.Visibility = Visibility.Collapsed;
+                btnDeleteWarehouse.Visibility = Visibility.Collapsed;
+                btnUpdateWarehouse.Visibility = Visibility.Collapsed;
+            }
         }
     }
 }

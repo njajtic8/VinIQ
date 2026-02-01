@@ -22,9 +22,13 @@ namespace WinIQ.Forms
     public partial class FrmAddWarehouse : Window
     {
         WarehouseService warehouseService = new WarehouseService();
-        public FrmAddWarehouse()
+        User selected;
+
+        public FrmAddWarehouse(User user)
         {
+            
             InitializeComponent();
+            selected = user;
         }
 
       
@@ -44,7 +48,7 @@ namespace WinIQ.Forms
                 Adress = txtAdress.Text
             };
             warehouseService.AddNewWarehouse(newWarehouse);
-            FrmWarehouse frm = new FrmWarehouse();
+            FrmWarehouse frm = new FrmWarehouse(selected);
             Close();
             frm.Show();
         }

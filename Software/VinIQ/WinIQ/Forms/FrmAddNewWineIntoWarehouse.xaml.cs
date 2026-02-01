@@ -24,11 +24,13 @@ namespace WinIQ.Forms
         WineService wineService = new WineService();
         WarehouseService warehouseService = new WarehouseService();
         Warehouse selectedWarehouse = new Warehouse();
-        public FrmAddNewWineIntoWarehouse(Warehouse warehouse)
+        User selectedUser;
+        public FrmAddNewWineIntoWarehouse(Warehouse warehouse, User user)
         {
             InitializeComponent();
             cmbWines.ItemsSource = wineService.GetWines();
             selectedWarehouse = warehouse;
+            selectedUser = user;
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
@@ -39,7 +41,7 @@ namespace WinIQ.Forms
             {
                 warehouseService.AddNewWineIntoWarehouse(selectedWarehouse, selectedWine, quantity);
                 Close();
-                FrmWarehouseWines frm = new FrmWarehouseWines(selectedWarehouse);
+                FrmWarehouseWines frm = new FrmWarehouseWines(selectedWarehouse, selectedUser);
                 frm.ShowDialog();
             }
             else MessageBox.Show("Potrebno je odabrati vino te količina ne smije biti manja od 1");

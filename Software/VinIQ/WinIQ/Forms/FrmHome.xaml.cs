@@ -70,7 +70,7 @@ namespace WinIQ.Forms
 
         private void btnWarehouse_Click(object sender, RoutedEventArgs e)
         {
-            FrmWarehouse frmWarehouse = new FrmWarehouse();
+            FrmWarehouse frmWarehouse = new FrmWarehouse(loggedUser);
             frmWarehouse.Show();
             
         }
