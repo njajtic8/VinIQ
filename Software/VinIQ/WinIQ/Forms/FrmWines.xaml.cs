@@ -37,6 +37,7 @@ namespace WinIQ.Forms
         {
             FrmAddNewWine frmAddNewWine = new FrmAddNewWine();
             frmAddNewWine.ShowDialog();
+            FillDataGrid();
         }
 
         private List<Wine> LoadWines()
@@ -52,17 +53,9 @@ namespace WinIQ.Forms
 
         private void FillDataGrid()
         {
-            var podaci = LoadWines();
+             var podaci = LoadWines();
             dgWines.ItemsSource = podaci;
-            dgWines.Columns[0].Visibility = Visibility.Hidden;
-            dgWines.Columns[5].Visibility = Visibility.Hidden;
-            dgWines.Columns[6].Visibility = Visibility.Hidden;
-            dgWines.Columns[7].Visibility = Visibility.Hidden;
-
-            dgWines.Columns[1].Header = "Ime";
-            dgWines.Columns[2].Header = "Sorta";
-            dgWines.Columns[3].Header = "Godina proizvodnje";
-            dgWines.Columns[4].Header = "Cijena";
+          
 
         }
         private void dgWines_Loaded(object sender, RoutedEventArgs e)

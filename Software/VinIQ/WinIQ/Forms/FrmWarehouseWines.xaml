@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmWarehouseWines" Height="286" Width="373" Loaded="Window_Loaded">
+        Title="FrmWarehouseWines" Height="286" Width="450" Loaded="Window_Loaded">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -24,17 +24,54 @@
               VerticalAlignment="Top"
               Width="Auto"
               Height="Auto"/>
+        <StackPanel Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Center"
+            Margin="0 20 0 0">
 
-        <Button x:Name="btnUpdateQuantity" Content="Ažuriraj"  Width="120"
- Height="35" Click="btnUpdateQuantity_Click" Grid.Row="2" Margin="15">
-            <Button.Resources>
-                <Style TargetType="{x:Type Border}">
-                    <Setter Property="CornerRadius" Value="5"></Setter>
-                </Style>
-            </Button.Resources>
+            <Button x:Name="btnUpdateQuantity"
+            Content="Ažuriraj"
+            Width="120"
+            Height="35"
+            Margin="10"
+            Click="btnUpdateQuantity_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button x:Name="btnAddNewWine"
+            Content="Dodaj novo"
+            Width="120"
+            Height="35"
+            Margin="10"
+            Click="btnAddNewWine_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button x:Name="btnDeleteWine"
+            Content="Obriši"
+            Width="120"
+            Height="35"
+            Margin="10"
+            Click="btnDeleteWine_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+        </StackPanel>
 
 
-        </Button>
+
     </Grid>
 
 </Window>

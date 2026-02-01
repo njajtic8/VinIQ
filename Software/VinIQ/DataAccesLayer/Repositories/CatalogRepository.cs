@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -55,21 +56,29 @@ namespace DataAccesLayer.Repositories
 
         public int AddWinesToCatalog(Wine wine, Catalog catalog, bool saveChanges = true)
         {
+            var item = Entities.Include("Wines")
+                               .FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
 
-            var item = Entities.Include("Wines").FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
+            if (item == null)
+                return 0;
 
-            if (item != null)
+             if (Context.Entry(wine).State == EntityState.Detached){
+                Context.Wines.Attach(wine);
+                 }
+
+             if (item.Wines.Any(w => w.Id_Wine == wine.Id_Wine))
+                throw new InvalidOperationException("Vino već postoji u katalogu.");
+
+             item.Wines.Add(wine);
+
+            if (saveChanges)
             {
-                item.Wines.Add(wine);
-                if (saveChanges)
-                {
-                    SaveChanges();
-                    return 1;
-                }
+                SaveChanges();
+                return 1;
             }
 
             return 0;
-
         }
+
     }
 }

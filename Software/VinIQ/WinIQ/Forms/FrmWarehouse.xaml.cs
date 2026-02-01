@@ -40,11 +40,46 @@ namespace WinIQ.Forms
 
         private void dgWarehouses_Load(object sender, RoutedEventArgs e)
         {
+
+            loadData();
+        }
+
+        private void loadData()
+        {
             dgWarehouses.ItemsSource = warehouseService.GetWarehouses();
             dgWarehouses.Columns[0].Visibility = Visibility.Hidden;
             dgWarehouses.Columns[3].Visibility = Visibility.Hidden;
             dgWarehouses.Columns[1].Header = "Naziv";
-            dgWarehouses.Columns[1].Header = "Adresa";
+            dgWarehouses.Columns[2].Header = "Adresa";
+
+        }
+        private void btnDeleteWarehouse_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedWarehouse = dgWarehouses.SelectedItem as Warehouse;
+            if (selectedWarehouse != null)
+            {
+                warehouseService.RemoveWarehouse(selectedWarehouse);
+                loadData();
+            }
+            else MessageBox.Show("Potrebno je odabrati skladište za brisanje", "Upozorenje");
+        }
+
+        private void btnAddWarehouse_Click(object sender, RoutedEventArgs e)
+        {
+            FrmAddWarehouse frm = new FrmAddWarehouse();
+            frm.Show();
+            Close();
+            dgWarehouses.ItemsSource = warehouseService.GetWarehouses();
+
+        }
+
+        private void btnUpdateWarehouses_Click(object sender, RoutedEventArgs e)
+        {
+
+            var selected = dgWarehouses.SelectedItem as Warehouse;
+            FrmUpdateWarehouse frm = new FrmUpdateWarehouse(selected);  
+            frm.Show(); 
+            Close();
 
         }
     }

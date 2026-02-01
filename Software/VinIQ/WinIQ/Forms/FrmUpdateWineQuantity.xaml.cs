@@ -39,10 +39,18 @@ namespace WinIQ.Forms
         private void btnUpdateWineQuantity_Click(object sender, RoutedEventArgs e)
         {
             selectedWarehouseItem.Quantity = int.Parse(txtWineQuantity.Text);
-            warehouseService.UpdateQuantityOfWine(selectedWarehouseItem);
-            Close();
+            if (selectedWarehouseItem.Quantity > 0)
+            {
+                warehouseService.UpdateQuantityOfWine(selectedWarehouseItem);
+            }
+            else
+            {
+                warehouseService.RemoveWineFromWarehouse(selectedWarehouseItem.Warehouse, selectedWarehouseItem.Wine);
+            }
+                Close();
             FrmWarehouseWines frmWarehouseWines = new FrmWarehouseWines(selectedWarehouseItem.Warehouse);
             frmWarehouseWines.Show();
+
         }
     }
 }

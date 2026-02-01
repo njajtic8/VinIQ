@@ -36,18 +36,7 @@ namespace WinIQ.Forms
         {
             var winesInCatalog = catalogService.GetAllWinesFromCatalog(catalog.Id_WineCatalog);
             dgCatalogWines.ItemsSource = winesInCatalog;
-            dgCatalogWines.Columns[0].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[2].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[3].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[4].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[5].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[6].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[7].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[1].Header = "Ime";
-          /*  dgCatalogWines.Columns[2].Header = "Vrsta";
-            dgCatalogWines.Columns[3].Header = "Godina proizvodnje";
-            dgCatalogWines.Columns[4].Header = "Cijena(€)";
-          */
+            
         }
         private void dgCatalogWines_Loaded(object sender, RoutedEventArgs e)
         {

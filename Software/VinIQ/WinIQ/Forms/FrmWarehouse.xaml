@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmWarehouse" Height="396" Width="402">
+        Title="FrmWarehouse" Height="396" Width="600">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -48,6 +48,51 @@
                 </Button.Resources>
             </Button>
 
+            <Button Content="Ažuriraj"
+         x:Name="btnUpdateWarehouse"
+         Width="120"
+         Height="35"
+         FontSize="14"
+         Margin="0 0 15 0"
+         Click="btnUpdateWarehouses_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+
+            <Button Content="Dodaj"
+         x:Name="btnAddWarehouse"
+         Width="120"
+         Height="35"
+         FontSize="14"
+         Margin="0 0 15 0"
+         Click="btnAddWarehouse_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
+
+            <Button Content="Obriši"
+         x:Name="btnDeleteWarehouse"
+         Width="120"
+         Height="35"
+         FontSize="14"
+         Margin="0 0 15 0"
+         Click="btnDeleteWarehouse_Click">
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
         </StackPanel>
 
     </Grid>
