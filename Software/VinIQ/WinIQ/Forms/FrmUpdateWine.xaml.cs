@@ -23,10 +23,12 @@ namespace WinIQ.Forms
     {
         Wine selectedWine;
         WineService wineService = new WineService();
-        public FrmUpdateWine(Wine wine)
+        bool formPath;
+        public FrmUpdateWine(Wine wine, bool selection)
         {
             InitializeComponent();
             selectedWine = wine;
+            formPath = selection;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -43,9 +45,29 @@ namespace WinIQ.Forms
             selectedWine.Price = int.Parse(txtWinePrice.Text);
             selectedWine.Sort = txtWineSort.Text;
             selectedWine.VintageYear = int.Parse(txtWineYear.Text);
-             Close();
+        
+            var result = wineService.UpdateWine(selectedWine);
+
+            if (formPath == true && result)
+            {
+                MessageBox.Show("Uspješno ažurirano vino", "Uspjeh");
+                Close();
+                FrmWines frmWines = new FrmWines();
+                frmWines.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Uspješno ažurirano vino", "Uspjeh");
+                Close();
+            }
+            
+            
+
+            
 
             
         }
+
+        
     }
 }

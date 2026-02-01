@@ -37,14 +37,7 @@ namespace WinIQ.Forms
 
         }
 
-        public Catalog ReturnSelectedCatalog()
-        {
-            var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
-            if (selectedCatalog != null)
-                return selectedCatalog;
-            
-            else return null;
-        }
+       
 
         void deleteCatalog()
         {
@@ -52,7 +45,10 @@ namespace WinIQ.Forms
             var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
             if(selectedCatalog != null) 
             catalogService.RemoveCatalog(selectedCatalog);
-            
+
+            else MessageBox.Show("Nije odabran niti jedan katalog!", "Upozorenje");
+
+
         }
 
         public WineCatalogHome()
@@ -67,17 +63,23 @@ namespace WinIQ.Forms
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            var selectedCatalog = ReturnSelectedCatalog();
-            FrmCatalogAdd frmCatalogAdd = new FrmCatalogAdd(selectedCatalog);
-            frmCatalogAdd.Show();
+            var selectedCatalog = getCatalog();
+            if (selectedCatalog != null)
+            {
+                FrmCatalogAdd frmCatalogAdd = new FrmCatalogAdd(selectedCatalog);
+                Close();
+                frmCatalogAdd.Show();
+            }
+            else MessageBox.Show("Nije odabran niti jedan katalog!", "Upozorenje");
+
         }
 
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
-
+            Close();
         }
 
-     private Catalog getCatalogId()
+     private Catalog getCatalog()
         {
             var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
             return selectedCatalog;
@@ -98,9 +100,36 @@ namespace WinIQ.Forms
 
         private void btnShow_Click(object sender, RoutedEventArgs e)
         {
-            Catalog newCatalog = getCatalogId();
-            FrmCatalogWines frmCatalogWines = new FrmCatalogWines(newCatalog);
-            frmCatalogWines.ShowDialog();
+            Catalog newCatalog = getCatalog();
+            if (newCatalog != null)
+            {
+                FrmCatalogWines frmCatalogWines = new FrmCatalogWines(newCatalog);
+                Close();
+                frmCatalogWines.ShowDialog();
+            }
+            else MessageBox.Show("Nije odabran niti jedan katalog!", "Upozorenje");
+        }
+
+        private void btnCreateNew_Click(object sender, RoutedEventArgs e)
+        {
+            FrmNewCatalog frmNewCatalog = new FrmNewCatalog();
+            Close();    
+            frmNewCatalog.ShowDialog();
+            LoadCatalogs();
+
+        }
+
+        private void btnEdit_Click(object sender, RoutedEventArgs e)
+        {
+            var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
+            if (selectedCatalog != null)
+            {
+                FrmUpdateCatalogProp frmUpdateCatalogProp = new FrmUpdateCatalogProp(selectedCatalog);
+                Close();
+                frmUpdateCatalogProp.ShowDialog();
+                LoadCatalogs();
+            }
+            else MessageBox.Show("Potrebno je odabrati katalog za uređivanje", "Upozorenje");
         }
     }
 }

@@ -31,6 +31,8 @@ namespace WinIQ.Forms
 
         private void btnWines_Click(object sender, RoutedEventArgs e)
         {
+            FrmWines frmWines = new FrmWines();
+            frmWines.ShowDialog();
 
         }
 

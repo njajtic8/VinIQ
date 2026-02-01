@@ -8,9 +8,15 @@ namespace DataAccesLayer.Repositories
 {
     public class CatalogRepository : Repository<Catalog>
     {
-        public override int Update(Catalog entity, bool saveChanges)
+        public override int Update(Catalog entity, bool saveChanges = true)
         {
-            throw new NotImplementedException();
+             var existing = Entities.FirstOrDefault(e => e.Id_WineCatalog == entity.Id_WineCatalog);
+            if (existing != null) { 
+                existing.Name = entity.Name;
+                existing.Description = entity.Description;
+            }
+            if (saveChanges) SaveChanges();
+            return 1;
         }
 
         public CatalogRepository() : base(new Database())
@@ -32,8 +38,7 @@ namespace DataAccesLayer.Repositories
 
         public int RemoveFromCatalog(Catalog catalog, Wine wine, bool saveChanges = true)
         {
-            var item = Entities.Include("Wines")
-                               .FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
+            var item = Entities.Include("Wines").FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
 
             if (item == null) return 0;
 

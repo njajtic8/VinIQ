@@ -1,0 +1,36 @@
+﻿<Window x:Class="WinIQ.Forms.FrmAddNewWine"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinIQ.Forms"
+        mc:Ignorable="d"
+        Title="FrmAddNewWine" Height="318" Width="283">
+    <Grid Margin="0,10,-121,-10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="26*"/>
+            <RowDefinition Height="131*"/>
+            <RowDefinition Height="162*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="0*"/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="0*"/>
+        </Grid.ColumnDefinitions>
+        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="121,68,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" x:Name="txtWineName" Height="18" Grid.Row="1"/>
+        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="121,96,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" x:Name="txtSort" Height="18" Grid.Row="1"/>
+        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="121,19,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" x:Name="txtYear" Height="18" Grid.Row="2"/>
+        <TextBox Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="121,60,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" x:Name="txtPrice" Height="18" Grid.Row="2"  />
+        <Button Content="Dodaj" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="157,102,0,0" VerticalAlignment="Top" Height="23" Width="72" x:Name="btnAdd" Click="btnAdd_Click" Grid.Row="2"/>
+        <Label Content="" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="121,21,0,0" VerticalAlignment="Top" Width="120" Height="26" Grid.Row="1"/>
+        <Label Content="Ime"
+            Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="51,64,0,0" VerticalAlignment="Top" Height="26" Width="30" Grid.Row="1"/>
+        <Label Content="Sorta             " Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="51,96,0,0" VerticalAlignment="Top" Height="26" Width="80" Grid.Row="1"/>
+        <Label Content="Godina proizvodnje            " Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="4,15,0,0" VerticalAlignment="Top" Height="26" Width="153" Grid.Row="2"/>
+        <Label Content="Cijena&#xA;         " Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="70,0,0,0" VerticalAlignment="Center" Height="42" Width="42" Grid.Row="2"/>
+        <Label Content="Dodaj novo vino" FontSize="20" Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="55,7,0,0" VerticalAlignment="Top" Height="43" Width="178" Grid.Row="1"/>
+        <Button Content="  Odustani
+                " Grid.ColumnSpan="2" HorizontalAlignment="Left" Margin="55,102,0,0" VerticalAlignment="Top" Height="23" Width="72" x:Name="btnCancel" Click="btnCancel_Click" Grid.Row="2" />
+
+    </Grid>
+</Window>

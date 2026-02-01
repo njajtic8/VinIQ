@@ -20,7 +20,7 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0" Content="Vina" Click="btnWines_Click" Margin="0 0 10 0" FontSize="13">
+            <Button Grid.Column="0" Content="Vina" Click="btnWines_Click" Margin="0,0,10,0" FontSize="13" Height="21" VerticalAlignment="Top">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
