@@ -44,6 +44,8 @@
   <ItemGroup>
     <Compile Include="Entities\Catalog.cs" />
     <Compile Include="Class1.cs" />
+    <Compile Include="Entities\Customer.cs" />
+    <Compile Include="Entities\DeliveryNote.cs" />
     <Compile Include="Entities\Order.cs" />
     <Compile Include="Entities\OrderItem.cs" />
     <Compile Include="Entities\OrderStatu.cs" />

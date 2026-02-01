@@ -51,12 +51,14 @@ namespace WinIQ.Forms
 
         private void btnCustomers_Click(object sender, RoutedEventArgs e)
         {
-
+            FrmCustomers frmCustomers = new FrmCustomers();
+            frmCustomers.Show();
         }
 
         private void btnDeliveryNote_Click(object sender, RoutedEventArgs e)
         {
-
+            FrmDeliveryNotes frmDeliveryNotes = new FrmDeliveryNotes();
+            frmDeliveryNotes.Show();
         }
 
         private void btnWarehouse_Click(object sender, RoutedEventArgs e)

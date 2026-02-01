@@ -94,6 +94,14 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Forms\FrmAddCustomer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmAddDeliveryNote.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmAddNewWine.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -110,6 +118,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmCustomers.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmDeliveryNotes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmHome.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -123,6 +139,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Forms\FrmOrderUpdate.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateCustomer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateDeliveryNote.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -162,6 +186,12 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Forms\FrmAddCustomer.xaml.cs">
+      <DependentUpon>FrmAddCustomer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAddDeliveryNote.xaml.cs">
+      <DependentUpon>FrmAddDeliveryNote.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmAddNewWine.xaml.cs">
       <DependentUpon>FrmAddNewWine.xaml</DependentUpon>
     </Compile>
@@ -174,6 +204,12 @@
     <Compile Include="Forms\FrmCatalogWines.xaml.cs">
       <DependentUpon>FrmCatalogWines.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmCustomers.xaml.cs">
+      <DependentUpon>FrmCustomers.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDeliveryNotes.xaml.cs">
+      <DependentUpon>FrmDeliveryNotes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmHome.xaml.cs">
       <DependentUpon>FrmHome.xaml</DependentUpon>
     </Compile>
@@ -185,6 +221,12 @@
     </Compile>
     <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
       <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateCustomer.xaml.cs">
+      <DependentUpon>FrmUpdateCustomer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateDeliveryNote.xaml.cs">
+      <DependentUpon>FrmUpdateDeliveryNote.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmUpdateCatalogProp.xaml.cs">
       <DependentUpon>FrmUpdateCatalogProp.xaml</DependentUpon>

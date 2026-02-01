@@ -36,5 +36,15 @@ namespace DataAccesLayer.Repositories
         {
             return Context.Set<OrderStatu>();
         }
+        public IQueryable<Order> GetOrderWithDetails(int orderId)
+        {
+            var sql = from o in Entities
+                      .Include(e => e.OrderStatu)
+                      .Include(e => e.User)
+                      .Include(e => e.OrderItems.Select(oi => oi.Wine))
+                      where o.Id_Order == orderId
+                      select o;
+            return sql;
+        }
     }
 }

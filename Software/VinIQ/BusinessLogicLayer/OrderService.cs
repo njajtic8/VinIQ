@@ -25,5 +25,13 @@ namespace BusinessLogicLayer
         {
             orderRepository.Update(order);
         }
+        
+        public Order GetOrderWithDetails(int orderId)
+        {
+            using(var repo = new OrderRepository())
+            {
+                return repo.GetOrderWithDetails(orderId).FirstOrDefault();
+            }
+        }
     }
 }

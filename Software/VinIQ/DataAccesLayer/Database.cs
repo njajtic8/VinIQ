@@ -20,6 +20,9 @@ namespace DataAccesLayer
         public virtual DbSet<Warehouse> Warehouses { get; set; }
         public virtual DbSet<WarehouseItem> WarehouseItems { get; set; }
         public virtual DbSet<Wine> Wines { get; set; }
+        public virtual DbSet<Customer> Customers { get; set; }
+
+        public virtual DbSet<DeliveryNote> DeliveryNotes { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -84,6 +87,30 @@ namespace DataAccesLayer
                 .WithRequired(e => e.Wine)
                 .HasForeignKey(e => e.Wine_ID)
                 .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<Customer>()
+                .Property(e => e.FirstName)
+                .IsUnicode(false);
+
+            modelBuilder.Entity<Customer>()
+                .Property(e => e.LastName)
+                .IsUnicode(false);
+
+            modelBuilder.Entity<Customer>()
+                .Property(e => e.OIB)
+                .IsUnicode(false);
+
+            modelBuilder.Entity<Customer>()
+                .Property(e => e.Email)
+                .IsUnicode(false);
+
+            modelBuilder.Entity<Customer>()
+                .Property(e => e.Username)
+                .IsUnicode(false);
+
+            modelBuilder.Entity<Customer>()
+                .Property(e => e.Password)
+                .IsUnicode(false);
         }
     }
 }
