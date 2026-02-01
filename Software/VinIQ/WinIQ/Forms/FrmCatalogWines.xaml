@@ -38,18 +38,6 @@
                 </Button.Resources>
             </Button>
 
-            <Button Content="Ažuriraj"
-                    Width="100" Height="35"
-                    Name="btnAzuriraj"
-                    Click="btnAzuriraj_Click"
-                    Margin="0 0 20 0">
-                <Button.Resources>
-                    <Style TargetType="{x:Type Border}">
-                        <Setter Property="CornerRadius" Value="5"/>
-                    </Style>
-                </Button.Resources>
-            </Button>
-
             <!-- NOVI GUMB DETALJI -->
             <Button Content="Detalji"
                     Width="100" Height="35"
