@@ -1,6 +1,7 @@
 ﻿using DataAccesLayer;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Text;
@@ -12,7 +13,9 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+using System.Diagnostics;
+using System.IO;
+
 
 namespace WinIQ.Forms
 {
@@ -28,7 +31,7 @@ namespace WinIQ.Forms
             loggedUser = user;
             ShowButtons(user);
             txtUser.Text = user.Username;
-            
+
         }
 
         private void Button_Click(object sender, RoutedEventArgs e)
@@ -47,7 +50,7 @@ namespace WinIQ.Forms
         {
             WineCatalogHome wineCatalogHome = new WineCatalogHome(loggedUser);
             wineCatalogHome.Show();
- 
+
         }
 
         private void btnOrders_Click(object sender, RoutedEventArgs e)
@@ -72,7 +75,7 @@ namespace WinIQ.Forms
         {
             FrmWarehouse frmWarehouse = new FrmWarehouse(loggedUser);
             frmWarehouse.Show();
-            
+
         }
 
         private void btnReports_Click(object sender, RoutedEventArgs e)
@@ -99,17 +102,41 @@ namespace WinIQ.Forms
                 btnWines.Visibility = Visibility.Collapsed;
 
             }
-            else if(user.Type == "dostavljac")
+            else if (user.Type == "dostavljac")
             {
                 btnAnaliza.Visibility = Visibility.Collapsed;
                 btnCustomers.Visibility = Visibility.Collapsed;
                 btnDeliveryNote.Visibility = Visibility.Collapsed;
-                 btnReports.Visibility = Visibility.Collapsed;
+                btnReports.Visibility = Visibility.Collapsed;
                 btnWines.Visibility = Visibility.Collapsed;
                 btnWineCatalog.Visibility = Visibility.Collapsed;
                 btnOrders.Visibility = Visibility.Collapsed;
 
             }
         }
+
+        private void Window_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.F1)
+            {
+                string pdfPath = Path.Combine(
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    "Help",
+                    "Korisnička dokumentacija.pdf"
+                );
+
+                if (File.Exists(pdfPath))
+                {
+                    Process.Start(pdfPath);
+                }
+                else
+                {
+                    MessageBox.Show("Korisnička dokumentacija nije pronađena.");
+                }
+            }
+
+
+        }
+
     }
 }
