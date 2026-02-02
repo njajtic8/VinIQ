@@ -1,0 +1,78 @@
+﻿<Window x:Class="WinIQ.Forms.FrmDeliveryNotes"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinIQ.Forms"
+        mc:Ignorable="d"
+        Title="Otpremnice" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Padding="10" CornerRadius="6" BorderBrush="#DDDDDD" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="140"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Broj narudžbe:"/>
+                <TextBox Grid.Column="1" x:Name="txtOrderIdFilter" Height="24" Margin="6,0,0,0"/>
+
+                <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="Ime:"/>
+                <TextBox Grid.Column="4" x:Name="txtNameFilter" Height="24" Margin="6,0,0,0"/>
+
+                <TextBlock Grid.Column="6" VerticalAlignment="Center" Text="Datum (yyyy-mm-dd):"/>
+                <TextBox Grid.Column="7" x:Name="txtDateFilter" Height="24" Margin="6,0,0,0"/>
+
+                <Button Grid.Column="9" x:Name="btnFilter" Content="Filter" Height="28" Width="90"
+                        Click="btnFilter_Click"/>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1"  x:Name="dgDeliveryNotes" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Broj otpremnice" Binding="{Binding Id_DeliveryNote}" Width="80"/>
+                <DataGridTextColumn Header="Oznaka" Binding="{Binding Name}" Width="160"/>
+                <DataGridTextColumn Header="Datum" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="120"/>
+                <DataGridTextColumn Header="Broj narudžbe" Binding="{Binding Order_ID}" Width="100"/>
+                <DataGridTextColumn Header="Kupac" Binding="{Binding CustomerName}" Width="180"/>
+                <DataGridTextColumn Header="Adresa" Binding="{Binding CustomerAddress}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnRefresh" Content="Osvježi" Width="90" Margin="0,0,8,0"
+                    Click="btnRefresh_Click"/>
+
+            <Button x:Name="btnAdd" Content="Dodaj" Width="90" Margin="0,0,8,0"
+                    Click="btnAdd_Click"/>
+
+            <Button x:Name="btnUpdate" Content="Izmijeni podatke" Width="90" Margin="0,0,8,0"
+                    Click="btnUpdate_Click"/>
+
+            <Button x:Name="btnDelete" Content="Izbriši" Width="90"
+                    Click="btnDelete_Click"/>
+            <Button Width="130"
+                    Height="25"
+                    Content="PDF otpremnice"
+                    Click="btnDeliveryNotePdf_Click"
+                    Margin="10,0,0,0"
+                    Name="btnDeliveryNotePdf"/>
+        </StackPanel>
+    </Grid>
+</Window>

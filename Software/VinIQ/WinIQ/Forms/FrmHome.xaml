@@ -4,10 +4,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
+        KeyDown="Window_KeyDown"
+        Focusable="True"
         mc:Ignorable="d"
-        Title="FrmHome" Height="450" Width="1000" MinWidth="800" MinHeight="350">
+        Title="Početna" Height="450" Width="1000" MinWidth="800" MinHeight="350">
     <DockPanel>
-        <TextBlock DockPanel.Dock="Left" Height="auto"  Text="Zaposlenik" x:Name="txtUser" FontSize="13" TextAlignment="Center" Margin="10 40"></TextBlock>
+        <StackPanel DockPanel.Dock="Left" Margin="10,40,10,10" Width="100">
+        <TextBlock DockPanel.Dock="Left" Height="auto"  Text="Zaposlenik" x:Name="txtUser" FontSize="13" TextAlignment="Center" Margin="10 40" ></TextBlock>
+            <TextBlock Text="Korisnička dokumentacija dostupna je na F1." TextWrapping="Wrap" FontSize="11" TextAlignment="Center" Foreground="Gray" />
+        </StackPanel>
         <TextBlock DockPanel.Dock="Top" Text="VinIQ" FontSize="35" TextAlignment="Center" Margin="0 10 0 10"></TextBlock>
         <Grid DockPanel.Dock="Top" Margin="10 5 10 5">
             <Grid.ColumnDefinitions>
@@ -18,9 +23,10 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Button Grid.Column="0" Content="Vina" Click="btnWines_Click" Margin="0,0,10,0" FontSize="13" Height="21" VerticalAlignment="Top">
+            <Button Name="btnWines" Grid.Column="0" Content="Vina" Click="btnWines_Click" Margin="0,0,10,0" FontSize="13" Height="21" VerticalAlignment="Top">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -29,7 +35,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Content="Katalog vina" Click="btnWineCatalog_Click" Margin="128,0,10,0" FontSize="13" Grid.ColumnSpan="2" Height="21" VerticalAlignment="Top">
+            <Button Name="btnWineCatalog" Content="Katalog vina" Click="btnWineCatalog_Click" Margin="128,0,10,0" FontSize="13" Grid.ColumnSpan="2" Height="21" VerticalAlignment="Top">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -38,7 +44,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="2" Content="Narudžbe" Click="btnOrders_Click" Margin="0 0 10 0" FontSize="13">
+            <Button Name="btnOrders" Grid.Column="2" Content="Narudžbe" Click="btnOrders_Click" Margin="0 0 10 0" FontSize="13">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -47,7 +53,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="3" Content="Kupci" Click="btnCustomers_Click" Margin="0 0 10 0" FontSize="13">
+            <Button Name="btnCustomers" Grid.Column="3" Content="Kupci" Click="btnCustomers_Click" Margin="0 0 10 0" FontSize="13">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -56,7 +62,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="4" Content="Otpremnice" Click="btnDeliveryNote_Click" Margin="0 0 10 0" FontSize="13">
+            <Button Name="btnDeliveryNote" Grid.Column="4" Content="Otpremnice" Click="btnDeliveryNote_Click" Margin="0 0 10 0" FontSize="13">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -65,7 +71,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="5" Content="Skladišta" Click="btnWarehouse_Click" Margin="0 0 10 0" FontSize="13">
+            <Button x:Name="btnWarehouse" Grid.Column="5" Content="Skladišta" Click="btnWarehouse_Click" Margin="0 0 10 0" FontSize="13">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -74,7 +80,7 @@
                 </Button.Resources>
             </Button>
 
-            <Button Grid.Column="6" Content="Izvještaji" Click="btnReports_Click" Margin="0 0 10 0" FontSize="13">
+            <Button x:Name="btnReports" Grid.Column="6" Content="Izvještaji" Click="btnReports_Click" Margin="0 0 10 0" FontSize="13">
                 <Button.Resources>
                     <Style TargetType="{x:Type Border}">
                         <Setter Property="CornerRadius" Value="5"/>
@@ -83,7 +89,14 @@
                 </Button.Resources>
             </Button>
 
-
+            <Button Grid.Column="7" Content="Analiza profit." x:Name="btnAnaliza" Margin="0 0 10 0" FontSize="13" Click="btnAnaliza_Click" >
+                <Button.Resources>
+                    <Style TargetType="{x:Type Border}">
+                        <Setter Property="CornerRadius" Value="5"/>
+                        <Setter Property="Background" Value="AliceBlue"/>
+                    </Style>
+                </Button.Resources>
+            </Button>
 
         </Grid>
         <Image Source="/backroungWinIQ.png" DockPanel.Dock="Bottom"></Image>

@@ -1,0 +1,49 @@
+﻿<Window x:Class="WinIQ.Forms.FrmReports"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WinIQ.Forms"
+        mc:Ignorable="d"
+        Title="Kreiraj izvještaj" Height="450" Width="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0" Header="Kriteriji izvještaja" Margin="0,0,0,10">
+            <StackPanel Margin="10">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Tip izvještaja:" Width="100" VerticalAlignment="Center"/>
+                    <ComboBox x:Name="cmbTipIzvjestaja" Width="200">
+                        <ComboBoxItem Content="Narudžbe po kupcu"/>
+                        <ComboBoxItem Content="Prodaja po vinu"/>
+                        <ComboBoxItem Content="Narudžbe po statusu"/>
+                        <ComboBoxItem Content="Prihod po mjesecu"/>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock Text="Datum od:" Width="100" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dpOd" Width="150"/>
+                    <TextBlock Text="do:" Margin="20,0,10,0" VerticalAlignment="Center"/>
+                    <DatePicker x:Name="dpDo" Width="150"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Prikaz:" Width="100" VerticalAlignment="Center"/>
+                    <RadioButton x:Name="rbTablicni" Content="Tablični" IsChecked="True" Margin="0,0,20,0"/>
+                    <RadioButton x:Name="rbGraficki" Content="Grafički"/>
+                    <Button Content="Generiraj izvještaj" Margin="50,0,0,0" Padding="15,5" Background="Green" Foreground="White" Click="Button_Click"/>
+                </StackPanel>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Rezultati" x:Name="gbTablicni">
+            <DataGrid x:Name="dgRezultati" AutoGenerateColumns="True" IsReadOnly="True"/>
+        </GroupBox>
+
+    </Grid>
+</Window>

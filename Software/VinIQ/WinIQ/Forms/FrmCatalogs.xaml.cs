@@ -25,6 +25,13 @@ namespace WinIQ.Forms
         private CatalogService catalogService = new CatalogService();
 
         Catalog selectedCatalog = new Catalog();
+        User loggedUser;
+        public WineCatalogHome(User user)
+        {
+            InitializeComponent();
+            loggedUser = user;
+            ShowButtons(user);
+        }
         void LoadCatalogs()
 
         {
@@ -51,10 +58,7 @@ namespace WinIQ.Forms
 
         }
 
-        public WineCatalogHome()
-        {
-            InitializeComponent();
-        }
+       
 
         private void DataGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
@@ -103,7 +107,7 @@ namespace WinIQ.Forms
             Catalog newCatalog = getCatalog();
             if (newCatalog != null)
             {
-                FrmCatalogWines frmCatalogWines = new FrmCatalogWines(newCatalog);
+                FrmCatalogWines frmCatalogWines = new FrmCatalogWines(newCatalog, loggedUser);
                 Close();
                 frmCatalogWines.ShowDialog();
             }
@@ -124,12 +128,27 @@ namespace WinIQ.Forms
             var selectedCatalog = dgCatalogs.SelectedItem as Catalog;
             if (selectedCatalog != null)
             {
-                FrmUpdateCatalogProp frmUpdateCatalogProp = new FrmUpdateCatalogProp(selectedCatalog);
+                FrmUpdateCatalogProp frmUpdateCatalogProp = new FrmUpdateCatalogProp(selectedCatalog, loggedUser);
                 Close();
                 frmUpdateCatalogProp.ShowDialog();
                 LoadCatalogs();
             }
             else MessageBox.Show("Potrebno je odabrati katalog za uređivanje", "Upozorenje");
         }
-    }
+
+        private void ShowButtons(User loggedUser)
+        {
+            if(loggedUser.Type == "kupac")
+            {
+                btnCreateNew.Visibility = Visibility.Collapsed;
+                btnEdit.Visibility = Visibility.Collapsed;
+                btnDelete.Visibility = Visibility.Collapsed;
+                btnAdd.Visibility = Visibility.Collapsed;
+            }
+        }
+
+
+       
+
+        }
 }

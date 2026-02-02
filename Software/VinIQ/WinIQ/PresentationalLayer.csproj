@@ -47,6 +47,12 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="LiveCharts, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.0.9.7\lib\net45\LiveCharts.dll</HintPath>
+    </Reference>
+    <Reference Include="LiveCharts.Wpf, Version=0.9.7.0, Culture=neutral, PublicKeyToken=0bc1f845d1ebb8df, processorArchitecture=MSIL">
+      <HintPath>..\packages\LiveCharts.Wpf.0.9.7\lib\net45\LiveCharts.Wpf.dll</HintPath>
+    </Reference>
     <Reference Include="MimeKit, Version=4.14.0.0, Culture=neutral, PublicKeyToken=bede1c8a46c66814, processorArchitecture=MSIL">
       <HintPath>..\packages\MimeKit.4.14.0\lib\net47\MimeKit.dll</HintPath>
     </Reference>
@@ -94,7 +100,23 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Page Include="Forms\FrmAddDeliveryNote.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmAddNewWine.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmAddNewWineIntoWarehouse.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmAddUserCustomer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmAddWarehouse.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -110,7 +132,23 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmCreateOrder.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmDeliveryNotes.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmHome.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmLogin.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmOrderDetails.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -126,7 +164,35 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Forms\FrmProfitabilityAnalysis.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmProfitabilityChart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmReportChart.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmReports.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateDeliveryNote.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Forms\FrmUpdateCatalogProp.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateUserCustomer.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUpdateWarehouse.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -135,6 +201,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Forms\FrmUpdateWineQuantity.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Forms\FrmUserCustomers.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -162,8 +232,20 @@
       <DependentUpon>App.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Forms\FrmAddDeliveryNote.xaml.cs">
+      <DependentUpon>FrmAddDeliveryNote.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmAddNewWine.xaml.cs">
       <DependentUpon>FrmAddNewWine.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAddNewWineIntoWarehouse.xaml.cs">
+      <DependentUpon>FrmAddNewWineIntoWarehouse.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAddUserCustomer.xaml.cs">
+      <DependentUpon>FrmAddUserCustomer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAddWarehouse.xaml.cs">
+      <DependentUpon>FrmAddWarehouse.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmCatalogAdd.xaml.cs">
       <DependentUpon>FrmCatalogAdd.xaml</DependentUpon>
@@ -174,8 +256,20 @@
     <Compile Include="Forms\FrmCatalogWines.xaml.cs">
       <DependentUpon>FrmCatalogWines.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmCreateOrder.xaml.cs">
+      <DependentUpon>FrmCreateOrder.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDeliveryNotes.xaml.cs">
+      <DependentUpon>FrmDeliveryNotes.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmHome.xaml.cs">
       <DependentUpon>FrmHome.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmLogin.xaml.cs">
+      <DependentUpon>FrmLogin.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmOrderDetails.xaml.cs">
+      <DependentUpon>FrmOrderDetails.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmNewCatalog.xaml.cs">
       <DependentUpon>FrmNewCatalog.xaml</DependentUpon>
@@ -186,14 +280,38 @@
     <Compile Include="Forms\FrmOrderUpdate.xaml.cs">
       <DependentUpon>FrmOrderUpdate.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmProfitabilityAnalysis.xaml.cs">
+      <DependentUpon>FrmProfitabilityAnalysis.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmProfitabilityChart.xaml.cs">
+      <DependentUpon>FrmProfitabilityChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmReportChart.xaml.cs">
+      <DependentUpon>FrmReportChart.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmReports.xaml.cs">
+      <DependentUpon>FrmReports.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateDeliveryNote.xaml.cs">
+      <DependentUpon>FrmUpdateDeliveryNote.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmUpdateCatalogProp.xaml.cs">
       <DependentUpon>FrmUpdateCatalogProp.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateUserCustomer.xaml.cs">
+      <DependentUpon>FrmUpdateUserCustomer.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUpdateWarehouse.xaml.cs">
+      <DependentUpon>FrmUpdateWarehouse.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmUpdateWine.xaml.cs">
       <DependentUpon>FrmUpdateWine.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmUpdateWineQuantity.xaml.cs">
       <DependentUpon>FrmUpdateWineQuantity.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUserCustomers.xaml.cs">
+      <DependentUpon>FrmUserCustomers.xaml</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmWarehouse.xaml.cs">
       <DependentUpon>FrmWarehouse.xaml</DependentUpon>
@@ -231,6 +349,9 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <None Include="App.config" />
+    <Content Include="Help\Korisnička dokumentacija.pdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -242,6 +363,10 @@
       <Project>{7adc4755-4876-4951-933d-4c930aafe154}</Project>
       <Name>BusinessLogicLayer</Name>
     </ProjectReference>
+    <ProjectReference Include="..\DataAccesLayer\DataAccesLayer.csproj">
+      <Project>{8D491742-36E9-4337-A5A0-5C8758B506B0}</Project>
+      <Name>DataAccesLayer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\EntitiesLayer\EntitiesLayer.csproj">
       <Project>{fdaba24f-be4e-49e2-bee2-911cee0dc7c4}</Project>
       <Name>EntitiesLayer</Name>
@@ -249,6 +374,12 @@
   </ItemGroup>
   <ItemGroup>
     <Resource Include="backroungWinIQ.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Forms\loginpicture.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="VinIQ-logo.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -23,10 +23,12 @@ namespace WinIQ.Forms
     {
         CatalogService catalogService = new CatalogService();
         Catalog catalog;
-        public FrmCatalogWines(Catalog catalogID)
+        User loggedUser;
+        public FrmCatalogWines(Catalog catalogID, User user)
         {
             InitializeComponent();
             catalog = catalogID;
+            ShowButtons(user);
 
         }
 
@@ -34,18 +36,7 @@ namespace WinIQ.Forms
         {
             var winesInCatalog = catalogService.GetAllWinesFromCatalog(catalog.Id_WineCatalog);
             dgCatalogWines.ItemsSource = winesInCatalog;
-            dgCatalogWines.Columns[0].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[2].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[3].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[4].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[5].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[6].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[7].Visibility = Visibility.Hidden;
-            dgCatalogWines.Columns[1].Header = "Ime";
-          /*  dgCatalogWines.Columns[2].Header = "Vrsta";
-            dgCatalogWines.Columns[3].Header = "Godina proizvodnje";
-            dgCatalogWines.Columns[4].Header = "Cijena(€)";
-          */
+            
         }
         private void dgCatalogWines_Loaded(object sender, RoutedEventArgs e)
         {
@@ -87,6 +78,13 @@ namespace WinIQ.Forms
             }
             else MessageBox.Show("Potrebno je odabrati vino", "Upozorenje");
         
+        }
+        private void ShowButtons(User user)
+        {
+            if (user.Type == "kupac")
+            {
+                btnDeleteWineFromCatalog.Visibility = Visibility.Collapsed;
+            }
         }
 
 

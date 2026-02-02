@@ -39,12 +39,14 @@ namespace WinIQ.Forms
 
         private void btnSaveWine_Click(object sender, RoutedEventArgs e)
         {
+             if ((txtWineName.Text.Trim() != string.Empty || txtWinePrice.Text.Trim() != string.Empty || txtWineYear.Text.Trim() != string.Empty || txtWineSort.Text.Trim() != string.Empty)
+                && cmbVino.SelectedItem != null)
+            {
+                MessageBox.Show("Možeš ili upisati novo vino ili odabrati postojeće, ne oboje!");
+                return;
+            }
 
-
-            if ((txtWineName.Text.Trim() != string.Empty || txtWinePrice.Text.Trim() != string.Empty || txtWineYear.Text.Trim() != string.Empty || txtWineSort.Text.Trim() != string.Empty) && cmbVino.SelectedItem != null)
-                MessageBox.Show("Možes ili upisati ili odabrati postojeće, ne oboje!");
-
-            else if (txtWineName.Text != string.Empty && txtWinePrice.Text.Trim() != string.Empty && txtWineYear.Text.Trim() != string.Empty && txtWineSort.Text.Trim() != string.Empty)
+             if (txtWineName.Text != string.Empty  && txtWinePrice.Text.Trim() != string.Empty && txtWineYear.Text.Trim() != string.Empty && txtWineSort.Text.Trim() != string.Empty)
             {
                 Wine wine = new Wine
                 {
@@ -56,31 +58,28 @@ namespace WinIQ.Forms
 
                 catalogService.AddWineIntoCatalog(wine, givenCatalog);
                 Close();
+                return;
             }
 
-
-            else if (cmbVino.SelectedItem != null)
+            
+            if (cmbVino.SelectedItem != null)
             {
                 var selectedWine = cmbVino.SelectedItem as Wine;
-
-
-                Wine wine = new Wine
+                try
                 {
-                    Name = selectedWine.Name,
-                    Sort = selectedWine.Sort,
-                    VintageYear = selectedWine.VintageYear,
-                    Price = selectedWine.Price
-                };
-                catalogService.AddWineIntoCatalog(wine, givenCatalog);
-                Close();
-
+                    catalogService.AddWineIntoCatalog(selectedWine, givenCatalog);
+                    Close();
+                    return;
+                }
+                catch (System.InvalidOperationException)
+                {
+                    MessageBox.Show("Ovo vino već postoji u katalogu", "Upozorenje");
+                }
             }
 
-             
-            
-
-            
+            MessageBox.Show("Molimo unesite vino ili odaberite postojeće.");
         }
+
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {

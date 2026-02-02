@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,8 +11,9 @@ namespace DataAccesLayer.Repositories
     {
         public override int Update(Catalog entity, bool saveChanges = true)
         {
-             var existing = Entities.FirstOrDefault(e => e.Id_WineCatalog == entity.Id_WineCatalog);
-            if (existing != null) { 
+            var existing = Entities.FirstOrDefault(e => e.Id_WineCatalog == entity.Id_WineCatalog);
+            if (existing != null)
+            {
                 existing.Name = entity.Name;
                 existing.Description = entity.Description;
             }
@@ -24,7 +26,7 @@ namespace DataAccesLayer.Repositories
 
         }
 
-       
+
         public IQueryable<Wine> GetWines(int catalogId)
         {
             var sql = from e in Entities
@@ -55,21 +57,36 @@ namespace DataAccesLayer.Repositories
 
         public int AddWinesToCatalog(Wine wine, Catalog catalog, bool saveChanges = true)
         {
+            var item = Entities.Include("Wines")
+                               .FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
 
-            var item = Entities.Include("Wines").FirstOrDefault(c => c.Id_WineCatalog == catalog.Id_WineCatalog);
+            if (item == null)
+                return 0;
 
-            if (item != null)
+            if (wine.Id_Wine == 0)
             {
-                item.Wines.Add(wine);
-                if (saveChanges)
-                {
-                    SaveChanges();
-                    return 1;
-                }
+                Context.Wines.Add(wine);
+                Context.SaveChanges();
+            }
+            else
+            {
+                if (Context.Entry(wine).State == EntityState.Detached)
+                    Context.Wines.Attach(wine);
+            }
+
+            if (item.Wines.Any(w => w.Id_Wine == wine.Id_Wine))
+                throw new InvalidOperationException("Vino već postoji u katalogu.");
+
+            item.Wines.Add(wine);
+
+            if (saveChanges)
+            {
+                SaveChanges();
+                return 1;
             }
 
             return 0;
-
         }
+
     }
 }

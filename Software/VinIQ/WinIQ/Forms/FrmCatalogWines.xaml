@@ -1,12 +1,11 @@
 ﻿<Window x:Class="WinIQ.Forms.FrmCatalogWines"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="FrmCatalogWines" Height="450" Width="800">
-
+        Title="Vina u katalogu" Height="450" Width="800">
     <Grid Margin="20">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -16,16 +15,18 @@
                Margin="0 0 0 20"/>
 
         <DataGrid Name="dgCatalogWines"
-                  Loaded="dgCatalogWines_Loaded"
                   Grid.Row="1"
-                  HorizontalAlignment="Center"
-                  VerticalAlignment="Top" />
+                  AutoGenerateColumns="False"
+                  Loaded="dgCatalogWines_Loaded"
+                  Margin="0 0 0 20">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ime" Binding="{Binding Name}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
 
         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    Margin="0 20 0 0">
-
+                    HorizontalAlignment="Center">
             <Button Content="Briši"
                     Width="100" Height="35"
                     Name="btnDeleteWineFromCatalog"
@@ -38,7 +39,6 @@
                 </Button.Resources>
             </Button>
 
-            <!-- NOVI GUMB DETALJI -->
             <Button Content="Detalji"
                     Width="100" Height="35"
                     Name="btnDetalji"
@@ -49,7 +49,6 @@
                     </Style>
                 </Button.Resources>
             </Button>
-
         </StackPanel>
     </Grid>
 </Window>

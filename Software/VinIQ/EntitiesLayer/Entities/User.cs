@@ -45,6 +45,9 @@ namespace DataAccesLayer
         [StringLength(20)]
         public string Type { get; set; }
 
+        [StringLength(200)]
+        public string Adresa { get; set; }
+
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Order> Orders { get; set; }
 
