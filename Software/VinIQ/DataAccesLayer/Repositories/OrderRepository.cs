@@ -76,5 +76,7 @@ namespace DataAccesLayer.Repositories
                       select o;
             return sql;
         }
+
+        
     }
 }

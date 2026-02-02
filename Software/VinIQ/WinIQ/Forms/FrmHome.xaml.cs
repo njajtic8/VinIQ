@@ -13,7 +13,6 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Diagnostics;
 using System.IO;
 
 
@@ -61,7 +60,7 @@ namespace WinIQ.Forms
 
         private void btnCustomers_Click(object sender, RoutedEventArgs e)
         {
-            FrmCustomers frmCustomers = new FrmCustomers();
+            FrmUserCustomers frmCustomers = new FrmUserCustomers();
             frmCustomers.Show();
         }
 

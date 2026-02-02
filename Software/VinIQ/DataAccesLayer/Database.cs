@@ -25,7 +25,6 @@ namespace DataAccesLayer
         public virtual DbSet<Winery> Wineries { get; set; }
         public virtual DbSet<Region> Regions { get; set; }
 
-        public virtual DbSet<Customer> Customers { get; set; }
 
         public virtual DbSet<DeliveryNote> DeliveryNotes { get; set; }
 
@@ -92,30 +91,6 @@ namespace DataAccesLayer
                 .WithRequired(e => e.Wine)
                 .HasForeignKey(e => e.Wine_ID)
                 .WillCascadeOnDelete(false);
-
-            modelBuilder.Entity<Customer>()
-                .Property(e => e.FirstName)
-                .IsUnicode(false);
-
-            modelBuilder.Entity<Customer>()
-                .Property(e => e.LastName)
-                .IsUnicode(false);
-
-            modelBuilder.Entity<Customer>()
-                .Property(e => e.OIB)
-                .IsUnicode(false);
-
-            modelBuilder.Entity<Customer>()
-                .Property(e => e.Email)
-                .IsUnicode(false);
-
-            modelBuilder.Entity<Customer>()
-                .Property(e => e.Username)
-                .IsUnicode(false);
-
-            modelBuilder.Entity<Customer>()
-                .Property(e => e.Password)
-                .IsUnicode(false);
         }
     }
 }

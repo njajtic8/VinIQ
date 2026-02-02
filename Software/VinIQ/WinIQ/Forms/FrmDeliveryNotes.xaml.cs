@@ -23,7 +23,7 @@ namespace WinIQ.Forms
 
         private void LoadDeliveryNotes()
         {
-            dgDeliveryNotes.ItemsSource = deliveryNoteService.GetDeliveryNotes();
+            dgDeliveryNotes.ItemsSource = deliveryNoteService.GetDeliveryNoteWithCustomers();
         }
 
 
@@ -83,7 +83,7 @@ namespace WinIQ.Forms
 
         private void btnUpdate_Click(object sender, RoutedEventArgs e)
         {
-            var selected = dgDeliveryNotes.SelectedItem as DeliveryNote;
+            var selected = dgDeliveryNotes.SelectedItem as DeliveryNoteRow;
             if (selected == null)
             {
                 MessageBox.Show("Odaberi otpremnicu iz liste.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -109,22 +109,30 @@ namespace WinIQ.Forms
 
         private void btnDelete_Click(object sender, RoutedEventArgs e)
         {
-            var selected = dgDeliveryNotes.SelectedItem as DeliveryNote;
-            if (selected == null)
+            var selectedRow = dgDeliveryNotes.SelectedItem as DeliveryNoteRow;
+            if (selectedRow == null)
             {
                 MessageBox.Show("Odaberi otpremnicu iz liste.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
+            var dn = deliveryNoteService.GetDeliveryNoteById(selectedRow.Id_DeliveryNote);
+            if (dn == null)
+            {
+                MessageBox.Show("Otpremnica više ne postoji u bazi.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                LoadDeliveryNotes();
+                return;
+            }
+
             var confirm = MessageBox.Show(
-                $"Jesi siguran da želiš obrisati otpremnicu '{selected.Name}'?\n(ID: {selected.Id_DeliveryNote})",
+                $"Jesi siguran da želiš obrisati otpremnicu '{dn.Name}'?\n(ID: {dn.Id_DeliveryNote})",
                 "Potvrda brisanja",
                 MessageBoxButton.YesNo,
                 MessageBoxImage.Warning);
 
             if (confirm != MessageBoxResult.Yes) return;
 
-            bool success = deliveryNoteService.RemoveDeliveryNote(selected);
+            bool success = deliveryNoteService.RemoveDeliveryNote(dn);
             if (success)
             {
                 MessageBox.Show("Otpremnica je obrisana.", "Uspjeh", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -174,14 +182,23 @@ namespace WinIQ.Forms
         }
         private void btnDeliveryNotePdf_Click(object sender, RoutedEventArgs e)
         {
-            var selected = dgDeliveryNotes.SelectedItem as DeliveryNote;
-            if (selected == null)
+            var selectedRow = dgDeliveryNotes.SelectedItem as DeliveryNoteRow;
+            if (selectedRow == null)
             {
                 MessageBox.Show("Odaberi otpremnicu iz liste.", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
-            var fullOrder = orderService.GetOrderWithDetails(selected.Order_ID);
+
+            var dn = deliveryNoteService.GetDeliveryNoteById(selectedRow.Id_DeliveryNote);
+            if (dn == null)
+            {
+                MessageBox.Show("Otpremnica više ne postoji u bazi.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+                LoadDeliveryNotes();
+                return;
+            }
+
+            var fullOrder = orderService.GetOrderWithDetails(dn.Order_ID);
             if (fullOrder == null)
             {
                 MessageBox.Show("Povezana narudžba nije pronađena.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -189,7 +206,7 @@ namespace WinIQ.Forms
             }
 
             string outDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "ViniQ_PDF");
-            string path = documentExportService.ExportDeliveryNotePdf(selected, fullOrder, fullOrder.OrderItems, outDir);
+            string path = documentExportService.ExportDeliveryNotePdf(dn, fullOrder, fullOrder.OrderItems, outDir);
 
             MessageBox.Show($"PDF generiran:\n{path}", "Uspjeh", MessageBoxButton.OK, MessageBoxImage.Information);
             Process.Start(new ProcessStartInfo(path) { UseShellExecute = true });

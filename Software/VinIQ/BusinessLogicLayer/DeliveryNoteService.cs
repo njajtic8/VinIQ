@@ -75,5 +75,12 @@ namespace BusinessLogicLayer
                 return true;
             }
         }
+        public List<DeliveryNoteRow> GetDeliveryNoteWithCustomers()
+        {
+            using (var repo = new DataAccesLayer.Repositories.DeliveryNoteRepository())
+            {
+                return repo.GetDeliveryNotesWithCustomer().ToList();
+            }
+        }
     }
 }

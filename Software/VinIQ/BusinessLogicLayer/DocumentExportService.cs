@@ -104,6 +104,12 @@ namespace BusinessLogicLayer
                 info.AddCell(PdfGenerator.Cell("Narudžba:", PdfGenerator.F(11, Font.BOLD)));
                 info.AddCell(PdfGenerator.Cell(order.Id_Order.ToString(), PdfGenerator.F(11)));
 
+                info.AddCell(PdfGenerator.Cell("Kupac:", PdfGenerator.F(11, iTextSharp.text.Font.BOLD)));
+                info.AddCell(PdfGenerator.Cell($"{order.User?.FirstName} {order.User?.LastName}", PdfGenerator.F(11)));
+
+                info.AddCell(PdfGenerator.Cell("Adresa:", PdfGenerator.F(11, iTextSharp.text.Font.BOLD)));
+                info.AddCell(PdfGenerator.Cell(order.User?.Adresa ?? "-", PdfGenerator.F(11)));
+
                 doc.Add(info);
                 doc.Add(new Paragraph(" ", PdfGenerator.F(10)));
 

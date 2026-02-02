@@ -99,6 +99,30 @@ namespace DataAccesLayer.Repositories
 
             return dn;
         }
+        public IQueryable<DeliveryNoteRow> GetDeliveryNotesWithCustomer()
+        {
+            var sql =
+                from dn in Entities
+                join o in Context.Orders on dn.Order_ID equals o.Id_Order into og
+                from o in og.DefaultIfEmpty()
+
+                join u in Context.Users on o.ID_User equals u.ID_User into ug
+                from u in ug.DefaultIfEmpty()
+
+                select new DeliveryNoteRow
+                {
+                    Id_DeliveryNote = dn.Id_DeliveryNote,
+                    Name = dn.Name,
+                    Date = dn.Date,
+                    Order_ID = dn.Order_ID,
+
+                    Customer_ID = (u != null ? u.ID_User : 0),
+                    CustomerName = (u != null && u.Type == "kupac") ? (u.FirstName + " " + u.LastName) : "",
+                    CustomerAddress = (u != null && u.Type == "kupac") ? u.Adresa : ""
+                };
+
+            return sql;
+        }
 
     }
 }
