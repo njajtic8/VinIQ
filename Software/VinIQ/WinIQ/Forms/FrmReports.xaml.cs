@@ -46,7 +46,7 @@ namespace WinIQ.Forms
             }
             if (dpDo.SelectedDate.HasValue)
             {
-                orders = orders.Where(o => o.Date >= dpDo.SelectedDate.Value).ToList();
+                orders = orders.Where(o => o.Date <= dpDo.SelectedDate.Value).ToList();
             }
             if (orders.Count == 0)
             {
