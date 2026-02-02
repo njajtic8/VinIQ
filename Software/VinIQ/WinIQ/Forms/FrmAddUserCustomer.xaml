@@ -14,14 +14,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Naslov -->
-        <TextBlock Text="Unos novog kupca"
+         <TextBlock Text="Unos novog kupca"
                    FontSize="18"
                    FontWeight="Bold"
                    Margin="0,0,0,12"/>
 
-        <!-- Forma -->
-        <Border Grid.Row="1" Padding="12" BorderThickness="1" BorderBrush="#DDDDDD" CornerRadius="6">
+         <Border Grid.Row="1" Padding="12" BorderThickness="1" BorderBrush="#DDDDDD" CornerRadius="6">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="160"/>
@@ -38,8 +36,7 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <!-- Ime -->
-                <TextBlock Grid.Row="0" Grid.Column="0"
+                 <TextBlock Grid.Row="0" Grid.Column="0"
                            Text="Ime:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,10"/>
@@ -48,8 +45,7 @@
                          Margin="0,0,0,10"
                          MaxLength="30"/>
 
-                <!-- Prezime -->
-                <TextBlock Grid.Row="1" Grid.Column="0"
+                 <TextBlock Grid.Row="1" Grid.Column="0"
                            Text="Prezime:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,10"/>
@@ -58,8 +54,7 @@
                          Margin="0,0,0,10"
                          MaxLength="30"/>
 
-                <!-- OIB -->
-                <TextBlock Grid.Row="2" Grid.Column="0"
+                 <TextBlock Grid.Row="2" Grid.Column="0"
                            Text="OIB:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,10"/>
@@ -69,8 +64,7 @@
                          MaxLength="11"
                          ToolTip="OIB mora imati 11 znamenki."/>
 
-                <!-- E-mail -->
-                <TextBlock Grid.Row="3" Grid.Column="0"
+                 <TextBlock Grid.Row="3" Grid.Column="0"
                            Text="E-mail:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,10"/>
@@ -79,8 +73,7 @@
                          Margin="0,0,0,10"
                          MaxLength="50"/>
 
-                <!-- Korisničko ime -->
-                <TextBlock Grid.Row="4" Grid.Column="0"
+                 <TextBlock Grid.Row="4" Grid.Column="0"
                            Text="Korisničko ime:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,10"/>
@@ -89,8 +82,7 @@
                          Margin="0,0,0,10"
                          MaxLength="20"/>
 
-                <!-- Adresa -->
-                <TextBlock Grid.Row="5" Grid.Column="0"
+                 <TextBlock Grid.Row="5" Grid.Column="0"
                            Text="Adresa:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,10"/>
@@ -99,8 +91,7 @@
                          Margin="0,0,0,10"
                          MaxLength="100"/>
 
-                <!-- Lozinka -->
-                <TextBlock Grid.Row="6" Grid.Column="0"
+                 <TextBlock Grid.Row="6" Grid.Column="0"
                            Text="Lozinka:"
                            VerticalAlignment="Center"
                            Margin="0,0,10,0"/>
@@ -110,8 +101,7 @@
             </Grid>
         </Border>
 
-        <!-- Gumbi -->
-        <StackPanel Grid.Row="2"
+         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,12,0,0">

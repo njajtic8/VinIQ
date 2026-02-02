@@ -32,8 +32,8 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="ID:"
-                           VerticalAlignment="Center" Margin="0,0,10,10"/>
+                <TextBlock Grid.Row="0" Grid.Column="0"
+                           VerticalAlignment="Center" Margin="0,0,10,10"><Run Language="hr-hr" Text="Broj otpremnice"/><Run Text=":"/></TextBlock>
                 <TextBox x:Name="txtId"
                          Grid.Row="0" Grid.Column="1"
                          Height="26"
@@ -55,8 +55,8 @@
                          Height="26"
                          Margin="0,0,0,10"/>
 
-                <TextBlock Grid.Row="3" Grid.Column="0" Text="Order ID:"
-                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock Grid.Row="3" Grid.Column="0"
+                           VerticalAlignment="Center" Margin="0,0,10,0"><Run Language="hr-hr" Text="Broj narudžbe"/><Run Text=":"/></TextBlock>
                 <TextBox x:Name="txtOrderId"
                          Grid.Row="3" Grid.Column="1"
                          Height="26"

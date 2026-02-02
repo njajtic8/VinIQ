@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmNewCatalog" Height="400
+        Title="Kreiraj novi katalog" Height="400
         
         
         " Width="400

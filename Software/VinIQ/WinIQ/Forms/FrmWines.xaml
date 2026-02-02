@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmWines" Height="450" Width="800">
+        Title="Dostupna vina" Height="450" Width="800">
 
     <Grid>
         <Grid.RowDefinitions>

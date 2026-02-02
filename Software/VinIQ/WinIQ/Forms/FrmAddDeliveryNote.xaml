@@ -31,8 +31,8 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Order ID:"
-                           VerticalAlignment="Center" Margin="0,0,10,10"/>
+                <TextBlock Grid.Row="0" Grid.Column="0"
+                           VerticalAlignment="Center" Margin="0,0,10,10"><Run Language="hr-hr" Text="Broj narudžbe:"/></TextBlock>
                 <TextBox x:Name="txtOrderId"
                          Grid.Row="0" Grid.Column="1"
                          Margin="0,0,0,10"

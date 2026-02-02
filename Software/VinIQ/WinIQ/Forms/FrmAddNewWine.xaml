@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmAddNewWine" Height="318" Width="283">
+        Title="Dodaj novo vino" Height="318" Width="283">
     <Grid Margin="0,10,-121,-10">
         <Grid.RowDefinitions>
             <RowDefinition Height="26*"/>

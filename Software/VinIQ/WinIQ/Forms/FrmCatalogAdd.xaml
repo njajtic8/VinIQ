@@ -1,7 +1,7 @@
 ﻿<Window x:Class="WinIQ.Forms.FrmCatalogAdd"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="FrmCatalogAdd" Height="450" Width="700" Loaded="Window_Loaded">
+        Title="Dodavanje vina u katalog" Height="450" Width="700" Loaded="Window_Loaded">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>

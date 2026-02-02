@@ -80,7 +80,7 @@ namespace WinIQ.Forms
 
             var updated = new User
             {
-                ID_User = original.ID_User,       // obavezno
+                ID_User = original.ID_User,       
                 FirstName = txtFirstName.Text.Trim(),
                 LastName = txtLastName.Text.Trim(),
                 OIB = string.IsNullOrWhiteSpace(oib) ? null : oib,
@@ -88,11 +88,9 @@ namespace WinIQ.Forms
                 Username = username,
                 Adresa = txtAddress.Text.Trim(),
 
-                // ako je prazno, repo neće mijenjati lozinku (jer ti tako radi Update)
-                Password = string.IsNullOrWhiteSpace(pwdPassword.Password) ? null : pwdPassword.Password,
+                 Password = string.IsNullOrWhiteSpace(pwdPassword.Password) ? null : pwdPassword.Password,
 
-                // Type ne diramo (repo filtrira i čuva kupca)
-                Type = original.Type
+                 Type = original.Type
             };
 
             bool success = customerService.UpdateCustomer(updated);

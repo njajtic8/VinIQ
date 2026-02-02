@@ -51,6 +51,8 @@ namespace WinIQ.Forms
             dgOrders.Columns[4].Visibility = Visibility.Hidden;
             dgOrders.Columns[5].Header = "Kupac";
             dgOrders.Columns[6].Header = "Status narudžbe";
+            dgOrders.Columns[7].Visibility = Visibility.Hidden;
+
 
         }
 
@@ -164,6 +166,16 @@ namespace WinIQ.Forms
 
 
             showOrders();
+            UcitajFiltere();
+
+            dgOrders.Columns[0].Header = "Broj narudžbe";
+            dgOrders.Columns[1].Header = "Datum";
+            dgOrders.Columns[2].Header = "Ukupna cijena";
+            dgOrders.Columns[3].Visibility = Visibility.Hidden;
+            dgOrders.Columns[4].Visibility = Visibility.Hidden;
+            dgOrders.Columns[5].Header = "Kupac";
+            dgOrders.Columns[6].Header = "Status narudžbe";
+            dgOrders.Columns[7].Visibility = Visibility.Hidden;
 
         }
         private void btnCreateDeliveryNote_Click(object sender, RoutedEventArgs e)

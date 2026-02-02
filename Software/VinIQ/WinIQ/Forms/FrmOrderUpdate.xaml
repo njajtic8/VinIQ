@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="FrmOrderUpdate" Height="252" Width="396" Loaded="Window_Loaded">
+        Title="Ažuriraj stanje narudžbe" Height="252" Width="396" Loaded="Window_Loaded">
 
     <Grid Margin="40">
         <Grid.ColumnDefinitions>

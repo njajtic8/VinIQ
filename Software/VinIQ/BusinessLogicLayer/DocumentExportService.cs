@@ -34,7 +34,7 @@ namespace BusinessLogicLayer
                 info.AddCell(PdfGenerator.Cell("Status:", PdfGenerator.F(11, Font.BOLD)));
                 info.AddCell(PdfGenerator.Cell(order.OrderStatu?.Name ?? "", PdfGenerator.F(11)));
 
-                info.AddCell(PdfGenerator.Cell("Obradio:", PdfGenerator.F(11, Font.BOLD)));
+                info.AddCell(PdfGenerator.Cell("Kupac:", PdfGenerator.F(11, Font.BOLD)));
                 info.AddCell(PdfGenerator.Cell(order.User?.ToString() ?? "", PdfGenerator.F(11)));
 
                 doc.Add(info);

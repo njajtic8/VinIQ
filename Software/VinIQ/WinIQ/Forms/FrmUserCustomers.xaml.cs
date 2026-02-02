@@ -20,13 +20,13 @@ namespace WinIQ.Forms
 
         private void RefreshGrid()
         {
-            dgCustomers.ItemsSource = customerService.GetCustomers(); // vraća samo Type="kupac"
+            dgCustomers.ItemsSource = customerService.GetCustomers();  
         }
 
         private void btnAdd_Click(object sender, RoutedEventArgs e)
         {
-            // ova forma treba raditi s User entitetom (Type se automatski postavlja na "kupac")
-            var frmAdd = new FrmAddUserCustomer();   // <- napravi/rename svoje add forme
+             
+            var frmAdd = new FrmAddUserCustomer();    
             frmAdd.Owner = this;
 
             bool? result = frmAdd.ShowDialog();
@@ -44,8 +44,7 @@ namespace WinIQ.Forms
                 return;
             }
 
-            // opcionalno: dohvat “svježeg” iz baze po ID (da izbjegneš EF tracking/old object)
-            var fresh = customerService.GetCustomerById(selected.ID_User);
+             var fresh = customerService.GetCustomerById(selected.ID_User);
             if (fresh == null)
             {
                 MessageBox.Show("Odabrani kupac više ne postoji u bazi.", "Upozorenje",

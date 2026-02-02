@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WinIQ.Forms"
         mc:Ignorable="d"
-        Title="Delivery Notes" Height="450" Width="800"
+        Title="Otpremnice" Height="450" Width="800"
         WindowStartupLocation="CenterScreen">
 
     <Grid Margin="12">
@@ -30,7 +30,7 @@
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="ID narudžbe:"/>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Text="Broj narudžbe:"/>
                 <TextBox Grid.Column="1" x:Name="txtOrderIdFilter" Height="24" Margin="6,0,0,0"/>
 
                 <TextBlock Grid.Column="3" VerticalAlignment="Center" Text="Ime:"/>
@@ -46,10 +46,10 @@
 
         <DataGrid Grid.Row="1"  x:Name="dgDeliveryNotes" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="ID" Binding="{Binding Id_DeliveryNote}" Width="80"/>
+                <DataGridTextColumn Header="Broj otpremnice" Binding="{Binding Id_DeliveryNote}" Width="80"/>
                 <DataGridTextColumn Header="Oznaka" Binding="{Binding Name}" Width="160"/>
                 <DataGridTextColumn Header="Datum" Binding="{Binding Date, StringFormat=yyyy-MM-dd}" Width="120"/>
-                <DataGridTextColumn Header="Order ID" Binding="{Binding Order_ID}" Width="100"/>
+                <DataGridTextColumn Header="Broj narudžbe" Binding="{Binding Order_ID}" Width="100"/>
                 <DataGridTextColumn Header="Kupac" Binding="{Binding CustomerName}" Width="180"/>
                 <DataGridTextColumn Header="Adresa" Binding="{Binding CustomerAddress}" Width="*"/>
             </DataGrid.Columns>

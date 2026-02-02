@@ -25,8 +25,7 @@ namespace WinIQ.Forms
         {
             InitializeComponent();
 
-            // Auto vrijednosti (user ne upisuje)
-            txtDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
+             txtDate.Text = DateTime.Today.ToString("yyyy-MM-dd");
             txtName.Text = "Generira se automatski";
         }
 
@@ -38,15 +37,13 @@ namespace WinIQ.Forms
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            // 1) Validacija Order ID
-            if (string.IsNullOrWhiteSpace(txtOrderId.Text) || !int.TryParse(txtOrderId.Text.Trim(), out int orderId) || orderId <= 0)
+             if (string.IsNullOrWhiteSpace(txtOrderId.Text) || !int.TryParse(txtOrderId.Text.Trim(), out int orderId) || orderId <= 0)
             {
                 MessageBox.Show("Upiši ispravan Order ID (pozitivan broj).", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            // 2) Datum iz textboxa (trebao bi biti today, ali validiramo)
-            if (!DateTime.TryParseExact(txtDate.Text.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture,
+             if (!DateTime.TryParseExact(txtDate.Text.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out DateTime date))
             {
                 MessageBox.Show("Datum mora biti u formatu yyyy-mm-dd.", "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -55,8 +52,7 @@ namespace WinIQ.Forms
 
             try
             {
-                // 3) Insert s privremenim name (jer ID još ne znamo)
-                var dn = new DeliveryNote
+                 var dn = new DeliveryNote
                 {
                     Order_ID = orderId,
                     Date = date.Date,
@@ -70,9 +66,7 @@ namespace WinIQ.Forms
                     return;
                 }
 
-                // 4) Dohvati zadnje dodanu otpremnicu i generiraj name prema ID-u
-                // (Ovo je workaround jer ti AddDeliveryNote ne vraća ID)
-                var last = deliveryNoteService.GetDeliveryNotes()
+                 var last = deliveryNoteService.GetDeliveryNotes()
                                               .OrderByDescending(x => x.Id_DeliveryNote)
                                               .FirstOrDefault();
 

@@ -14,14 +14,12 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <!-- Naslov -->
-        <TextBlock Text="Uređivanje kupca"
+         <TextBlock Text="Uređivanje kupca"
                    FontSize="18"
                    FontWeight="Bold"
                    Margin="0,0,0,12"/>
 
-        <!-- Forma -->
-        <Border Grid.Row="1" Padding="12" BorderThickness="1" BorderBrush="#DDDDDD" CornerRadius="6">
+         <Border Grid.Row="1" Padding="12" BorderThickness="1" BorderBrush="#DDDDDD" CornerRadius="6">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="160"/>
@@ -30,35 +28,24 @@
 
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
-                    <!-- Ime -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Prezime -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- OIB -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Adresa -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Email -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Username -->
-                    <RowDefinition Height="Auto"/>
-                    <!-- Password -->
-                </Grid.RowDefinitions>
+                     <RowDefinition Height="Auto"/>
+                     <RowDefinition Height="Auto"/>
+                     <RowDefinition Height="Auto"/>
+                     <RowDefinition Height="Auto"/>
+                     <RowDefinition Height="Auto"/>
+                     <RowDefinition Height="Auto"/>
+                 </Grid.RowDefinitions>
 
-                <!-- Ime -->
-                <TextBlock Grid.Row="0" Grid.Column="0" Text="Ime:" VerticalAlignment="Center" Margin="0,0,10,10"/>
+                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Ime:" VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtFirstName" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" MaxLength="30"/>
 
-                <!-- Prezime -->
-                <TextBlock Grid.Row="1" Grid.Column="0" Text="Prezime:" VerticalAlignment="Center" Margin="0,0,10,10"/>
+                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Prezime:" VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtLastName" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" MaxLength="30"/>
 
-                <!-- OIB -->
-                <TextBlock Grid.Row="2" Grid.Column="0" Text="OIB:" VerticalAlignment="Center" Margin="0,0,10,10"/>
+                 <TextBlock Grid.Row="2" Grid.Column="0" Text="OIB:" VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtOIB" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" MaxLength="11"/>
 
-                <!-- ADRESA (NOVO) -->
-                <TextBlock Grid.Row="3" Grid.Column="0"
+                 <TextBlock Grid.Row="3" Grid.Column="0"
            Text="Adresa:"
            VerticalAlignment="Center"
            Margin="0,0,10,10"/>
@@ -67,22 +54,18 @@
          Margin="0,0,0,10"
          MaxLength="100"/>
 
-                <!-- E-mail -->
-                <TextBlock Grid.Row="4" Grid.Column="0" Text="E-mail:" VerticalAlignment="Center" Margin="0,0,10,10"/>
+                 <TextBlock Grid.Row="4" Grid.Column="0" Text="E-mail:" VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtEmail" Grid.Row="4" Grid.Column="1" Margin="0,0,0,10" MaxLength="50"/>
 
-                <!-- Korisničko ime -->
-                <TextBlock Grid.Row="5" Grid.Column="0" Text="Korisničko ime:" VerticalAlignment="Center" Margin="0,0,10,10"/>
+                 <TextBlock Grid.Row="5" Grid.Column="0" Text="Korisničko ime:" VerticalAlignment="Center" Margin="0,0,10,10"/>
                 <TextBox x:Name="txtUsername" Grid.Row="5" Grid.Column="1" Margin="0,0,0,10" MaxLength="20"/>
 
-                <!-- Nova lozinka -->
-                <TextBlock Grid.Row="6" Grid.Column="0" Text="Nova lozinka:" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                 <TextBlock Grid.Row="6" Grid.Column="0" Text="Nova lozinka:" VerticalAlignment="Center" Margin="0,0,10,0"/>
                 <PasswordBox x:Name="pwdPassword" Grid.Row="6" Grid.Column="1" MaxLength="100"/>
             </Grid>
         </Border>
 
-        <!-- Gumbi -->
-        <StackPanel Grid.Row="2"
+         <StackPanel Grid.Row="2"
                     Orientation="Horizontal"
                     HorizontalAlignment="Right"
                     Margin="0,12,0,0">

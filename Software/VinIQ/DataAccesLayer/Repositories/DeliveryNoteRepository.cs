@@ -78,8 +78,7 @@ namespace DataAccesLayer.Repositories
 
         public DeliveryNote CreateForOrder(int orderId, bool saveChanges = true)
         {
-            // 1) kreiraj s privremenim name (ID ne znaš još)
-            var dn = new DeliveryNote
+             var dn = new DeliveryNote
             {
                 Order_ID = orderId,
                 Date = DateTime.Today,
@@ -90,10 +89,9 @@ namespace DataAccesLayer.Repositories
 
             if (saveChanges)
             {
-                Context.SaveChanges(); // tu se generira Id_DeliveryNote
+                Context.SaveChanges();  
 
-                // 2) sad generiraj Name po ID-u i spremi
-                dn.Name = $"DN-{DateTime.Today:yyyy}-{dn.Id_DeliveryNote:000000}";
+                 dn.Name = $"DN-{DateTime.Today:yyyy}-{dn.Id_DeliveryNote:000000}";
                 Context.SaveChanges();
             }
 

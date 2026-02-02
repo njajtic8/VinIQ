@@ -18,8 +18,7 @@ namespace WinIQ.Forms
 
         private void btnSave_Click(object sender, RoutedEventArgs e)
         {
-            // 1) osnovna validacija (obavezna polja)
-            if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
+             if (string.IsNullOrWhiteSpace(txtFirstName.Text) ||
                 string.IsNullOrWhiteSpace(txtLastName.Text) ||
                 string.IsNullOrWhiteSpace(txtEmail.Text) ||
                 string.IsNullOrWhiteSpace(txtUsername.Text) ||
@@ -31,8 +30,7 @@ namespace WinIQ.Forms
                 return;
             }
 
-            // 2) OIB opcionalan, ali ako je unesen mora imati 11 znamenki
-            string oib = txtOIB.Text?.Trim();
+             string oib = txtOIB.Text?.Trim();
             if (!string.IsNullOrWhiteSpace(oib))
             {
                 if (oib.Length != 11 || !oib.All(char.IsDigit))
@@ -46,8 +44,7 @@ namespace WinIQ.Forms
             string username = txtUsername.Text.Trim();
             string email = txtEmail.Text.Trim();
 
-            // 3) provjera duplikata
-            if (customerService.UsernameExists(username))
+             if (customerService.UsernameExists(username))
             {
                 MessageBox.Show("Korisničko ime već postoji. Odaberi drugo.",
                     "Upozorenje", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -68,11 +65,9 @@ namespace WinIQ.Forms
                 return;
             }
 
-            // 4) kreiranje User objekta
-            var user = new User
+             var user = new User
             {
-                // Ako ti je ID_User u bazi Identity -> ovo NE postavljaj.
-                // Ali ti u entitetu imaš DatabaseGeneratedOption.None, pa moraš ručno.
+                
                 ID_User = GenerateNextUserId(),
 
                 FirstName = txtFirstName.Text.Trim(),
@@ -83,8 +78,7 @@ namespace WinIQ.Forms
                 Adresa = txtAddress.Text.Trim(),
                 Password = pwdPassword.Password
 
-                // Type ne trebaš postavljati - repo ga postavlja na "kupac"
-            };
+             };
 
             bool success = customerService.AddCustomer(user);
 
